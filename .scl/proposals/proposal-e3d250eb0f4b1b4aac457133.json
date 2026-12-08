@@ -10,6 +10,14 @@
       }
     },
     {
+      "op": "declare_source",
+      "source": {
+        "alias": "owner-direction-2026-12-07",
+        "path": "design-work/product-iomr/owner-direction-2026-12-07.md",
+        "ref": "issuecomment-7492833691"
+      }
+    },
+    {
       "op": "add_record",
       "record": {
         "id": "intent-differentiated-meanings",
@@ -427,9 +435,10 @@
         "description": "Mahalath SHALL keep older definition text readable when a later definition becomes the active one.",
         "status": "proposed",
         "metadata": {
-          "basis": "derived",
+          "basis": "stated",
           "evidence": [
-            "mahalath-product-design:design-work/product-iomr/design-basis.md#Stable identity"
+            "mahalath-product-design:design-work/product-iomr/design-basis.md#Stable identity",
+            "owner-direction-2026-12-07:design-work/product-iomr/owner-direction-2026-12-07.md#OQ-001"
           ],
           "acceptance": "Revising the fixture's first meaning leaves the earlier text readable and does not present it as deleted."
         }
@@ -478,15 +487,15 @@
         "id": "requirement-frames-stay-distinct",
         "type": "Requirement",
         "name": "Frames of one word stay distinct",
-        "description": "Mahalath SHALL keep named frames of one human word distinct, and SHALL NOT collapse them because they share a word.",
+        "description": "Mahalath SHALL assign separate identities to materially distinct meanings that share a word and allow contextual uses of the same meaning to share an identity. Lexical similarity and confidence alone SHALL NOT trigger merges or splits.",
         "status": "proposed",
         "metadata": {
-          "basis": "inferred",
+          "basis": "stated",
           "evidence": [
-            "mahalath-product-design:design-work/product-iomr/design-basis.md#Frames and hierarchy"
+            "mahalath-product-design:design-work/product-iomr/design-basis.md#Frames and hierarchy",
+            "owner-direction-2026-12-07:design-work/product-iomr/owner-direction-2026-12-07.md#OQ-001"
           ],
-          "acceptance": "The fixture does not collapse the two frames of field. This requirement does not decide whether a frame is a new stable identity or a definition context.",
-          "inference": "The frames section requires distinctness. Whether a frame is its own identity is open, so this requirement does not choose."
+          "acceptance": "Two senses of field use separate identities. Two uses of one sense and its corrective definition revision retain one identity."
         }
       }
     },
@@ -536,9 +545,10 @@
         "description": "Mahalath SHALL keep ambiguity it has not settled visible, and SHALL NOT present a disputed meaning as accepted.",
         "status": "proposed",
         "metadata": {
-          "basis": "derived",
+          "basis": "stated",
           "evidence": [
-            "mahalath-product-design:design-work/product-iomr/design-basis.md#Frames and hierarchy"
+            "mahalath-product-design:design-work/product-iomr/design-basis.md#Frames and hierarchy",
+            "owner-direction-2026-12-07:design-work/product-iomr/owner-direction-2026-12-07.md#OQ-002"
           ],
           "acceptance": "The fixture's third candidate stays disputed and is not presented as accepted."
         }
@@ -590,9 +600,10 @@
         "description": "Mahalath SHALL record a cross-language relationship as an explicit mapping assertion that names both entries and a declared relation, and SHALL NOT treat that assertion as a translation or as a silent equivalence.",
         "status": "proposed",
         "metadata": {
-          "basis": "derived",
+          "basis": "stated",
           "evidence": [
-            "mahalath-product-design:design-work/product-iomr/design-basis.md#Meaning boundary"
+            "mahalath-product-design:design-work/product-iomr/design-basis.md#Meaning boundary",
+            "owner-direction-2026-12-07:design-work/product-iomr/owner-direction-2026-12-07.md#OQ-002"
           ],
           "acceptance": "The fixture mapping is an explicit partial overlap. Treating it as a translation fails the check. The two definitions stay in their own languages."
         }
@@ -644,9 +655,10 @@
         "description": "Mahalath SHALL NOT require a particular persistence engine.",
         "status": "proposed",
         "metadata": {
-          "basis": "derived",
+          "basis": "stated",
           "evidence": [
-            "mahalath-product-design:design-work/product-iomr/design-basis.md#Meaning boundary"
+            "mahalath-product-design:design-work/product-iomr/design-basis.md#Meaning boundary",
+            "owner-direction-2026-12-07:design-work/product-iomr/owner-direction-2026-12-07.md#OQ-003"
           ],
           "acceptance": "The model names no storage product and creates no dependency. The fixture does not prescribe a store."
         }
@@ -864,15 +876,15 @@
       "question": {
         "ID": "OQ-001",
         "Question": "Is a framed meaning a new stable identity, or a definition context on one identity?",
-        "Context": "The terminology describes a definition context of kind frame. The README also describes several co-equal meanings. This model does not choose.",
+        "Context": "Owner direction is recorded in BUILD-NEXT.md and issue comment 7492833691.",
         "Raised by": "initial modelling tranche",
         "Date raised": "2026-12-07",
-        "Status": "open",
+        "Status": "resolved",
         "Risk Level": "High",
         "Owner": "product owner",
         "Blocks": "requirement-frames-stay-distinct",
-        "Resolution": "unresolved",
-        "Evidence": "mahalath-product-design:design-work/product-iomr/design-basis.md#Open questions"
+        "Resolution": "Stable identity follows meaning. Distinct meanings can share a word, and contextual uses can share a meaning. A definition correction retains the identity and its history. Material semantic differences require separate identities or an explicit relationship. No automatic splitting or merging by lexical similarity or confidence.",
+        "Evidence": "owner-direction-2026-12-07:design-work/product-iomr/owner-direction-2026-12-07.md#OQ-001"
       }
     },
     {
@@ -880,15 +892,15 @@
       "question": {
         "ID": "OQ-002",
         "Question": "Which visible uncertainty must stay unresolved rather than accepted?",
-        "Context": "The implementation confidence threshold is evidence, not a product rule. This model does not adopt a number.",
+        "Context": "Owner direction is recorded in BUILD-NEXT.md and issue comment 7492833691.",
         "Raised by": "initial modelling tranche",
         "Date raised": "2026-12-07",
-        "Status": "open",
+        "Status": "resolved",
         "Risk Level": "Medium",
         "Owner": "product owner",
         "Blocks": "requirement-ambiguity-stays-visible",
-        "Resolution": "unresolved",
-        "Evidence": "mahalath-product-design:design-work/product-iomr/design-basis.md#Open questions"
+        "Resolution": "Preserve unresolved alternatives, dispute, evidence and provenance distinctly. Record peer-language mappings explicitly and retain uncertainty. No compulsory numeric threshold or silent equivalence.",
+        "Evidence": "owner-direction-2026-12-07:design-work/product-iomr/owner-direction-2026-12-07.md#OQ-002"
       }
     },
     {
@@ -896,15 +908,15 @@
       "question": {
         "ID": "OQ-003",
         "Question": "Is any persistence product, including Tirzah, a later store for this lexicon?",
-        "Context": "No dependency is created. tirzah-semantic-engine is not a record in this model and is not a participant.",
+        "Context": "Owner direction is recorded in BUILD-NEXT.md and issue comment 7492833691.",
         "Raised by": "initial modelling tranche",
         "Date raised": "2026-12-07",
-        "Status": "open",
+        "Status": "resolved",
         "Risk Level": "Medium",
         "Owner": "product owner",
         "Blocks": "requirement-no-required-persistence-engine",
-        "Resolution": "unresolved",
-        "Evidence": "mahalath-product-design:design-work/product-iomr/design-basis.md#Open questions"
+        "Resolution": "Tirzah is an optional persistence candidate. Compare the public experimental contract without replacing the current store or introducing a dependency.",
+        "Evidence": "owner-direction-2026-12-07:design-work/product-iomr/owner-direction-2026-12-07.md#OQ-003"
       }
     },
     {
@@ -912,15 +924,15 @@
       "question": {
         "ID": "OQ-004",
         "Question": "Which of the proposed Abigail intent ids, once committed, may this lexicon inform?",
-        "Context": "proposal-028ef4af4248ea7e0ab80439 is unapproved and holds intent-evolving-understanding, intent-differentiate-meaning, intent-discover-intentionality, intent-continuity, intent-preserve-dissonance, intent-autonomous-understanding, intent-scope-authority, intent-visible-accessible-understanding and intent-reciprocal-understanding. None of those ids is a record in this model. tirzah-semantic-engine is not a record here.",
+        "Context": "Candidate contribution to Abigail intent-differentiate-meaning through stable meanings, relations and evidence that a CUV can reference. Abigail owns cognitive value, pertinence and selection. A lexicon entry does not establish a CUV or decide which meaning applies.",
         "Raised by": "initial modelling tranche",
         "Date raised": "2026-12-07",
         "Status": "open",
         "Risk Level": "Medium",
         "Owner": "product owner",
-        "Blocks": "requirement-mahalath-does-not-judge-significance",
-        "Resolution": "unresolved",
-        "Evidence": "mahalath-product-design:design-work/product-iomr/design-basis.md#Significance stays outside"
+        "Blocks": "collective-integration",
+        "Resolution": "Candidate contribution to Abigail intent-differentiate-meaning through stable meanings, relations and evidence that a CUV can reference. Abigail owns cognitive value, pertinence and selection. A lexicon entry does not establish a CUV or decide which meaning applies.",
+        "Evidence": "owner-direction-2026-12-07:design-work/product-iomr/owner-direction-2026-12-07.md#OQ-004"
       }
     }
   ],
