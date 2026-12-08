@@ -924,7 +924,7 @@
       "question": {
         "ID": "OQ-004",
         "Question": "Which of the proposed Abigail intent ids, once committed, may this lexicon inform?",
-        "Context": "Candidate contribution to Abigail intent-differentiate-meaning through stable meanings, relations and evidence that a CUV can reference. Abigail owns cognitive value, pertinence and selection. A lexicon entry does not establish a CUV or decide which meaning applies.",
+        "Context": "Candidate contribution to Abigail intent-differentiate-meaning through stable meanings, relations and evidence that a CUV can reference. Abigail owns cognitive value, pertinence and selection. A lexicon entry does not establish a CUV or decide which meaning applies. Collective work includes contextual many-to-many CUV correspondence, explicit unresolved overlap or indistinction, and the authority for each correspondence. The exact consumer event contract, deferred lifecycle ownership, quiet-period scheduling and dependency-directed reconsideration remain unsettled.",
         "Raised by": "initial modelling tranche",
         "Date raised": "2026-12-07",
         "Status": "open",
@@ -932,7 +932,126 @@
         "Owner": "product owner",
         "Blocks": "collective-integration",
         "Resolution": "Candidate contribution to Abigail intent-differentiate-meaning through stable meanings, relations and evidence that a CUV can reference. Abigail owns cognitive value, pertinence and selection. A lexicon entry does not establish a CUV or decide which meaning applies.",
-        "Evidence": "owner-direction-2026-12-07:design-work/product-iomr/owner-direction-2026-12-07.md#OQ-004"
+        "Evidence": "owner-direction-2026-12-07:design-work/product-iomr/owner-direction-2026-12-07.md#OQ-004; owner-direction-2026-12-08:BUILD-NEXT.md#OWNER DIRECTION ADDENDUM — 8 December 2026, evening"
+      }
+    },
+    {
+      "op": "declare_source",
+      "source": {
+        "alias": "owner-direction-2026-12-08",
+        "path": "BUILD-NEXT.md",
+        "ref": "1e55a348d25e197022a2375ed32f73132b973695"
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "requirement-authorised-semantic-intake",
+        "type": "Requirement",
+        "name": "Authorised semantic intake",
+        "description": "Mahalath SHALL accept disclosed candidate expressions with contextual and occurrence provenance for semantic consideration. Receipt SHALL preserve the distinction between candidate, unresolved work, applicable existing meaning and governed adoption.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "derived",
+          "evidence": [
+            "owner-direction-2026-12-08:BUILD-NEXT.md#OWNER DIRECTION ADDENDUM — 8 December 2026, evening"
+          ],
+          "acceptance": "A familiar word with changed context and a rare consequential phrase are recorded with their own evidence. Replaying an occurrence does not admit a new meaning."
+        }
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "specifies",
+        "from": "requirement-authorised-semantic-intake",
+        "to": "model-differentiate-frames",
+        "rationale": "Acceptance governs this interaction.",
+        "id": "requirement-authorised-semantic-intake-specifies-model-differentiate-frames"
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "constrains",
+        "from": "decision-meaning-boundary",
+        "to": "requirement-authorised-semantic-intake",
+        "rationale": "The lexicon governs meaning. Consumers govern cognitive use.",
+        "id": "decision-meaning-boundary-constrains-requirement-authorised-semantic-intake"
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "requirement-deferred-semantic-consideration",
+        "type": "Requirement",
+        "name": "Deferred semantic consideration",
+        "description": "Mahalath SHALL support deferred consideration where immediate resolution is unnecessary. Deferred work SHALL retain source and contextual distinctions, and allow bounded term-by-term consideration and replay without duplicating an occurrence.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "derived",
+          "evidence": [
+            "owner-direction-2026-12-08:BUILD-NEXT.md#OWNER DIRECTION ADDENDUM — 8 December 2026, evening"
+          ],
+          "acceptance": "A small batch can be retried after interruption, retains separate occurrences and contexts, and leaves unprocessed candidates pending."
+        }
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "specifies",
+        "from": "requirement-deferred-semantic-consideration",
+        "to": "model-differentiate-frames",
+        "rationale": "Acceptance governs this interaction.",
+        "id": "requirement-deferred-semantic-consideration-specifies-model-differentiate-frames"
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "constrains",
+        "from": "decision-meaning-boundary",
+        "to": "requirement-deferred-semantic-consideration",
+        "rationale": "The lexicon governs meaning. Consumers govern cognitive use.",
+        "id": "decision-meaning-boundary-constrains-requirement-deferred-semantic-consideration"
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "requirement-exact-semantic-evolution-references",
+        "type": "Requirement",
+        "name": "Exact semantic evolution references",
+        "description": "Mahalath SHALL distinguish maturation of the same meaning from a material shift. Every recorded evolution SHALL expose the previous and current exact definition or relationship revisions and scope for authorised reconsideration. Prior records stay readable.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "stated",
+          "evidence": [
+            "owner-direction-2026-12-08:BUILD-NEXT.md#OWNER DIRECTION ADDENDUM — 8 December 2026, evening"
+          ],
+          "acceptance": "Maturation retains identity and exposes both exact revisions. Material shift preserves the earlier reference and the governed identity or relation decision. A no-change repetition creates no evolution."
+        }
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "specifies",
+        "from": "requirement-exact-semantic-evolution-references",
+        "to": "model-record-meaning",
+        "rationale": "Acceptance governs this interaction.",
+        "id": "requirement-exact-semantic-evolution-references-specifies-model-record-meaning"
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "constrains",
+        "from": "decision-meaning-boundary",
+        "to": "requirement-exact-semantic-evolution-references",
+        "rationale": "The lexicon governs meaning. Consumers govern cognitive use.",
+        "id": "decision-meaning-boundary-constrains-requirement-exact-semantic-evolution-references"
       }
     }
   ],

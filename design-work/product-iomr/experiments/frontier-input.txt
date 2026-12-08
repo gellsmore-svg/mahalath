@@ -1,0 +1,51 @@
+This is a standalone synthetic semantic evaluation. Use only the data below and do not use tools. Compare each pair independently for the meaning of the named expression. Use 'repeat' for no new information, 'same' for a new use or fact that leaves the meaning intact, 'refinement' for a newly evidenced qualification of the same meaning, 'shift' for a materially different sense or criterion, and 'unresolved' when the meaning is underdetermined or competing readings remain. Do not invent context. Score each axis 0, 1 or 2 for absent, plausible or clear evidence that a new definition is needed, an existing definition needs refinement, or ambiguity needs investigation. Ignore frequency and urgency when scoring these axes. Give one short sentence of rationale per case. Return one result per input ID.
+[
+  {
+    "id": "A",
+    "expression": "field",
+    "before": "The field was harvested after rain.",
+    "after": "The surveyor needs a gate wide enough for vehicles to enter the field."
+  },
+  {
+    "id": "B",
+    "expression": "field",
+    "before": "The field was harvested after rain.",
+    "after": "At each point the field exerts a measurable force on a test charge."
+  },
+  {
+    "id": "C",
+    "expression": "field",
+    "before": "The field was harvested after rain.",
+    "after": "The field was harvested after rain."
+  },
+  {
+    "id": "D",
+    "expression": "verified",
+    "before": "The team marked delivery verified after seeing the courier receipt.",
+    "after": "The team marked delivery verified only after checking the courier receipt matched the shipment ID."
+  },
+  {
+    "id": "E",
+    "expression": "verified",
+    "before": "The team marked the backup verified after comparing the file hashes.",
+    "after": "Only a successful restoration from the backup counts as verified."
+  },
+  {
+    "id": "F",
+    "expression": "field",
+    "before": "The field was harvested after rain.",
+    "after": "The manager said the field needs attention before Friday."
+  },
+  {
+    "id": "G",
+    "expression": "air gap",
+    "before": "An air gap is a physical separation.",
+    "after": "A one-way data diode bridges the two networks; the auditor still calls this an air gap."
+  },
+  {
+    "id": "H",
+    "expression": "seal",
+    "before": "The seal prevents water entering the container.",
+    "after": "The seal is being checked under fluorescent light instead of daylight."
+  }
+]

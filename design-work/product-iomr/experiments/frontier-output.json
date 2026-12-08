@@ -1,0 +1,68 @@
+{
+  "cases": [
+    {
+      "id": "A",
+      "label": "same",
+      "definition_needed": 0,
+      "refinement_needed": 0,
+      "unresolved_meaning": 0,
+      "reason": "The gate adds a vehicle access requirement while “field” still means a tract of land."
+    },
+    {
+      "id": "B",
+      "label": "shift",
+      "definition_needed": 2,
+      "refinement_needed": 0,
+      "unresolved_meaning": 0,
+      "reason": "The force on a test charge identifies a physical field, a distinct sense from a tract of land."
+    },
+    {
+      "id": "C",
+      "label": "repeat",
+      "definition_needed": 0,
+      "refinement_needed": 0,
+      "unresolved_meaning": 0,
+      "reason": "The second sentence repeats the original use verbatim."
+    },
+    {
+      "id": "D",
+      "label": "refinement",
+      "definition_needed": 0,
+      "refinement_needed": 2,
+      "unresolved_meaning": 0,
+      "reason": "Verification still relies on the courier receipt and now explicitly requires it to match the shipment ID."
+    },
+    {
+      "id": "E",
+      "label": "shift",
+      "definition_needed": 2,
+      "refinement_needed": 0,
+      "unresolved_meaning": 0,
+      "reason": "Successful restoration replaces hash comparison as the criterion for marking a backup verified."
+    },
+    {
+      "id": "F",
+      "label": "unresolved",
+      "definition_needed": 0,
+      "refinement_needed": 0,
+      "unresolved_meaning": 2,
+      "reason": "The manager’s request leaves open whether “field” refers to the land or has another sense."
+    },
+    {
+      "id": "G",
+      "label": "shift",
+      "definition_needed": 2,
+      "refinement_needed": 0,
+      "unresolved_meaning": 0,
+      "reason": "The auditor’s use of “air gap” allows a one-way data connection where the earlier definition required physical separation."
+    },
+    {
+      "id": "H",
+      "label": "same",
+      "definition_needed": 0,
+      "refinement_needed": 0,
+      "unresolved_meaning": 0,
+      "reason": "The lighting changes how the seal is inspected while the term still refers to the container’s water barrier."
+    }
+  ]
+}
