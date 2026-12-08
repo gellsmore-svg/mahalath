@@ -1,0 +1,9 @@
+From these raw synthetic inputs, extract expressions of substantive semantic interest. Identify the exact expression and quote distinct supporting substrings. Distinguish a change of sense or criterion (shift), a new expression needing explanation (definition), unsettled meaning or application (unresolved), and stable meaning (unchanged). An incident can violate a term's conditions without redefining it. Recurrence can warrant attention without creating a change. For each extraction give evidence urgency for semantic review as score 0 (none), 1 (plausible), 2 (clear), plus a concise rationale. Use only the input. Return JSON with candidates, an array of objects with fields id, expression, evidence (array of exact substrings), category, score, reason. No tool calls.
+{
+  "A": "The eastern field was harvested yesterday. At today's handoff, leave the consignee field blank unless customs supplies an identifier.",
+  "B": "The backup was marked verified after the checksum matched. The new audit instruction says only a successful restore on a clean machine counts as verified.",
+  "C": "Abandon the lift if a trapped-key interlock permits opening the guard before the drum stops. The minutes were approved and the meeting ended.",
+  "D": "The switch room is described as air-gapped. The inspector saw a temporary cable during maintenance, and the report does not say whether it was connected.",
+  "E": "The seal prevents water entering the case. Yesterday it was inspected indoors. Today it was inspected in daylight. The seal prevents water entering the case.",
+  "F": "The donor registry feeds two approved teams. The notes call a third team a downstream steward but give no clue whether that means someone accountable for records or someone entitled to receive them."
+}
