@@ -1,0 +1,85 @@
+{
+  "policies": {
+    "score>=1": {
+      "matched": [
+        "H3",
+        "H4",
+        "H6"
+      ],
+      "missed": [
+        "H1"
+      ],
+      "false_positive": [
+        [
+          "H1",
+          "locked",
+          "definition"
+        ]
+      ],
+      "rare_consequential_kept": false
+    },
+    "score>=2": {
+      "matched": [
+        "H3",
+        "H4",
+        "H6"
+      ],
+      "missed": [
+        "H1"
+      ],
+      "false_positive": [],
+      "rare_consequential_kept": false
+    },
+    "score>=1 or consequence=2": {
+      "matched": [
+        "H3",
+        "H4",
+        "H6"
+      ],
+      "missed": [
+        "H1"
+      ],
+      "false_positive": [
+        [
+          "H1",
+          "locked",
+          "definition"
+        ]
+      ],
+      "rare_consequential_kept": false
+    },
+    "score>=1 and (task>=1 or consequence=2)": {
+      "matched": [
+        "H3",
+        "H4",
+        "H6"
+      ],
+      "missed": [
+        "H1"
+      ],
+      "false_positive": [
+        [
+          "H1",
+          "locked",
+          "definition"
+        ]
+      ],
+      "rare_consequential_kept": false
+    }
+  },
+  "rows_on_negative_cases": [
+    [
+      "H5",
+      "rated for 40 bar",
+      "unchanged",
+      0
+    ],
+    [
+      "H7",
+      "sterile field",
+      "unchanged",
+      0
+    ]
+  ],
+  "total_rows": 6
+}

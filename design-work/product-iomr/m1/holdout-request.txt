@@ -1,0 +1,31 @@
+Each item below is a raw input received while working on the stated active task. Extract expressions of substantive semantic interest from the input text. Quote each expression exactly and give distinct exact supporting substrings from the text. Categorise each as: shift (a changed sense or criterion), definition (an expression whose meaning needs establishing), unresolved (unsettled meaning or application), or unchanged (stable meaning; an incident or repetition does not change it). Give score 0 (no semantic review needed), 1 (plausible) or 2 (clear); consequence 0-2 (how much would go wrong if the meaning were misunderstood); task_relevance 0-2 (relevance to the active task); and a short reason. Use only the given text. If an item has nothing of substantive semantic interest, return nothing for it. Return only JSON: {"candidates": [{"id", "expression", "evidence", "category", "score", "consequence", "task_relevance", "reason"}]}.
+{
+  "H1": {
+    "task": "Prepare the switching sequence for re-energising feeder 4.",
+    "text": "Before re-energising, confirm the earthing-switch interlock shows locked. The commissioning notes mention it once, on page 31."
+  },
+  "H2": {
+    "task": "Summarise the week's facilities issues.",
+    "text": "The meeting room was booked for Tuesday. The coffee machine was cold again and someone left the window open."
+  },
+  "H3": {
+    "task": "Check whether the supplier met its milestone.",
+    "text": "In this contract, delivered means the files were uploaded to the escrow bucket, not that the client received them."
+  },
+  "H4": {
+    "task": "Assign renewal calls for this month.",
+    "text": "Last quarter a priority customer meant annual spend over one million pounds. The new sales plan uses priority customer for any account inside its renewal window."
+  },
+  "H5": {
+    "task": "Confirm the pump suits the 35 bar test.",
+    "text": "The pump is rated for 40 bar. As the datasheet says, the pump is rated for 40 bar."
+  },
+  "H6": {
+    "task": "Decide whether contractors may enter site B tomorrow.",
+    "text": "The handover says site B is clear. It does not say whether that means cleared of staff or cleared by the security review."
+  },
+  "H7": {
+    "task": "Write the incident note for theatre 2.",
+    "text": "The sterile field was breached when a glove tore; the team re-established the sterile field before continuing."
+  }
+}

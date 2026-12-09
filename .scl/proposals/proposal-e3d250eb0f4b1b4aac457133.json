@@ -1,0 +1,1205 @@
+{
+  "title": "Mahalath differentiated meanings — initial product model",
+  "changes": [
+    {
+      "op": "declare_source",
+      "source": {
+        "alias": "mahalath-product-design",
+        "path": "design-work/product-iomr/design-basis.md",
+        "ref": "2026-12-07-issue-28-candidate"
+      }
+    },
+    {
+      "op": "declare_source",
+      "source": {
+        "alias": "owner-direction-2026-12-07",
+        "path": "design-work/product-iomr/owner-direction-2026-12-07.md",
+        "ref": "issuecomment-7492833691"
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "intent-differentiated-meanings",
+        "type": "Intent",
+        "name": "Differentiated meanings",
+        "description": "Enable independent consumers to differentiate meanings across contexts and frames, with a stable meaning identity, auditable definitions and provenance, an explicit hierarchy and explicit relationships, and room for meaningful ambiguity.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "inferred",
+          "evidence": [
+            "mahalath-product-design:design-work/product-iomr/design-basis.md#Owner purpose"
+          ],
+          "inference": "The sentence completes the purpose clause in issue #28 into an intent. It is not a separate confirmation, so the root intent stays inferred."
+        }
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "decision-meaning-boundary",
+        "type": "Decision",
+        "name": "Meaning boundary",
+        "description": "Mahalath differentiates meanings and keeps a governed lexicon. It does not decide that a meaning is cognitively significant, pertinent, or the right one to apply. It does not require a particular persistence engine. Languages are peers. A relationship across languages is an explicit mapping assertion. It is not a translation and it is not a silent equivalence. A disputed meaning and a revised meaning both stay visible. Uncertainty stays explicit.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "stated",
+          "evidence": [
+            "mahalath-product-design:design-work/product-iomr/design-basis.md#Meaning boundary"
+          ]
+        }
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "actor-lexicographer",
+        "type": "Actor",
+        "name": "Lexicographer",
+        "description": "The person who records meanings, definitions, frames and explicit cross-language mappings.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "inferred",
+          "evidence": [
+            "mahalath-product-design:design-work/product-iomr/design-basis.md#Stable identity"
+          ],
+          "inference": "A person records the lexicon. The actor is that role, not a named person, and is not Abigail."
+        }
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "system-mahalath",
+        "type": "System",
+        "name": "Mahalath",
+        "description": "The lexicon that keeps stable labels, definition history, distinct frames and peer-language mappings, and does not judge cognitive significance.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "inferred",
+          "evidence": [
+            "mahalath-product-design:design-work/product-iomr/design-basis.md#Owner purpose"
+          ],
+          "inference": "The product under model is Mahalath itself. Tirzah is not this system and is not a dependency."
+        }
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "intent-stable-meaning-identity",
+        "type": "Intent",
+        "name": "Stable meaning identity",
+        "description": "Keep an opaque label for a meaning across changes of the human word and of the definition, and keep each definition's provenance and its older text.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "inferred",
+          "evidence": [
+            "mahalath-product-design:design-work/product-iomr/design-basis.md#Stable identity"
+          ],
+          "inference": "Refinement of the root purpose. The wording follows the stable-identity section and is for review."
+        }
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "refines",
+        "from": "intent-stable-meaning-identity",
+        "to": "intent-differentiated-meanings",
+        "rationale": "This refinement narrows the root purpose and does not replace it.",
+        "id": "intent-stable-meaning-identity-refines-intent-differentiated-meanings"
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "intent-frames-and-hierarchy",
+        "type": "Intent",
+        "name": "Distinct frames and explicit hierarchy",
+        "description": "Let one human word have more than one meaning, each in a named frame that stays distinct. Record a hierarchy only as an explicit broader relation, and keep unsettled ambiguity visible.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "inferred",
+          "evidence": [
+            "mahalath-product-design:design-work/product-iomr/design-basis.md#Frames and hierarchy"
+          ],
+          "inference": "Refinement of the root purpose. It does not decide whether a frame is a new stable identity or a definition context."
+        }
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "refines",
+        "from": "intent-frames-and-hierarchy",
+        "to": "intent-differentiated-meanings",
+        "rationale": "This refinement narrows the root purpose and does not replace it.",
+        "id": "intent-frames-and-hierarchy-refines-intent-differentiated-meanings"
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "intent-language-peers",
+        "type": "Intent",
+        "name": "Language peers",
+        "description": "Keep each lexicon in one language, refuse to derive an entry across languages by ingestion, and record a cross-language relationship only as an explicit mapping.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "inferred",
+          "evidence": [
+            "mahalath-product-design:design-work/product-iomr/design-basis.md#Language peers"
+          ],
+          "inference": "Refinement of the root purpose. The wording follows the language-peers section and is for review."
+        }
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "refines",
+        "from": "intent-language-peers",
+        "to": "intent-differentiated-meanings",
+        "rationale": "This refinement narrows the root purpose and does not replace it.",
+        "id": "intent-language-peers-refines-intent-differentiated-meanings"
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "outcome-addressable-meaning",
+        "type": "Outcome",
+        "name": "Addressable meaning",
+        "description": "A consumer can address one meaning by a stable label after the human word or the definition changes, and can still read the earlier definition.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "inferred",
+          "evidence": [
+            "mahalath-product-design:design-work/product-iomr/design-basis.md#Stable identity"
+          ],
+          "inference": "Observable form of the stable-identity refinement. The measure names the specified fixture and is not a test result.",
+          "measure": "On the fixture, the cultivated-ground meaning keeps its label when its definition is revised, and the earlier definition text remains readable."
+        }
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "delivers",
+        "from": "outcome-addressable-meaning",
+        "to": "intent-stable-meaning-identity",
+        "rationale": "This outcome is the observable fulfilment of that refinement.",
+        "id": "outcome-addressable-meaning-delivers-intent-stable-meaning-identity"
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "outcome-distinct-frames",
+        "type": "Outcome",
+        "name": "Distinct frames",
+        "description": "A consumer can see two framed meanings of one word as distinct, see an explicit broader relation where one is recorded, and see an unsettled candidate as unsettled.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "inferred",
+          "evidence": [
+            "mahalath-product-design:design-work/product-iomr/design-basis.md#Frames and hierarchy"
+          ],
+          "inference": "Observable form of the frames refinement. The measure names the specified fixture and is not a test result.",
+          "measure": "The fixture keeps cultivated ground and a region of influence as two framed meanings of field. A third candidate stays disputed and is not presented as accepted."
+        }
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "delivers",
+        "from": "outcome-distinct-frames",
+        "to": "intent-frames-and-hierarchy",
+        "rationale": "This outcome is the observable fulfilment of that refinement.",
+        "id": "outcome-distinct-frames-delivers-intent-frames-and-hierarchy"
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "outcome-explicit-cross-language-mapping",
+        "type": "Outcome",
+        "name": "Explicit cross-language mapping",
+        "description": "A consumer can see a peer-language entry as its own label and a mapping as an explicit declared relation that does not translate either definition.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "inferred",
+          "evidence": [
+            "mahalath-product-design:design-work/product-iomr/design-basis.md#Language peers"
+          ],
+          "inference": "Observable form of the language-peers refinement. The measure names the specified fixture and is not a test result.",
+          "measure": "The fixture's peer-language entry has its own label. The mapping is an explicit partial overlap. Neither definition is rewritten as a translation. An unresolved mapping is not shown as accepted."
+        }
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "delivers",
+        "from": "outcome-explicit-cross-language-mapping",
+        "to": "intent-language-peers",
+        "rationale": "This outcome is the observable fulfilment of that refinement.",
+        "id": "outcome-explicit-cross-language-mapping-delivers-intent-language-peers"
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "model-record-meaning",
+        "type": "Model",
+        "name": "Record a meaning",
+        "description": "The lexicographer records a meaning, its opaque label and its definitions. Mahalath keeps the label stable and keeps older definition text readable.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "inferred",
+          "evidence": [
+            "mahalath-product-design:design-work/product-iomr/design-basis.md#Stable identity"
+          ],
+          "inference": "Interaction that produces the addressable meaning. The lexicographer records. Mahalath keeps the label and the history."
+        },
+        "interaction": [
+          "human-system"
+        ]
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "serves",
+        "from": "model-record-meaning",
+        "to": "outcome-addressable-meaning",
+        "rationale": "This interaction is what produces the observable outcome.",
+        "id": "model-record-meaning-serves-outcome-addressable-meaning"
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "involves",
+        "from": "model-record-meaning",
+        "to": "actor-lexicographer",
+        "rationale": "This participant takes part in the interaction.",
+        "id": "model-record-meaning-involves-actor-lexicographer"
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "involves",
+        "from": "model-record-meaning",
+        "to": "system-mahalath",
+        "rationale": "This participant takes part in the interaction.",
+        "id": "model-record-meaning-involves-system-mahalath"
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "model-differentiate-frames",
+        "type": "Model",
+        "name": "Differentiate frames",
+        "description": "The lexicographer records named frames of one human word and any explicit broader relation. Mahalath keeps the frames distinct and keeps an unsettled candidate visible.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "inferred",
+          "evidence": [
+            "mahalath-product-design:design-work/product-iomr/design-basis.md#Frames and hierarchy"
+          ],
+          "inference": "Interaction that produces the distinct frames. It does not choose whether a frame is a new identity."
+        },
+        "interaction": [
+          "human-system"
+        ]
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "serves",
+        "from": "model-differentiate-frames",
+        "to": "outcome-distinct-frames",
+        "rationale": "This interaction is what produces the observable outcome.",
+        "id": "model-differentiate-frames-serves-outcome-distinct-frames"
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "involves",
+        "from": "model-differentiate-frames",
+        "to": "actor-lexicographer",
+        "rationale": "This participant takes part in the interaction.",
+        "id": "model-differentiate-frames-involves-actor-lexicographer"
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "involves",
+        "from": "model-differentiate-frames",
+        "to": "system-mahalath",
+        "rationale": "This participant takes part in the interaction.",
+        "id": "model-differentiate-frames-involves-system-mahalath"
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "model-map-across-languages",
+        "type": "Model",
+        "name": "Map across languages",
+        "description": "The lexicographer records a cross-language mapping that names both entries and a declared relation. Mahalath stores that assertion and does not translate either entry.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "inferred",
+          "evidence": [
+            "mahalath-product-design:design-work/product-iomr/design-basis.md#Language peers"
+          ],
+          "inference": "Interaction that produces the explicit mapping. A person records it. Mahalath does not derive one language from another."
+        },
+        "interaction": [
+          "human-system"
+        ]
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "serves",
+        "from": "model-map-across-languages",
+        "to": "outcome-explicit-cross-language-mapping",
+        "rationale": "This interaction is what produces the observable outcome.",
+        "id": "model-map-across-languages-serves-outcome-explicit-cross-language-mapping"
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "involves",
+        "from": "model-map-across-languages",
+        "to": "actor-lexicographer",
+        "rationale": "This participant takes part in the interaction.",
+        "id": "model-map-across-languages-involves-actor-lexicographer"
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "involves",
+        "from": "model-map-across-languages",
+        "to": "system-mahalath",
+        "rationale": "This participant takes part in the interaction.",
+        "id": "model-map-across-languages-involves-system-mahalath"
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "requirement-opaque-stable-label",
+        "type": "Requirement",
+        "name": "Opaque label stays stable",
+        "description": "Mahalath SHALL give a meaning an opaque label that does not change when the human word changes or when a definition is revised.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "derived",
+          "evidence": [
+            "mahalath-product-design:design-work/product-iomr/design-basis.md#Stable identity"
+          ],
+          "acceptance": "The fixture's two framed meanings have two labels. Revising the first definition does not change its label. The human word is a handle, not the identity."
+        }
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "specifies",
+        "from": "requirement-opaque-stable-label",
+        "to": "model-record-meaning",
+        "rationale": "This constraint governs that interaction and is the check for its outcome.",
+        "id": "requirement-opaque-stable-label-specifies-model-record-meaning"
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "requirement-definition-history",
+        "type": "Requirement",
+        "name": "Older definition text stays readable",
+        "description": "Mahalath SHALL keep older definition text readable when a later definition becomes the active one.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "stated",
+          "evidence": [
+            "mahalath-product-design:design-work/product-iomr/design-basis.md#Stable identity",
+            "owner-direction-2026-12-07:design-work/product-iomr/owner-direction-2026-12-07.md#OQ-001"
+          ],
+          "acceptance": "Revising the fixture's first meaning leaves the earlier text readable and does not present it as deleted."
+        }
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "specifies",
+        "from": "requirement-definition-history",
+        "to": "model-record-meaning",
+        "rationale": "This constraint governs that interaction and is the check for its outcome.",
+        "id": "requirement-definition-history-specifies-model-record-meaning"
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "requirement-provenance-on-definition",
+        "type": "Requirement",
+        "name": "Each definition carries provenance",
+        "description": "Mahalath SHALL record provenance on each definition for who or what wrote it.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "derived",
+          "evidence": [
+            "mahalath-product-design:design-work/product-iomr/design-basis.md#Stable identity"
+          ],
+          "acceptance": "The revised definition and the earlier definition each carry provenance. The fixture does not invent an author."
+        }
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "specifies",
+        "from": "requirement-provenance-on-definition",
+        "to": "model-record-meaning",
+        "rationale": "This constraint governs that interaction and is the check for its outcome.",
+        "id": "requirement-provenance-on-definition-specifies-model-record-meaning"
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "requirement-frames-stay-distinct",
+        "type": "Requirement",
+        "name": "Frames of one word stay distinct",
+        "description": "Mahalath SHALL assign separate identities to materially distinct meanings that share a word and allow contextual uses of the same meaning to share an identity. Lexical similarity and confidence alone SHALL NOT trigger merges or splits.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "stated",
+          "evidence": [
+            "mahalath-product-design:design-work/product-iomr/design-basis.md#Frames and hierarchy",
+            "owner-direction-2026-12-07:design-work/product-iomr/owner-direction-2026-12-07.md#OQ-001"
+          ],
+          "acceptance": "Two senses of field use separate identities. Two uses of one sense and its corrective definition revision retain one identity."
+        }
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "specifies",
+        "from": "requirement-frames-stay-distinct",
+        "to": "model-differentiate-frames",
+        "rationale": "This constraint governs that interaction and is the check for its outcome.",
+        "id": "requirement-frames-stay-distinct-specifies-model-differentiate-frames"
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "requirement-hierarchy-is-explicit",
+        "type": "Requirement",
+        "name": "Hierarchy is an explicit broader relation",
+        "description": "Mahalath SHALL record a hierarchy only as an explicit broader relation, and SHALL NOT infer that relation from the spelling of a word.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "derived",
+          "evidence": [
+            "mahalath-product-design:design-work/product-iomr/design-basis.md#Frames and hierarchy"
+          ],
+          "acceptance": "No broader relation appears unless it is explicitly recorded. Sharing the word field does not create one."
+        }
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "specifies",
+        "from": "requirement-hierarchy-is-explicit",
+        "to": "model-differentiate-frames",
+        "rationale": "This constraint governs that interaction and is the check for its outcome.",
+        "id": "requirement-hierarchy-is-explicit-specifies-model-differentiate-frames"
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "requirement-ambiguity-stays-visible",
+        "type": "Requirement",
+        "name": "Unsettled ambiguity stays visible",
+        "description": "Mahalath SHALL keep ambiguity it has not settled visible, and SHALL NOT present a disputed meaning as accepted.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "stated",
+          "evidence": [
+            "mahalath-product-design:design-work/product-iomr/design-basis.md#Frames and hierarchy",
+            "owner-direction-2026-12-07:design-work/product-iomr/owner-direction-2026-12-07.md#OQ-002"
+          ],
+          "acceptance": "The fixture's third candidate stays disputed and is not presented as accepted."
+        }
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "specifies",
+        "from": "requirement-ambiguity-stays-visible",
+        "to": "model-differentiate-frames",
+        "rationale": "This constraint governs that interaction and is the check for its outcome.",
+        "id": "requirement-ambiguity-stays-visible-specifies-model-differentiate-frames"
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "requirement-languages-are-peers",
+        "type": "Requirement",
+        "name": "Languages are peers",
+        "description": "Mahalath SHALL keep each lexicon in one language, and SHALL NOT derive an entry in one language from an entry in another by ingestion.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "derived",
+          "evidence": [
+            "mahalath-product-design:design-work/product-iomr/design-basis.md#Language peers"
+          ],
+          "acceptance": "The fixture's peer-language entry is a separate label. It is not created by translating the English definition."
+        }
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "specifies",
+        "from": "requirement-languages-are-peers",
+        "to": "model-map-across-languages",
+        "rationale": "This constraint governs that interaction and is the check for its outcome.",
+        "id": "requirement-languages-are-peers-specifies-model-map-across-languages"
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "requirement-mapping-is-not-translation",
+        "type": "Requirement",
+        "name": "A mapping is not a translation",
+        "description": "Mahalath SHALL record a cross-language relationship as an explicit mapping assertion that names both entries and a declared relation, and SHALL NOT treat that assertion as a translation or as a silent equivalence.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "stated",
+          "evidence": [
+            "mahalath-product-design:design-work/product-iomr/design-basis.md#Meaning boundary",
+            "owner-direction-2026-12-07:design-work/product-iomr/owner-direction-2026-12-07.md#OQ-002"
+          ],
+          "acceptance": "The fixture mapping is an explicit partial overlap. Treating it as a translation fails the check. The two definitions stay in their own languages."
+        }
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "specifies",
+        "from": "requirement-mapping-is-not-translation",
+        "to": "model-map-across-languages",
+        "rationale": "This constraint governs that interaction and is the check for its outcome.",
+        "id": "requirement-mapping-is-not-translation-specifies-model-map-across-languages"
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "requirement-disputed-mapping-stays-unresolved",
+        "type": "Requirement",
+        "name": "Unresolved mappings stay distinct",
+        "description": "Mahalath SHALL keep unresolved and rejected mappings distinct from accepted ones.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "derived",
+          "evidence": [
+            "mahalath-product-design:design-work/product-iomr/design-basis.md#Language peers"
+          ],
+          "acceptance": "A mapping the fixture does not accept is not presented as accepted. This requirement does not choose a confidence threshold."
+        }
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "specifies",
+        "from": "requirement-disputed-mapping-stays-unresolved",
+        "to": "model-map-across-languages",
+        "rationale": "This constraint governs that interaction and is the check for its outcome.",
+        "id": "requirement-disputed-mapping-stays-unresolved-specifies-model-map-across-languages"
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "requirement-no-required-persistence-engine",
+        "type": "Requirement",
+        "name": "No required persistence engine",
+        "description": "Mahalath SHALL NOT require a particular persistence engine.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "stated",
+          "evidence": [
+            "mahalath-product-design:design-work/product-iomr/design-basis.md#Meaning boundary",
+            "owner-direction-2026-12-07:design-work/product-iomr/owner-direction-2026-12-07.md#OQ-003"
+          ],
+          "acceptance": "The model names no storage product and creates no dependency. The fixture does not prescribe a store."
+        }
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "specifies",
+        "from": "requirement-no-required-persistence-engine",
+        "to": "model-record-meaning",
+        "rationale": "This constraint governs that interaction and is the check for its outcome.",
+        "id": "requirement-no-required-persistence-engine-specifies-model-record-meaning"
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "specifies",
+        "from": "requirement-no-required-persistence-engine",
+        "to": "model-differentiate-frames",
+        "rationale": "This constraint governs that interaction and is the check for its outcome.",
+        "id": "requirement-no-required-persistence-engine-specifies-model-differentiate-frames"
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "specifies",
+        "from": "requirement-no-required-persistence-engine",
+        "to": "model-map-across-languages",
+        "rationale": "This constraint governs that interaction and is the check for its outcome.",
+        "id": "requirement-no-required-persistence-engine-specifies-model-map-across-languages"
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "requirement-mahalath-does-not-judge-significance",
+        "type": "Requirement",
+        "name": "Mahalath does not judge significance",
+        "description": "Mahalath SHALL NOT decide that a meaning is cognitively significant, pertinent, or the right one to apply.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "derived",
+          "evidence": [
+            "mahalath-product-design:design-work/product-iomr/design-basis.md#Meaning boundary"
+          ],
+          "acceptance": "The model records no cognitive judgement and names no Abigail intent. The fixture does not raise confidence because an external passage exists."
+        }
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "specifies",
+        "from": "requirement-mahalath-does-not-judge-significance",
+        "to": "model-record-meaning",
+        "rationale": "This constraint governs that interaction and is the check for its outcome.",
+        "id": "requirement-mahalath-does-not-judge-significance-specifies-model-record-meaning"
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "specifies",
+        "from": "requirement-mahalath-does-not-judge-significance",
+        "to": "model-differentiate-frames",
+        "rationale": "This constraint governs that interaction and is the check for its outcome.",
+        "id": "requirement-mahalath-does-not-judge-significance-specifies-model-differentiate-frames"
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "specifies",
+        "from": "requirement-mahalath-does-not-judge-significance",
+        "to": "model-map-across-languages",
+        "rationale": "This constraint governs that interaction and is the check for its outcome.",
+        "id": "requirement-mahalath-does-not-judge-significance-specifies-model-map-across-languages"
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "constrains",
+        "from": "decision-meaning-boundary",
+        "to": "requirement-opaque-stable-label",
+        "rationale": "The stated boundary constrains this record and does not by itself approve the model.",
+        "id": "decision-meaning-boundary-constrains-requirement-opaque-stable-label"
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "constrains",
+        "from": "decision-meaning-boundary",
+        "to": "requirement-definition-history",
+        "rationale": "The stated boundary constrains this record and does not by itself approve the model.",
+        "id": "decision-meaning-boundary-constrains-requirement-definition-history"
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "constrains",
+        "from": "decision-meaning-boundary",
+        "to": "requirement-provenance-on-definition",
+        "rationale": "The stated boundary constrains this record and does not by itself approve the model.",
+        "id": "decision-meaning-boundary-constrains-requirement-provenance-on-definition"
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "constrains",
+        "from": "decision-meaning-boundary",
+        "to": "requirement-hierarchy-is-explicit",
+        "rationale": "The stated boundary constrains this record and does not by itself approve the model.",
+        "id": "decision-meaning-boundary-constrains-requirement-hierarchy-is-explicit"
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "constrains",
+        "from": "decision-meaning-boundary",
+        "to": "requirement-ambiguity-stays-visible",
+        "rationale": "The stated boundary constrains this record and does not by itself approve the model.",
+        "id": "decision-meaning-boundary-constrains-requirement-ambiguity-stays-visible"
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "constrains",
+        "from": "decision-meaning-boundary",
+        "to": "requirement-languages-are-peers",
+        "rationale": "The stated boundary constrains this record and does not by itself approve the model.",
+        "id": "decision-meaning-boundary-constrains-requirement-languages-are-peers"
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "constrains",
+        "from": "decision-meaning-boundary",
+        "to": "requirement-mapping-is-not-translation",
+        "rationale": "The stated boundary constrains this record and does not by itself approve the model.",
+        "id": "decision-meaning-boundary-constrains-requirement-mapping-is-not-translation"
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "constrains",
+        "from": "decision-meaning-boundary",
+        "to": "requirement-disputed-mapping-stays-unresolved",
+        "rationale": "The stated boundary constrains this record and does not by itself approve the model.",
+        "id": "decision-meaning-boundary-constrains-requirement-disputed-mapping-stays-unresolved"
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "constrains",
+        "from": "decision-meaning-boundary",
+        "to": "requirement-no-required-persistence-engine",
+        "rationale": "The stated boundary constrains this record and does not by itself approve the model.",
+        "id": "decision-meaning-boundary-constrains-requirement-no-required-persistence-engine"
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "constrains",
+        "from": "decision-meaning-boundary",
+        "to": "requirement-mahalath-does-not-judge-significance",
+        "rationale": "The stated boundary constrains this record and does not by itself approve the model.",
+        "id": "decision-meaning-boundary-constrains-requirement-mahalath-does-not-judge-significance"
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "constrains",
+        "from": "decision-meaning-boundary",
+        "to": "model-record-meaning",
+        "rationale": "The stated boundary constrains this record and does not by itself approve the model.",
+        "id": "decision-meaning-boundary-constrains-model-record-meaning"
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "constrains",
+        "from": "decision-meaning-boundary",
+        "to": "model-differentiate-frames",
+        "rationale": "The stated boundary constrains this record and does not by itself approve the model.",
+        "id": "decision-meaning-boundary-constrains-model-differentiate-frames"
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "constrains",
+        "from": "decision-meaning-boundary",
+        "to": "model-map-across-languages",
+        "rationale": "The stated boundary constrains this record and does not by itself approve the model.",
+        "id": "decision-meaning-boundary-constrains-model-map-across-languages"
+      }
+    },
+    {
+      "op": "add_question",
+      "question": {
+        "ID": "OQ-001",
+        "Question": "Is a framed meaning a new stable identity, or a definition context on one identity?",
+        "Context": "Owner direction is recorded in BUILD-NEXT.md and issue comment 7492833691.",
+        "Raised by": "initial modelling tranche",
+        "Date raised": "2026-12-07",
+        "Status": "resolved",
+        "Risk Level": "High",
+        "Owner": "product owner",
+        "Blocks": "requirement-frames-stay-distinct",
+        "Resolution": "Stable identity follows meaning. Distinct meanings can share a word, and contextual uses can share a meaning. A definition correction retains the identity and its history. Material semantic differences require separate identities or an explicit relationship. No automatic splitting or merging by lexical similarity or confidence.",
+        "Evidence": "owner-direction-2026-12-07:design-work/product-iomr/owner-direction-2026-12-07.md#OQ-001"
+      }
+    },
+    {
+      "op": "add_question",
+      "question": {
+        "ID": "OQ-002",
+        "Question": "Which visible uncertainty must stay unresolved rather than accepted?",
+        "Context": "Owner direction is recorded in BUILD-NEXT.md and issue comment 7492833691.",
+        "Raised by": "initial modelling tranche",
+        "Date raised": "2026-12-07",
+        "Status": "resolved",
+        "Risk Level": "Medium",
+        "Owner": "product owner",
+        "Blocks": "requirement-ambiguity-stays-visible",
+        "Resolution": "Preserve unresolved alternatives, dispute, evidence and provenance distinctly. Record peer-language mappings explicitly and retain uncertainty. No compulsory numeric threshold or silent equivalence.",
+        "Evidence": "owner-direction-2026-12-07:design-work/product-iomr/owner-direction-2026-12-07.md#OQ-002"
+      }
+    },
+    {
+      "op": "add_question",
+      "question": {
+        "ID": "OQ-003",
+        "Question": "Is any persistence product, including Tirzah, a later store for this lexicon?",
+        "Context": "Owner direction is recorded in BUILD-NEXT.md and issue comment 7492833691.",
+        "Raised by": "initial modelling tranche",
+        "Date raised": "2026-12-07",
+        "Status": "resolved",
+        "Risk Level": "Medium",
+        "Owner": "product owner",
+        "Blocks": "requirement-no-required-persistence-engine",
+        "Resolution": "Tirzah is an optional persistence candidate. Compare the public experimental contract without replacing the current store or introducing a dependency.",
+        "Evidence": "owner-direction-2026-12-07:design-work/product-iomr/owner-direction-2026-12-07.md#OQ-003"
+      }
+    },
+    {
+      "op": "add_question",
+      "question": {
+        "ID": "OQ-004",
+        "Question": "Which of the proposed Abigail intent ids, once committed, may this lexicon inform?",
+        "Context": "Candidate contribution to Abigail intent-differentiate-meaning through stable meanings, relations and evidence that a CUV can reference. Abigail owns cognitive value, pertinence and selection. A lexicon entry does not establish a CUV or decide which meaning applies. Collective work includes contextual many-to-many CUV correspondence, explicit unresolved overlap or indistinction, and the authority for each correspondence. The exact consumer event contract, deferred lifecycle ownership, quiet-period scheduling and dependency-directed reconsideration remain unsettled.",
+        "Raised by": "initial modelling tranche",
+        "Date raised": "2026-12-07",
+        "Status": "open",
+        "Risk Level": "Medium",
+        "Owner": "product owner",
+        "Blocks": "collective-integration",
+        "Resolution": "Candidate contribution to Abigail intent-differentiate-meaning through stable meanings, relations and evidence that a CUV can reference. Abigail owns cognitive value, pertinence and selection. A lexicon entry does not establish a CUV or decide which meaning applies.",
+        "Evidence": "owner-direction-2026-12-07:design-work/product-iomr/owner-direction-2026-12-07.md#OQ-004; owner-direction-2026-12-08:BUILD-NEXT.md#OWNER DIRECTION ADDENDUM — 8 December 2026, evening"
+      }
+    },
+    {
+      "op": "declare_source",
+      "source": {
+        "alias": "owner-direction-2026-12-08",
+        "path": "BUILD-NEXT.md",
+        "ref": "1e55a348d25e197022a2375ed32f73132b973695"
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "requirement-authorised-semantic-intake",
+        "type": "Requirement",
+        "name": "Authorised semantic intake",
+        "description": "Mahalath SHALL accept disclosed candidate expressions with contextual and occurrence provenance for semantic consideration. Receipt SHALL preserve the distinction between candidate, unresolved work, applicable existing meaning and governed adoption.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "derived",
+          "evidence": [
+            "owner-direction-2026-12-08:BUILD-NEXT.md#OWNER DIRECTION ADDENDUM — 8 December 2026, evening"
+          ],
+          "acceptance": "A familiar word with changed context and a rare consequential phrase are recorded with their own evidence. Replaying an occurrence does not admit a new meaning."
+        }
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "specifies",
+        "from": "requirement-authorised-semantic-intake",
+        "to": "model-differentiate-frames",
+        "rationale": "Acceptance governs this interaction.",
+        "id": "requirement-authorised-semantic-intake-specifies-model-differentiate-frames"
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "constrains",
+        "from": "decision-meaning-boundary",
+        "to": "requirement-authorised-semantic-intake",
+        "rationale": "The lexicon governs meaning. Consumers govern cognitive use.",
+        "id": "decision-meaning-boundary-constrains-requirement-authorised-semantic-intake"
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "requirement-deferred-semantic-consideration",
+        "type": "Requirement",
+        "name": "Deferred semantic consideration",
+        "description": "Mahalath SHALL support deferred consideration where immediate resolution is unnecessary. Deferred work SHALL retain source and contextual distinctions, and allow bounded term-by-term consideration and replay without duplicating an occurrence.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "derived",
+          "evidence": [
+            "owner-direction-2026-12-08:BUILD-NEXT.md#OWNER DIRECTION ADDENDUM — 8 December 2026, evening"
+          ],
+          "acceptance": "A small batch can be retried after interruption, retains separate occurrences and contexts, and leaves unprocessed candidates pending."
+        }
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "specifies",
+        "from": "requirement-deferred-semantic-consideration",
+        "to": "model-differentiate-frames",
+        "rationale": "Acceptance governs this interaction.",
+        "id": "requirement-deferred-semantic-consideration-specifies-model-differentiate-frames"
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "constrains",
+        "from": "decision-meaning-boundary",
+        "to": "requirement-deferred-semantic-consideration",
+        "rationale": "The lexicon governs meaning. Consumers govern cognitive use.",
+        "id": "decision-meaning-boundary-constrains-requirement-deferred-semantic-consideration"
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "requirement-exact-semantic-evolution-references",
+        "type": "Requirement",
+        "name": "Exact semantic evolution references",
+        "description": "Mahalath SHALL distinguish maturation of the same meaning from a material shift. Every recorded evolution SHALL expose the previous and current exact definition or relationship revisions and scope for authorised reconsideration. Prior records stay readable.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "stated",
+          "evidence": [
+            "owner-direction-2026-12-08:BUILD-NEXT.md#OWNER DIRECTION ADDENDUM — 8 December 2026, evening"
+          ],
+          "acceptance": "Maturation retains identity and exposes both exact revisions. Material shift preserves the earlier reference and the governed identity or relation decision. A no-change repetition creates no evolution."
+        }
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "specifies",
+        "from": "requirement-exact-semantic-evolution-references",
+        "to": "model-record-meaning",
+        "rationale": "Acceptance governs this interaction.",
+        "id": "requirement-exact-semantic-evolution-references-specifies-model-record-meaning"
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "constrains",
+        "from": "decision-meaning-boundary",
+        "to": "requirement-exact-semantic-evolution-references",
+        "rationale": "The lexicon governs meaning. Consumers govern cognitive use.",
+        "id": "decision-meaning-boundary-constrains-requirement-exact-semantic-evolution-references"
+      }
+    },
+    {
+      "op": "declare_source",
+      "source": {
+        "alias": "mahalath-m1-tranche",
+        "path": "BUILD-NEXT.md",
+        "ref": "418654495209c68badf87246e5a12278ec138051"
+      }
+    },
+    {
+      "op": "declare_source",
+      "source": {
+        "alias": "mahalath-m1-evidence",
+        "path": "design-work/product-iomr/m1/M1-EVIDENCE.md",
+        "ref": "1b5293fe25c9c4d5c738878212fe3a28e6e478d3"
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "requirement-grounded-definition-admission",
+        "type": "Requirement",
+        "name": "Grounded definition admission",
+        "description": "Mahalath SHALL admit a definition only with exact occurrence grounds that the storing supplier verifies against the authorised input bytes. Model output alone SHALL NOT admit a definition.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "stated",
+          "acceptance": "Admission without grounds, with grounds that do not quote the label, with grounds from another scope, or with absent or denied grounds is refused; denied and absent are indistinguishable.",
+          "inference": "Stated by the M1 tranche (no definition admission solely from model output). Requiring the ground to quote the label is an implementation choice.",
+          "evidence": [
+            "mahalath-m1-tranche:BUILD-NEXT.md#P0 — live semantic intake and evolution",
+            "mahalath-m1-evidence:design-work/product-iomr/m1/M1-EVIDENCE.md#What was built"
+          ]
+        }
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "specifies",
+        "from": "requirement-grounded-definition-admission",
+        "to": "model-record-meaning",
+        "rationale": "Acceptance governs recording and evolving a meaning.",
+        "id": "requirement-grounded-definition-admission-specifies-model-record-meaning"
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "constrains",
+        "from": "decision-meaning-boundary",
+        "to": "requirement-grounded-definition-admission",
+        "rationale": "The lexicon governs meaning. Consumers govern cognitive use.",
+        "id": "decision-meaning-boundary-constrains-requirement-grounded-definition-admission"
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "requirement-reconsideration-once-per-evolution",
+        "type": "Requirement",
+        "name": "Reconsideration once per evolution",
+        "description": "Each recorded maturation or shift SHALL be offered for reconsideration exactly once logically, across restart and duplicate delivery, through host-owned durable work keyed by the evolution's exact acknowledgement key. Mahalath SHALL NOT own a queue, store or scheduler, and reconsideration need not change interpretation, identity or adoption.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "stated",
+          "acceptance": "After a real process restart, re-delivering the same evolution writes nothing; one reconsideration runs and publishes with an exact trigger revision recheck; a superseded trigger is not published; foreground priority and model unavailability defer without losing work.",
+          "inference": "Stated by M1 tranche items (1) and (2). Using Tirzah work records and Abigail's run_once at exact pins is the verified integration, not a mandatory supplier.",
+          "evidence": [
+            "mahalath-m1-tranche:BUILD-NEXT.md#P0 — live semantic intake and evolution",
+            "mahalath-m1-evidence:design-work/product-iomr/m1/M1-EVIDENCE.md#Real three-way continuity example"
+          ]
+        }
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "specifies",
+        "from": "requirement-reconsideration-once-per-evolution",
+        "to": "model-record-meaning",
+        "rationale": "Acceptance governs recording and evolving a meaning.",
+        "id": "requirement-reconsideration-once-per-evolution-specifies-model-record-meaning"
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "constrains",
+        "from": "decision-meaning-boundary",
+        "to": "requirement-reconsideration-once-per-evolution",
+        "rationale": "The lexicon governs meaning. Consumers govern cognitive use.",
+        "id": "decision-meaning-boundary-constrains-requirement-reconsideration-once-per-evolution"
+      }
+    },
+    {
+      "op": "add_question",
+      "question": {
+        "ID": "OQ-005",
+        "Question": "Should a shift mark the earlier meaning superseded within its scope, or keep both current so the label stays ambiguous until reviewed?",
+        "Context": "After the M1 shift both meanings remain current and the label resolves ambiguous; nothing is overwritten.",
+        "Raised by": "M1 implementation (Claude Opus 5.5)",
+        "Date raised": "2026-12-09",
+        "Status": "open",
+        "Risk Level": "Medium",
+        "Owner": "product owner",
+        "Blocks": "None",
+        "Resolution": "unresolved",
+        "Evidence": "mahalath-m1-evidence:design-work/product-iomr/m1/M1-EVIDENCE.md#Interface findings and gaps"
+      }
+    },
+    {
+      "op": "add_question",
+      "question": {
+        "ID": "OQ-006",
+        "Question": "Which candidate selection policy (score cutoff, consequence override or task relevance) should be the default, and who may configure it?",
+        "Context": "M1 holdout: three of four targets under every policy; a score-2 cutoff drops the rare consequential item entirely. One run of seven items decides nothing.",
+        "Raised by": "M1 implementation (Claude Opus 5.5)",
+        "Date raised": "2026-12-09",
+        "Status": "open",
+        "Risk Level": "Medium",
+        "Owner": "product owner",
+        "Blocks": "None",
+        "Resolution": "unresolved",
+        "Evidence": "mahalath-m1-evidence:design-work/product-iomr/m1/M1-EVIDENCE.md#Independent holdout with a frontier model"
+      }
+    },
+    {
+      "op": "add_question",
+      "question": {
+        "ID": "OQ-007",
+        "Question": "Should Tirzah keys be scope-local rather than store-global?",
+        "Context": "Mahalath prefixes every key with its scope after a second scope could not reuse a contract key. Collective question owned by Tirzah.",
+        "Raised by": "M1 implementation (Claude Opus 5.5)",
+        "Date raised": "2026-12-09",
+        "Status": "open",
+        "Risk Level": "Medium",
+        "Owner": "product owner",
+        "Blocks": "None",
+        "Resolution": "unresolved",
+        "Evidence": "mahalath-m1-evidence:design-work/product-iomr/m1/M1-EVIDENCE.md#Interface findings and gaps"
+      }
+    }
+  ],
+  "base_revision": "b0575c839cabaeec8d675b3c9060f628a9bef3816cb6f83d987985a2c61cca66",
+  "origin": "ai-inferred",
+  "author": "Grok",
+  "state": "proposed",
+  "id": "proposal-e3d250eb0f4b1b4aac457133"
+}

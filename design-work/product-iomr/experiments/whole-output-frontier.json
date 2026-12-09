@@ -1,0 +1,71 @@
+{
+  "candidates": [
+    {
+      "id": "A",
+      "expression": "field",
+      "evidence": [
+        "The eastern field was harvested yesterday.",
+        "leave the consignee field blank unless customs supplies an identifier"
+      ],
+      "category": "shift",
+      "score": 2,
+      "reason": "The first use denotes agricultural land. The second denotes a place to enter consignee information."
+    },
+    {
+      "id": "B",
+      "expression": "verified",
+      "evidence": [
+        "marked verified after the checksum matched",
+        "only a successful restore on a clean machine counts as verified"
+      ],
+      "category": "shift",
+      "score": 2,
+      "reason": "A matching checksum previously sufficed. The new audit instruction requires a successful restore on a clean machine."
+    },
+    {
+      "id": "C",
+      "expression": "trapped-key interlock",
+      "evidence": [
+        "Abandon the lift if a trapped-key interlock",
+        "permits opening the guard before the drum stops"
+      ],
+      "category": "definition",
+      "score": 1,
+      "reason": "The instruction names a specialized device and gives a condition for abandoning the lift. It leaves the device itself unexplained."
+    },
+    {
+      "id": "D",
+      "expression": "air-gapped",
+      "evidence": [
+        "The switch room is described as air-gapped.",
+        "The inspector saw a temporary cable during maintenance",
+        "the report does not say whether it was connected"
+      ],
+      "category": "unresolved",
+      "score": 1,
+      "reason": "The cable raises a question about whether the label applied during maintenance. Its connection status is unknown, and the report gives no revised criterion."
+    },
+    {
+      "id": "E",
+      "expression": "seal",
+      "evidence": [
+        "The seal prevents water entering the case. Yesterday it was inspected indoors.",
+        "Today it was inspected in daylight. The seal prevents water entering the case."
+      ],
+      "category": "unchanged",
+      "score": 0,
+      "reason": "The repeated statement assigns the seal the same function. Only the inspection circumstances vary."
+    },
+    {
+      "id": "F",
+      "expression": "downstream steward",
+      "evidence": [
+        "The notes call a third team a downstream steward",
+        "someone accountable for records or someone entitled to receive them"
+      ],
+      "category": "unresolved",
+      "score": 2,
+      "reason": "The notes leave open whether the role confers responsibility for records or entitlement to receive them."
+    }
+  ]
+}
