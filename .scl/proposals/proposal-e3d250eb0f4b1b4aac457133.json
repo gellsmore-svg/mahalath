@@ -1053,6 +1053,148 @@
         "rationale": "The lexicon governs meaning. Consumers govern cognitive use.",
         "id": "decision-meaning-boundary-constrains-requirement-exact-semantic-evolution-references"
       }
+    },
+    {
+      "op": "declare_source",
+      "source": {
+        "alias": "mahalath-m1-tranche",
+        "path": "BUILD-NEXT.md",
+        "ref": "418654495209c68badf87246e5a12278ec138051"
+      }
+    },
+    {
+      "op": "declare_source",
+      "source": {
+        "alias": "mahalath-m1-evidence",
+        "path": "design-work/product-iomr/m1/M1-EVIDENCE.md",
+        "ref": "1b5293fe25c9c4d5c738878212fe3a28e6e478d3"
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "requirement-grounded-definition-admission",
+        "type": "Requirement",
+        "name": "Grounded definition admission",
+        "description": "Mahalath SHALL admit a definition only with exact occurrence grounds that the storing supplier verifies against the authorised input bytes. Model output alone SHALL NOT admit a definition.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "stated",
+          "acceptance": "Admission without grounds, with grounds that do not quote the label, with grounds from another scope, or with absent or denied grounds is refused; denied and absent are indistinguishable.",
+          "inference": "Stated by the M1 tranche (no definition admission solely from model output). Requiring the ground to quote the label is an implementation choice.",
+          "evidence": [
+            "mahalath-m1-tranche:BUILD-NEXT.md#P0 — live semantic intake and evolution",
+            "mahalath-m1-evidence:design-work/product-iomr/m1/M1-EVIDENCE.md#What was built"
+          ]
+        }
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "specifies",
+        "from": "requirement-grounded-definition-admission",
+        "to": "model-record-meaning",
+        "rationale": "Acceptance governs recording and evolving a meaning.",
+        "id": "requirement-grounded-definition-admission-specifies-model-record-meaning"
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "constrains",
+        "from": "decision-meaning-boundary",
+        "to": "requirement-grounded-definition-admission",
+        "rationale": "The lexicon governs meaning. Consumers govern cognitive use.",
+        "id": "decision-meaning-boundary-constrains-requirement-grounded-definition-admission"
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "requirement-reconsideration-once-per-evolution",
+        "type": "Requirement",
+        "name": "Reconsideration once per evolution",
+        "description": "Each recorded maturation or shift SHALL be offered for reconsideration exactly once logically, across restart and duplicate delivery, through host-owned durable work keyed by the evolution's exact acknowledgement key. Mahalath SHALL NOT own a queue, store or scheduler, and reconsideration need not change interpretation, identity or adoption.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "stated",
+          "acceptance": "After a real process restart, re-delivering the same evolution writes nothing; one reconsideration runs and publishes with an exact trigger revision recheck; a superseded trigger is not published; foreground priority and model unavailability defer without losing work.",
+          "inference": "Stated by M1 tranche items (1) and (2). Using Tirzah work records and Abigail's run_once at exact pins is the verified integration, not a mandatory supplier.",
+          "evidence": [
+            "mahalath-m1-tranche:BUILD-NEXT.md#P0 — live semantic intake and evolution",
+            "mahalath-m1-evidence:design-work/product-iomr/m1/M1-EVIDENCE.md#Real three-way continuity example"
+          ]
+        }
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "specifies",
+        "from": "requirement-reconsideration-once-per-evolution",
+        "to": "model-record-meaning",
+        "rationale": "Acceptance governs recording and evolving a meaning.",
+        "id": "requirement-reconsideration-once-per-evolution-specifies-model-record-meaning"
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "constrains",
+        "from": "decision-meaning-boundary",
+        "to": "requirement-reconsideration-once-per-evolution",
+        "rationale": "The lexicon governs meaning. Consumers govern cognitive use.",
+        "id": "decision-meaning-boundary-constrains-requirement-reconsideration-once-per-evolution"
+      }
+    },
+    {
+      "op": "add_question",
+      "question": {
+        "ID": "OQ-005",
+        "Question": "Should a shift mark the earlier meaning superseded within its scope, or keep both current so the label stays ambiguous until reviewed?",
+        "Context": "After the M1 shift both meanings remain current and the label resolves ambiguous; nothing is overwritten.",
+        "Raised by": "M1 implementation (Claude Opus 5.5)",
+        "Date raised": "2026-12-09",
+        "Status": "open",
+        "Risk Level": "Medium",
+        "Owner": "product owner",
+        "Blocks": "None",
+        "Resolution": "unresolved",
+        "Evidence": "mahalath-m1-evidence:design-work/product-iomr/m1/M1-EVIDENCE.md#Interface findings and gaps"
+      }
+    },
+    {
+      "op": "add_question",
+      "question": {
+        "ID": "OQ-006",
+        "Question": "Which candidate selection policy (score cutoff, consequence override or task relevance) should be the default, and who may configure it?",
+        "Context": "M1 holdout: three of four targets under every policy; a score-2 cutoff drops the rare consequential item entirely. One run of seven items decides nothing.",
+        "Raised by": "M1 implementation (Claude Opus 5.5)",
+        "Date raised": "2026-12-09",
+        "Status": "open",
+        "Risk Level": "Medium",
+        "Owner": "product owner",
+        "Blocks": "None",
+        "Resolution": "unresolved",
+        "Evidence": "mahalath-m1-evidence:design-work/product-iomr/m1/M1-EVIDENCE.md#Independent holdout with a frontier model"
+      }
+    },
+    {
+      "op": "add_question",
+      "question": {
+        "ID": "OQ-007",
+        "Question": "Should Tirzah keys be scope-local rather than store-global?",
+        "Context": "Mahalath prefixes every key with its scope after a second scope could not reuse a contract key. Collective question owned by Tirzah.",
+        "Raised by": "M1 implementation (Claude Opus 5.5)",
+        "Date raised": "2026-12-09",
+        "Status": "open",
+        "Risk Level": "Medium",
+        "Owner": "product owner",
+        "Blocks": "None",
+        "Resolution": "unresolved",
+        "Evidence": "mahalath-m1-evidence:design-work/product-iomr/m1/M1-EVIDENCE.md#Interface findings and gaps"
+      }
     }
   ],
   "base_revision": "b0575c839cabaeec8d675b3c9060f628a9bef3816cb6f83d987985a2c61cca66",

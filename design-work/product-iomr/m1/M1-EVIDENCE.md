@@ -138,3 +138,26 @@ Results against the pre-committed key:
 - **Not done.** Live reconsideration by a model (as opposed to the
   structural runner), packaging of the cross-repo fixture beyond these
   pins, and Windows runs.
+
+## IOMR amendment through SCL
+
+`update_proposal` through SCL main `a84347d`, which contains the reviewed
+`13f11014`. The canonical model files were not edited.
+
+| Item | Value |
+| --- | --- |
+| Base model revision | `b0575c839cabaeec8d675b3c9060f628a9bef3816cb6f83d987985a2c61cca66` (unchanged) |
+| Proposal | `proposal-e3d250eb0f4b1b4aac457133` |
+| Revision | `882569109e07…` → `361992ee493717f59b919f894706add43ace9d96ba6150858e47f7f82267428f` |
+| Preview | Valid with 0 findings, nothing destructive. Candidate `77335366cc966d0ff5ee5f29bea2bc677437ac712d05097dfbea9af285743689`; digest `6e7609c143b16d2d8ac83a68523e609cdfd43a4558aa51eed13fe2449d8b8665` |
+| State | `proposed`, `approval_verified: false`. Nothing was approved. |
+
+The amendment kept all 83 earlier changes and added 11:
+
+- **Two sources:** the M1 tranche at `4186544`, and this evidence file at
+  `1b5293f`.
+- **Two stated requirements:** grounded definition admission, and
+  reconsideration once per evolution. Each `specifies` the record-meaning
+  model and is constrained by the meaning-boundary decision.
+- **Three open questions:** OQ-005 (shift supersession), OQ-006 (candidate
+  policy) and OQ-007 (scope-local Tirzah keys).
