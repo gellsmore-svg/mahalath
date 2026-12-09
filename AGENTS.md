@@ -1,3 +1,9 @@
+# Current execution direction — 9 December 2026
+
+M1: persistent cognitive continuity. Fetch and base work on latest `origin/design/product-iomr` ([PR #29](https://github.com/gellsmore-svg/mahalath/pull/29)); do not implement the tranche on main. Read [BUILD-NEXT.md](https://github.com/gellsmore-svg/mahalath/blob/design/product-iomr/BUILD-NEXT.md) (first CURRENT NEXT TRANCHE) and execute its bounded implementation and acceptance criteria. Preserve work; no reset/force-push. Earlier routing below is historical where superseded. Keep existing governance constraints, use your own authorised frontier model, maintain IOMR via reviewed SCL, commit/push runnable code/tests/evidence, no fabricated approval.
+
+---
+
 # Active development — 7 December 2026
 
 Current task: [PR #29](https://github.com/gellsmore-svg/mahalath/pull/29) on `origin/design/product-iomr`. If starting on main, fetch that active branch and base new work on its latest commit; preserve other work, no reset or force-push. Read its root `BUILD-NEXT.md` and execute the bounded owner-authorised independent experiment.
