@@ -54,6 +54,25 @@ class SemanticResult:
 
 
 @dataclass(frozen=True)
+class ContextualReading:
+    """Read-only assessment relating a disclosed occurrence to a disclosed lexicon."""
+
+    occurrence: OccurrenceRef
+    source_sha256: str
+    meaning_scope: str
+    state: Literal["existing", "ambiguous", "deferred"]
+    candidates: tuple[DefinitionRef, ...] = ()
+
+    def __post_init__(self):
+        if not self.source_sha256 or not self.meaning_scope:
+            raise ValueError("A contextual reading needs a source digest and meaning scope")
+        count = len(self.candidates)
+        state = "existing" if count == 1 else "ambiguous" if count else "deferred"
+        if self.state != state or any(ref.scope != self.meaning_scope for ref in self.candidates):
+            raise ValueError("Reading state and candidates must agree within the disclosed meaning scope")
+
+
+@dataclass(frozen=True)
 class EvolutionEvent:
     kind: Literal["maturation", "shift"]
     previous: DefinitionRef

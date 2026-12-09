@@ -29,7 +29,14 @@ import hashlib
 import json
 import re
 
-from .semantic_intake import DefinitionRef, EvolutionEvent, OccurrenceRef, SemanticResult, SupersessionCandidate
+from .semantic_intake import (
+    ContextualReading,
+    DefinitionRef,
+    EvolutionEvent,
+    OccurrenceRef,
+    SemanticResult,
+    SupersessionCandidate,
+)
 
 REQUIRED_FEATURES = {"typed-attributes", "discovery-paging", "attested-speaker", "work-records"}
 MEANING_TYPES = {
@@ -185,6 +192,46 @@ class TirzahLexicon:
         if candidates:
             return SemanticResult(occurrence, "ambiguous", candidates, (occurrence,))
         return SemanticResult(occurrence, "deferred", (), (occurrence,))
+
+    def resolve_span(
+        self, span, *, source_scope: str, context_id: str, applicable: tuple[DefinitionRef, ...] | None = None,
+    ) -> ContextualReading:
+        """Assess an exact source occurrence under a separately authorised lexicon.
+
+        Without host-supplied applicability, report current matching expressions
+        as candidates. An explicit selection may retain an exact historical
+        definition. This read never admits, supersedes or schedules anything.
+        """
+        from tirzah.experimental.consumer import Span, Unavailable
+        from tirzah.experimental.features import API_FEATURES
+
+        if "exact-batch-reads" not in API_FEATURES:
+            raise RuntimeError("Contextual span resolution needs Tirzah exact batch reads")
+        if not isinstance(span, Span):
+            raise ValueError("Expected an exact source span")
+        scopes = (source_scope, self.scope)
+        source, = self.engine.read_exact(self.principal, span.source, scopes=scopes)
+        if source["scope"] != source_scope or span.end > len(source["text"]):
+            raise Unavailable("Requested material is unavailable.")
+        label = source["text"][span.start:span.end].casefold()
+        if applicable is None:
+            candidates = self.meanings_for(label)
+        else:
+            candidates = tuple(dict.fromkeys(applicable))
+        if any(ref.scope != self.scope for ref in candidates):
+            raise Unavailable("Requested material is unavailable.")
+        refs = tuple(self._ref("entity", ref.meaning_id, ref.revision) for ref in candidates)
+        source, *meanings = self.engine.read_exact(self.principal, span.source, *refs, scopes=scopes)
+        for record in meanings:
+            if record["scope"] != self.scope or record["type"] != "meaning":
+                raise Unavailable("Requested material is unavailable.")
+            if record["attributes"]["label"].casefold() != label:
+                raise ValueError("An applicable meaning must match the exact expression")
+        occurrence = OccurrenceRef(
+            source_scope, span.source.key, str(span.source.revision), span.start, span.end, self.language, context_id,
+        )
+        state = "existing" if len(candidates) == 1 else "ambiguous" if candidates else "deferred"
+        return ContextualReading(occurrence, source["sha256"], self.scope, state, candidates)
 
     def admit(self, label: str, sense: str, grounds: tuple[OccurrenceRef, ...]) -> DefinitionRef:
         """Host-authorised admission of a new meaning identity with verified grounds."""
