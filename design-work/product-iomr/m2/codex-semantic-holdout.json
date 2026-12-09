@@ -1,0 +1,101 @@
+{
+  "model": "gpt-6.2-sol",
+  "route": "Codex CLI 0.174.0 headless ChatGPT",
+  "prompt": "Each item below is a raw input received while working on the stated active task. Extract expressions of substantive semantic interest from the input text. Quote each expression exactly and give distinct exact supporting substrings from the text. Categorise each as: shift (a changed sense or criterion), definition (an expression whose meaning needs establishing), unresolved (unsettled meaning or application), or unchanged (stable meaning; an incident or repetition does not change it). Give score 0 (no semantic review needed), 1 (plausible) or 2 (clear); consequence 0-2 (how much would go wrong if the meaning were misunderstood); task_relevance 0-2 (relevance to the active task); and a short reason. Use only the given text. If an item has nothing of substantive semantic interest, return nothing for it. Return only JSON: {\"candidates\": [{\"id\", \"expression\", \"evidence\", \"category\", \"score\", \"consequence\", \"task_relevance\", \"reason\"}]}.\n{\n  \"H1\": {\n    \"task\": \"Prepare the switching sequence for re-energising feeder 4.\",\n    \"text\": \"Before re-energising, confirm the earthing-switch interlock shows locked. The commissioning notes mention it once, on page 31.\"\n  },\n  \"H2\": {\n    \"task\": \"Summarise the week's facilities issues.\",\n    \"text\": \"The meeting room was booked for Tuesday. The coffee machine was cold again and someone left the window open.\"\n  },\n  \"H3\": {\n    \"task\": \"Check whether the supplier met its milestone.\",\n    \"text\": \"In this contract, delivered means the files were uploaded to the escrow bucket, not that the client received them.\"\n  },\n  \"H4\": {\n    \"task\": \"Assign renewal calls for this month.\",\n    \"text\": \"Last quarter a priority customer meant annual spend over one million pounds. The new sales plan uses priority customer for any account inside its renewal window.\"\n  },\n  \"H5\": {\n    \"task\": \"Confirm the pump suits the 35 bar test.\",\n    \"text\": \"The pump is rated for 40 bar. As the datasheet says, the pump is rated for 40 bar.\"\n  },\n  \"H6\": {\n    \"task\": \"Decide whether contractors may enter site B tomorrow.\",\n    \"text\": \"The handover says site B is clear. It does not say whether that means cleared of staff or cleared by the security review.\"\n  },\n  \"H7\": {\n    \"task\": \"Write the incident note for theatre 2.\",\n    \"text\": \"The sterile field was breached when a glove tore; the team re-established the sterile field before continuing.\"\n  }\n}",
+  "raw": "{\n  \"candidates\": [\n    {\n      \"id\": \"H1\",\n      \"expression\": \"locked\",\n      \"evidence\": [\n        \"confirm the earthing-switch interlock shows locked\",\n        \"The commissioning notes mention it once, on page 31.\"\n      ],\n      \"category\": \"definition\",\n      \"score\": 1,\n      \"consequence\": 2,\n      \"task_relevance\": 2,\n      \"reason\": \"The switching sequence depends on what the interlock indication confirms, which the text leaves implicit.\"\n    },\n    {\n      \"id\": \"H3\",\n      \"expression\": \"delivered\",\n      \"evidence\": [\n        \"the files were uploaded to the escrow bucket\",\n        \"not that the client received them\"\n      ],\n      \"category\": \"definition\",\n      \"score\": 2,\n      \"consequence\": 2,\n      \"task_relevance\": 2,\n      \"reason\": \"The contract makes escrow upload the criterion for assessing the supplier's milestone.\"\n    },\n    {\n      \"id\": \"H4\",\n      \"expression\": \"priority customer\",\n      \"evidence\": [\n        \"Last quarter a priority customer meant annual spend over one million pounds.\",\n        \"The new sales plan uses priority customer for any account inside its renewal window.\"\n      ],\n      \"category\": \"shift\",\n      \"score\": 2,\n      \"consequence\": 2,\n      \"task_relevance\": 2,\n      \"reason\": \"The new plan bases renewal-call priority on account timing, replacing the previous spending threshold.\"\n    },\n    {\n      \"id\": \"H5\",\n      \"expression\": \"rated for 40 bar\",\n      \"evidence\": [\n        \"The pump is rated for 40 bar.\",\n        \"As the datasheet says, the pump is rated for 40 bar.\"\n      ],\n      \"category\": \"unchanged\",\n      \"score\": 0,\n      \"consequence\": 2,\n      \"task_relevance\": 2,\n      \"reason\": \"Both statements give the same pressure rating, which is directly relevant to the 35 bar test.\"\n    },\n    {\n      \"id\": \"H6\",\n      \"expression\": \"clear\",\n      \"evidence\": [\n        \"The handover says site B is clear.\",\n        \"cleared of staff\",\n        \"cleared by the security review\"\n      ],\n      \"category\": \"unresolved\",\n      \"score\": 2,\n      \"consequence\": 2,\n      \"task_relevance\": 2,\n      \"reason\": \"The handover leaves open whether it reports staff absence or security clearance, which affects the contractor entry decision.\"\n    },\n    {\n      \"id\": \"H7\",\n      \"expression\": \"sterile field\",\n      \"evidence\": [\n        \"The sterile field was breached when a glove tore\",\n        \"the team re-established the sterile field before continuing\"\n      ],\n      \"category\": \"unchanged\",\n      \"score\": 0,\n      \"consequence\": 2,\n      \"task_relevance\": 2,\n      \"reason\": \"The breach and restoration are events involving the same concept, both central to the incident note.\"\n    }\n  ]\n}",
+  "score": {
+    "policies": {
+      "score>=1": {
+        "matched": [
+          "H3",
+          "H4",
+          "H6"
+        ],
+        "missed": [
+          "H1"
+        ],
+        "false_positive": [
+          [
+            "H1",
+            "locked",
+            "definition"
+          ]
+        ],
+        "rare_consequential_kept": false
+      },
+      "score>=2": {
+        "matched": [
+          "H3",
+          "H4",
+          "H6"
+        ],
+        "missed": [
+          "H1"
+        ],
+        "false_positive": [],
+        "rare_consequential_kept": false
+      },
+      "score>=1 or consequence=2": {
+        "matched": [
+          "H3",
+          "H4",
+          "H6"
+        ],
+        "missed": [
+          "H1"
+        ],
+        "false_positive": [
+          [
+            "H1",
+            "locked",
+            "definition"
+          ],
+          [
+            "H5",
+            "rated for 40 bar",
+            "unchanged"
+          ],
+          [
+            "H7",
+            "sterile field",
+            "unchanged"
+          ]
+        ],
+        "rare_consequential_kept": false
+      },
+      "score>=1 and (task>=1 or consequence=2)": {
+        "matched": [
+          "H3",
+          "H4",
+          "H6"
+        ],
+        "missed": [
+          "H1"
+        ],
+        "false_positive": [
+          [
+            "H1",
+            "locked",
+            "definition"
+          ]
+        ],
+        "rare_consequential_kept": false
+      }
+    },
+    "rows_on_negative_cases": [
+      [
+        "H5",
+        "rated for 40 bar",
+        "unchanged",
+        0
+      ],
+      [
+        "H7",
+        "sterile field",
+        "unchanged",
+        0
+      ]
+    ],
+    "total_rows": 6
+  }
+}

@@ -187,3 +187,37 @@ def test_a_worker_without_authority_gets_nothing(setup):
     read_current, publish_current, _ = _host(engine, OUTSIDER)
     assert run_once(_job(item), foreground_active=lambda: False, read_current=read_current,
                     runner=Runner(), publish_current=publish_current) == "unavailable"
+
+
+def test_host_context_can_select_exact_historical_sense_without_adopting_it(setup):
+    _, lexicon, verified, ground = setup
+    event = lexicon.mature(verified, "the checksum matched against a signed manifest", ground)
+    lexicon.shift(event.current, "a documented restore passed", ground)
+    assert lexicon.resolve(ground[0]).state == "ambiguous"
+    assert lexicon.resolve(ground[0], applicable=(verified,)).candidates == (verified,)
+    assert lexicon.resolve(ground[0], applicable=()).state == "deferred"
+    assert lexicon.sense(verified)["sense"] == "the checksum matched"
+
+
+def test_cannot_label_a_readable_foreign_span_as_local(setup):
+    from dataclasses import replace
+
+    engine, lexicon, _, _ = setup
+    other = TirzahLexicon(engine, HOST, OTHER)
+    other.configure()
+    source = other.record_input("remote", "Verified means a valid handover.")
+    real = other.occurrences(source, "Verified", "other")[0]
+    with pytest.raises(ValueError, match="outside the lexicon scope"):
+        lexicon.resolve(replace(real, scope=SCOPE))
+    with pytest.raises(ValueError, match="outside the lexicon scope"):
+        lexicon.occurrences(source, "Verified", "mislabelled")
+
+
+def test_supersession_proposal_keeps_coexisting_meanings(setup):
+    engine, lexicon, verified, ground = setup
+    alternative = lexicon.shift(verified, "a witnessed recovery succeeded", ground).current
+    before = engine.revision(HOST, SCOPE)
+    candidate = lexicon.propose_supersession(verified, alternative, ground, "Review within the recovery context.")
+    assert candidate.previous == verified and candidate.successor == alternative
+    assert engine.revision(HOST, SCOPE) == before
+    assert lexicon.resolve(ground[0]).state == "ambiguous"

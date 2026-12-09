@@ -29,7 +29,7 @@ import hashlib
 import json
 import re
 
-from .semantic_intake import DefinitionRef, EvolutionEvent, OccurrenceRef, SemanticResult
+from .semantic_intake import DefinitionRef, EvolutionEvent, OccurrenceRef, SemanticResult, SupersessionCandidate
 
 REQUIRED_FEATURES = {"typed-attributes", "discovery-paging", "attested-speaker", "work-records"}
 MEANING_TYPES = {
@@ -109,7 +109,10 @@ class TirzahLexicon:
 
     def occurrences(self, source, expression: str, context_id: str) -> tuple[OccurrenceRef, ...]:
         """Every exact, case-insensitive, word-bounded occurrence of ``expression``."""
-        text = self.engine.read(self.principal, source)["text"]
+        record = self.engine.read(self.principal, source)
+        if source.kind != "source" or record["scope"] != self.scope:
+            raise ValueError("Source is outside the lexicon scope")
+        text = record["text"]
         pattern = re.compile(r"(?<!\w)" + re.escape(expression) + r"(?!\w)", re.IGNORECASE)
         return tuple(
             OccurrenceRef(self.scope, source.key, str(source.revision), m.start(), m.end(), self.language, context_id)
@@ -126,6 +129,9 @@ class TirzahLexicon:
             if ground.scope != self.scope:
                 raise ValueError("Grounds must come from this disclosed scope")
             span = Span(self._ref("source", ground.source_id, ground.source_revision), ground.start, ground.end)
+            record = self.engine.read(self.principal, span.source)
+            if record["scope"] != self.scope:
+                raise ValueError("Source is outside the lexicon scope")
             quoted = self.engine.read_span(self.principal, span)["text"]  # raises Unavailable if denied/absent
             if label is not None and quoted.casefold() != label.casefold():
                 raise ValueError("A ground must quote the label it supports")
@@ -149,16 +155,31 @@ class TirzahLexicon:
                 return tuple(found)
 
     def sense(self, definition: DefinitionRef) -> dict:
+        if definition.scope != self.scope:
+            raise ValueError("Definition is outside the lexicon scope")
         record = self.engine.read(self.principal, self._ref("entity", definition.meaning_id, definition.revision))
+        if record["scope"] != self.scope or record["type"] != "meaning":
+            raise ValueError("Definition is outside the lexicon scope")
         return dict(record["attributes"])
 
-    def resolve(self, occurrence: OccurrenceRef) -> SemanticResult:
-        """existing (one meaning), ambiguous (several in scope) or deferred (none)."""
+    def resolve(
+        self, occurrence: OccurrenceRef, *, applicable: tuple[DefinitionRef, ...] | None = None,
+    ) -> SemanticResult:
+        """Resolve against current senses or explicit contextual selections by the host.
+
+        An explicit selection can quote an earlier revision. The lexicon verifies
+        scope and label; the host owns the judgement of contextual applicability.
+        """
         label = self.engine.read_span(
             self.principal,
             self._verify((occurrence,))[0],
         )["text"]
-        candidates = self.meanings_for(label)
+        if applicable is None:
+            candidates = self.meanings_for(label)
+        else:
+            candidates = tuple(dict.fromkeys(applicable))
+            if any(self.sense(ref)["label"].casefold() != label.casefold() for ref in candidates):
+                raise ValueError("An applicable meaning must match the exact expression")
         if len(candidates) == 1:
             return SemanticResult(occurrence, "existing", candidates, (occurrence,))
         if candidates:
@@ -168,16 +189,19 @@ class TirzahLexicon:
     def admit(self, label: str, sense: str, grounds: tuple[OccurrenceRef, ...]) -> DefinitionRef:
         """Host-authorised admission of a new meaning identity with verified grounds."""
         self._verify(grounds, label)
+        key = self._next_meaning_key(label)
+        with self._edit() as change:
+            ref = change.entity(key, self.scope, "meaning", attributes={"label": label, "sense": sense})
+        return DefinitionRef(self.scope, ref.key, str(ref.revision))
+
+    def _next_meaning_key(self, label: str) -> str:
         existing = {ref.meaning_id for ref in self.meanings_for(label)}
         number = 1
         while self.key(f"meaning-{_slug(label)}-{number}") in existing or self._exists(
             self.key(f"meaning-{_slug(label)}-{number}")
         ):
             number += 1
-        key = self.key(f"meaning-{_slug(label)}-{number}")
-        with self._edit() as change:
-            ref = change.entity(key, self.scope, "meaning", attributes={"label": label, "sense": sense})
-        return DefinitionRef(self.scope, ref.key, str(ref.revision))
+        return self.key(f"meaning-{_slug(label)}-{number}")
 
     def _exists(self, key: str) -> bool:
         from tirzah.experimental.consumer import Unavailable
@@ -206,17 +230,31 @@ class TirzahLexicon:
         """A changed meaning: a new identity linked to the previous one by grounded ``shifted_from``."""
         label = self.sense(current)["label"]
         spans = self._verify(grounds, label)
-        new = self.admit(label, sense, grounds)
+        key = self._next_meaning_key(label)
         with self._edit() as change:
+            ref = change.entity(key, self.scope, "meaning", attributes={"label": label, "sense": sense})
             change.assertion(
-                self.key(f"shift-{new.meaning_id.split('__', 1)[-1]}"),
+                self.key(f"shift-{key.split('__', 1)[-1]}"),
                 self.scope,
                 "shifted_from",
-                self._ref("entity", new.meaning_id, new.revision),
+                ref,
                 self._ref("entity", current.meaning_id, current.revision),
                 (spans,),
             )
-        return EvolutionEvent("shift", current, new, grounds)
+        return EvolutionEvent("shift", current, DefinitionRef(self.scope, ref.key, str(ref.revision)), grounds)
+
+    def propose_supersession(
+        self, previous: DefinitionRef, successor: DefinitionRef,
+        grounds: tuple[OccurrenceRef, ...], rationale: str,
+    ) -> SupersessionCandidate:
+        """Prepare scoped review input while leaving both exact meanings readable."""
+        if previous.meaning_id == successor.meaning_id or not rationale.strip():
+            raise ValueError("Supersession needs distinct meaning identities and a rationale")
+        label = self.sense(previous)["label"]
+        if self.sense(successor)["label"].casefold() != label.casefold():
+            raise ValueError("Supersession candidates must concern the same expression")
+        self._verify(grounds, label)
+        return SupersessionCandidate(previous, successor, grounds, rationale)
 
     # --- Reconsideration -------------------------------------------------
 

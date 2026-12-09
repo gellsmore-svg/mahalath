@@ -73,3 +73,13 @@ class EvolutionEvent:
     @property
     def acknowledgement_key(self):
         return self.previous, self.current
+
+
+@dataclass(frozen=True)
+class SupersessionCandidate:
+    """Scope-specific review of two coexisting exact definitions."""
+
+    previous: DefinitionRef
+    successor: DefinitionRef
+    grounds: tuple[OccurrenceRef, ...]
+    rationale: str
