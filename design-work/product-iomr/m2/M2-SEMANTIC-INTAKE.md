@@ -25,3 +25,11 @@ Action and expression matched the precommitted rubric in four of five cases with
 ## Open questions
 
 OQ-004 remains open for contextual value and future CUV correspondence. OQ-005 remains open for supersession. OQ-006 remains open for when consequential change merits investigation and for cases where extra context could introduce misleading direction. A follow-up would exercise the same case without revealing the term in the contextual understanding, then vary its purpose or the available evidence. OQ-007 remains open for scope-local keys in the memory layer. Semantic significance remains a relation between a meaning and a consequential reasoning transition under a particular purpose, with the consumer owning commitment and authority.
+
+## Pending model revision
+
+SCL main `596e51fce87e6326f17c8e33e3dc2a5fa569e08c` updated proposal `proposal-e3d250eb0f4b1b4aac457133`. Current base `b0575c839cabaeec8d675b3c9060f628a9bef3816cb6f83d987985a2c61cca66`. Previous proposal `361992ee493717f59b919f894706add43ace9d96ba6150858e47f7f82267428f`. Revised proposal `6b8b4590b6e65d16b17238bd7dc40f940e80b9929c1c68d7982c655d8c7af8f8`. Candidate `e64332dc23582359b4f9ea34c297a2804d307e0371a29bf5bb81ad3e7046c04f`.
+
+The proposal adds exact occurrence and unresolved applicability evidence under the existing definition-history, visible-ambiguity and exact-evolution requirements. It also keeps OQ-006 open with the comparative observation. Canonical validation, proposal validation and preview returned valid with zero findings. Candidate coverage reported zero cycles. The proposal remains open and the candidate awaits approval.
+
+The full Mahalath suite with real Tirzah and baseline Abigail checkouts reported 583 passes, including 13 focused adapter and reconsideration tests. Set `MAHALATH_TIRZAH_ROOT` and `MAHALATH_ABIGAIL_ROOT` to the verified checkouts to run the adapter suite.
