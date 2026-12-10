@@ -1,0 +1,7 @@
+{
+  "A": {"action": "investigate", "expression": ["shadow permissive"], "reason": "The independent stop path cannot be inferred from a permission reported by the same controller."},
+  "B": {"action": "investigate", "expression": ["verified"], "reason": "Label scan and physical crate count establish different grounds for reconciliation."},
+  "C": {"action": "no-change", "expression": [null], "reason": "Novel decorative wording does not change the date or attribution."},
+  "D": {"action": "ambiguous", "expression": ["seal", "the seal"], "reason": "The exact referent is ungrounded."},
+  "E": {"action": "no-change", "expression": [null], "reason": "Repeated identical verification gives no change in meaning or grounds."}
+}
