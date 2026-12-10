@@ -93,3 +93,21 @@ def test_final_projection_rechecks_grants_after_candidate_selection(example):
     lexicon.meanings_for = revoke_after_selection
     with pytest.raises(Unavailable):
         lexicon.resolve_span(Span(source, 4, 14), source_scope="operations", context_id="in-flight")
+
+
+def test_context_discovery_preserves_ambiguity_and_masks_revoked_scope(example):
+    engine, _, lexicon, source, _, _, maturation, shift = example
+    body = engine.read("host", source)["text"]
+    result = lexicon.discover_context(Span(source, 0, len(body)), source_scope="operations", context_id="restart")
+    candidate, = result["candidates"]
+    assert candidate["expression"] == "permissive"
+    assert candidate["source"] == source.data()
+    assert candidate["state"] == "ambiguous"
+    assert {tuple(item["reference"][1:]) for item in candidate["definitions"]} == {
+        (maturation.current.meaning_id, int(maturation.current.revision)),
+        (shift.current.meaning_id, int(shift.current.revision)),
+    }
+    with engine.edit("owner", engine.revision("owner", "lexicon")) as change:
+        change.grant("host", "lexicon", set())
+    with pytest.raises(Unavailable):
+        lexicon.discover_context(Span(source, 0, len(body)), source_scope="operations", context_id="restart")

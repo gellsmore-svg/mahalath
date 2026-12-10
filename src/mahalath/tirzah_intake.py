@@ -233,6 +233,48 @@ class TirzahLexicon:
         state = "existing" if len(candidates) == 1 else "ambiguous" if candidates else "deferred"
         return ContextualReading(occurrence, source["sha256"], self.scope, state, candidates)
 
+    def discover_context(self, span, *, source_scope: str, context_id: str, limit: int = 4) -> dict:
+        """Find exact candidate definitions in a bounded, already disclosed excerpt."""
+        from tirzah.experimental.consumer import Span, Unavailable
+
+        if not isinstance(span, Span) or type(limit) is not int or not 1 <= limit <= 8:
+            raise ValueError("Supply an exact span and a result bound from one to eight.")
+        scopes = (source_scope, self.scope)
+        source, = self.engine.read_exact(self.principal, span.source, scopes=scopes, current=True)
+        if source["scope"] != source_scope or span.end > len(source["text"]):
+            raise Unavailable("Requested material is unavailable.")
+        page = self.engine.page_latest(self.principal, self.scope, "entity", limit=24)
+        source, *definitions = self.engine.read_exact(
+            self.principal, span.source, *page["refs"], scopes=scopes, current=True,
+        )
+        text = source["text"][span.start:span.end]
+        labels = {}
+        for ref, record in zip(page["refs"], definitions, strict=True):
+            if record["scope"] == self.scope and record["type"] == "meaning":
+                label = record["attributes"]["label"]
+                labels.setdefault(label.casefold(), []).append((ref, record["attributes"]["sense"], label))
+        matches = {}
+        for candidates in labels.values():
+            label = candidates[0][2]
+            for match in re.finditer(r"(?<!\w)" + re.escape(label) + r"(?!\w)", text, re.IGNORECASE):
+                matches[(match.start(), match.end())] = candidates
+        found = []
+        end_of_last = 0
+        for (start, end), candidates in sorted(matches.items(), key=lambda item: (item[0][0], -item[0][1])):
+            if start < end_of_last:
+                continue
+            if len(found) == limit:
+                break
+            end_of_last = end
+            found.append({
+                "source": span.source.data(), "sha256": source["sha256"],
+                "start": span.start + start, "end": span.start + end, "expression": text[start:end],
+                "context": context_id, "meaning_scope": self.scope,
+                "state": "candidate" if len(candidates) == 1 else "ambiguous",
+                "definitions": [{"reference": ref.data(), "sense": sense} for ref, sense, _ in candidates],
+            })
+        return {"candidates": found, "bounded": page["next"] is not None or len(matches) > len(found)}
+
     def admit(self, label: str, sense: str, grounds: tuple[OccurrenceRef, ...]) -> DefinitionRef:
         """Host-authorised admission of a new meaning identity with verified grounds."""
         self._verify(grounds, label)
