@@ -1,5 +1,10 @@
 # CURRENT NEXT TRANCHE — 10 December 2026 evening — M2.7 one mind, automatic retention and pertinence
 
+## Owner clarification — optional personal attribution (10 December)
+
+[Updated owner direction](https://github.com/gellsmore-svg/Abigail/blob/b79ea0dff2ef0a40b4aed9da2cde83fed389e7d4/design-work/initial-product-iomr/OWNER-DIRECTION-20261210.md). Preserve optional contributor provenance for contextual meaning where known, and explicit uncertainty otherwise; one mind can encounter different usages by different people. Do not assume meanings belong to separate participant worlds or infer identity from session/provider. Use existing context and source contracts, no new identity layer.
+
+
 Reviewed branch `codex/m2-contextual-semantic-intake`, #30 73c62700. Earlier directions superseded where inconsistent.
 
 ## P1 — semantic attention and useful automatic retention
