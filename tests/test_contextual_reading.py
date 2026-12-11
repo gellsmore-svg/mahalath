@@ -127,4 +127,5 @@ def test_visible_attention_returns_offsets_and_does_not_capture_prompt(example):
     assert engine.revision("host", "lexicon") == revision
     with engine.edit("owner", revision) as change:
         change.grant("host", "lexicon", set())
-    assert lexicon.discover_visible(text, context_id="turn") == {"candidates": [], "bounded": False}
+    with pytest.raises(Unavailable):
+        lexicon.discover_visible(text, context_id="turn")
