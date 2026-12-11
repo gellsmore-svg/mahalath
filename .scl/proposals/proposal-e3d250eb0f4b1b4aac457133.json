@@ -4,6 +4,14 @@
     {
       "op": "declare_source",
       "source": {
+        "alias": "m28-mahalath-verified",
+        "path": "tests/test_contextual_reading.py",
+        "ref": "4b0a02c586c0512e3057bc537991e5de4e262a10"
+      }
+    },
+    {
+      "op": "declare_source",
+      "source": {
         "alias": "mahalath-product-design",
         "path": "design-work/product-iomr/design-basis.md",
         "ref": "2026-12-07-issue-28-candidate"
@@ -438,9 +446,10 @@
           "basis": "stated",
           "evidence": [
             "mahalath-product-design:design-work/product-iomr/design-basis.md#Stable identity",
-            "owner-direction-2026-12-07:design-work/product-iomr/owner-direction-2026-12-07.md#OQ-001"
+            "owner-direction-2026-12-07:design-work/product-iomr/owner-direction-2026-12-07.md#OQ-001",
+            "mahalath-m2-context-evidence:design-work/product-iomr/m2/M2-SEMANTIC-INTAKE.md#Scoped intake and evolution"
           ],
-          "acceptance": "Revising the fixture's first meaning leaves the earlier text readable and does not present it as deleted."
+          "acceptance": "Revising the fixture's first meaning leaves the earlier text readable and does not present it as deleted. An authorised historical occurrence and meaning remain readable together after source and definition revisions."
         }
       }
     },
@@ -548,9 +557,10 @@
           "basis": "stated",
           "evidence": [
             "mahalath-product-design:design-work/product-iomr/design-basis.md#Frames and hierarchy",
-            "owner-direction-2026-12-07:design-work/product-iomr/owner-direction-2026-12-07.md#OQ-002"
+            "owner-direction-2026-12-07:design-work/product-iomr/owner-direction-2026-12-07.md#OQ-002",
+            "mahalath-m2-context-evidence:design-work/product-iomr/m2/M2-SEMANTIC-INTAKE.md#Scoped intake and evolution"
           ],
-          "acceptance": "The fixture's third candidate stays disputed and is not presented as accepted."
+          "acceptance": "The fixture's third candidate stays disputed and is not presented as accepted. A scoped occurrence with several matching senses reports exact unresolved choices. An explicitly scoped contextual selection has no effect on the governing lexicon."
         }
       }
     },
@@ -954,9 +964,10 @@
         "metadata": {
           "basis": "derived",
           "evidence": [
-            "owner-direction-2026-12-08:BUILD-NEXT.md#OWNER DIRECTION ADDENDUM — 8 December 2026, evening"
+            "owner-direction-2026-12-08:BUILD-NEXT.md#OWNER DIRECTION ADDENDUM — 8 December 2026, evening",
+            "m28-mahalath-verified:tests/test_contextual_reading.py#L114"
           ],
-          "acceptance": "A familiar word with changed context and a rare consequential phrase are recorded with their own evidence. Replaying an occurrence does not admit a new meaning."
+          "acceptance": "A familiar word with changed context and a rare consequential phrase are recorded with their own evidence. Replaying an occurrence does not admit a new meaning. In an unmarked visible excerpt, return bounded candidate definitions with exact offsets and a digest. Preserve ambiguity, scope authorization and the read-only character of candidate discovery."
         }
       }
     },
@@ -1028,7 +1039,8 @@
         "metadata": {
           "basis": "stated",
           "evidence": [
-            "owner-direction-2026-12-08:BUILD-NEXT.md#OWNER DIRECTION ADDENDUM — 8 December 2026, evening"
+            "owner-direction-2026-12-08:BUILD-NEXT.md#OWNER DIRECTION ADDENDUM — 8 December 2026, evening",
+            "mahalath-m2-context-evidence:design-work/product-iomr/m2/M2-SEMANTIC-INTAKE.md#Scoped intake and evolution"
           ],
           "acceptance": "Maturation retains identity and exposes both exact revisions. Material shift preserves the earlier reference and the governed identity or relation decision. A no-change repetition creates no evolution."
         }
@@ -1169,7 +1181,7 @@
       "question": {
         "ID": "OQ-006",
         "Question": "Which candidate selection policy (score cutoff, consequence override or task relevance) should be the default, and who may configure it?",
-        "Context": "M1 holdout: three of four targets under every policy; a score-2 cutoff drops the rare consequential item entirely. One run of seven items decides nothing.",
+        "Context": "M1 holdout: three of four targets under every policy; a score-2 cutoff drops the rare consequential item entirely. One run of seven items decides nothing. M2 compared the same five excerpts with and without scoped reasoning context. Context clarified a consequential rare expression and removed one false positive. No universal threshold was assessed.",
         "Raised by": "M1 implementation (Claude Opus 5.5)",
         "Date raised": "2026-12-09",
         "Status": "open",
@@ -1177,7 +1189,7 @@
         "Owner": "product owner",
         "Blocks": "None",
         "Resolution": "unresolved",
-        "Evidence": "mahalath-m1-evidence:design-work/product-iomr/m1/M1-EVIDENCE.md#Independent holdout with a frontier model"
+        "Evidence": "mahalath-m1-evidence:design-work/product-iomr/m1/M1-EVIDENCE.md#Independent holdout with a frontier model; mahalath-m2-context-evidence:design-work/product-iomr/m2/M2-SEMANTIC-INTAKE.md#Matched frontier comparison"
       }
     },
     {
@@ -1194,6 +1206,14 @@
         "Blocks": "None",
         "Resolution": "unresolved",
         "Evidence": "mahalath-m1-evidence:design-work/product-iomr/m1/M1-EVIDENCE.md#Interface findings and gaps"
+      }
+    },
+    {
+      "op": "declare_source",
+      "source": {
+        "alias": "mahalath-m2-context-evidence",
+        "path": "design-work/product-iomr/m2/M2-SEMANTIC-INTAKE.md",
+        "ref": "78cd4d1d5ea0d4ea7965b4a3cf521a4fe618cfad"
       }
     }
   ],
