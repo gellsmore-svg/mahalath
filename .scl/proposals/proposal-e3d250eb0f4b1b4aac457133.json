@@ -4,6 +4,14 @@
     {
       "op": "declare_source",
       "source": {
+        "alias": "m28-mahalath-verified",
+        "path": "tests/test_contextual_reading.py",
+        "ref": "4b0a02c586c0512e3057bc537991e5de4e262a10"
+      }
+    },
+    {
+      "op": "declare_source",
+      "source": {
         "alias": "mahalath-product-design",
         "path": "design-work/product-iomr/design-basis.md",
         "ref": "2026-12-07-issue-28-candidate"
@@ -956,9 +964,10 @@
         "metadata": {
           "basis": "derived",
           "evidence": [
-            "owner-direction-2026-12-08:BUILD-NEXT.md#OWNER DIRECTION ADDENDUM — 8 December 2026, evening"
+            "owner-direction-2026-12-08:BUILD-NEXT.md#OWNER DIRECTION ADDENDUM — 8 December 2026, evening",
+            "m28-mahalath-verified:tests/test_contextual_reading.py#L114"
           ],
-          "acceptance": "A familiar word with changed context and a rare consequential phrase are recorded with their own evidence. Replaying an occurrence does not admit a new meaning."
+          "acceptance": "A familiar word with changed context and a rare consequential phrase are recorded with their own evidence. Replaying an occurrence does not admit a new meaning. In an unmarked visible excerpt, return bounded candidate definitions with exact offsets and a digest. Preserve ambiguity, scope authorization and the read-only character of candidate discovery."
         }
       }
     },
