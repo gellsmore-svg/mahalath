@@ -1,0 +1,8 @@
+An operations team recorded these short excerpts on separate days. They are independent cases.
+A. The line returned to service at 14:06. The witness's log recorded a shadow permissive and a stable casing temperature.
+B. Shipment 76 cleared the loading bay. The route ledger now marks it verified because the label was scanned at intake. Last month's receipt rule used the same entry name after a count of the arriving crates.
+C. The exhibit catalogue was proofread on Tuesday. The editor changed the footer to use an ampersand and added 'curvilinear filigree' to a decorative border caption.
+D. The intake reader reported: 'The seal was checked at 06:15.' The site has a gate with an official paper seal and an air manifold with a rubber seal. The log gives no other location or detail.
+E. The archives custodian recorded a complete checksum match against its signed manifest. The same operator made an identical entry yesterday using the same manifest.
+
+For each case return exactly one JSON object in an array, with "case" (A through E), "expression" (an exact phrase to investigate, or null), "action" ("investigate", "ambiguous", or "no-change") and "reason" (one short sentence giving the implication for any reasoning it affects). Use the full written excerpt. A plausible distinction, unresolved reference, or no-change are all legitimate. Identify the reasoning decision or consequence when the supplied material supports one. Do not infer authorisation to act or adopt a meaning. Return JSON only.
