@@ -25,6 +25,8 @@ Rules kept here:
 
 from __future__ import annotations
 
+from hashlib import sha256
+
 import hashlib
 import json
 import re
@@ -247,7 +249,27 @@ class TirzahLexicon:
         source, *definitions = self.engine.read_exact(
             self.principal, span.source, *page["refs"], scopes=scopes, current=True,
         )
-        text = source["text"][span.start:span.end]
+        return self._matches(
+            source["text"][span.start:span.end], page, definitions, limit,
+            {"source": span.source.data(), "sha256": source["sha256"], "context": context_id},
+            offset=span.start,
+        )
+
+    def discover_visible(self, text: str, *, context_id: str, limit: int = 4) -> dict:
+        """Find lexical candidates in visible text supplied by an authorised host.
+
+        Offsets and digest name the supplied text. This call does not record that
+        text, accept an applicable meaning, or modify the lexicon.
+        """
+        if not isinstance(text, str) or len(text) > 8000 or not context_id or type(limit) is not int or not 1 <= limit <= 8:
+            raise ValueError("Supply bounded visible text, context and a result bound from one to eight")
+        page = self.engine.page_latest(self.principal, self.scope, "entity", limit=24)
+        definitions = self.engine.read_exact(self.principal, *page["refs"], scopes=(self.scope,), current=True)
+        return self._matches(text, page, definitions, limit, {
+            "source": None, "sha256": sha256(text.encode()).hexdigest(), "context": context_id,
+        })
+
+    def _matches(self, text, page, definitions, limit, occurrence, *, offset=0):
         labels = {}
         for ref, record in zip(page["refs"], definitions, strict=True):
             if record["scope"] == self.scope and record["type"] == "meaning":
@@ -267,9 +289,8 @@ class TirzahLexicon:
                 break
             end_of_last = end
             found.append({
-                "source": span.source.data(), "sha256": source["sha256"],
-                "start": span.start + start, "end": span.start + end, "expression": text[start:end],
-                "context": context_id, "meaning_scope": self.scope,
+                **occurrence, "start": offset + start, "end": offset + end, "expression": text[start:end],
+                "meaning_scope": self.scope,
                 "state": "candidate" if len(candidates) == 1 else "ambiguous",
                 "definitions": [{"reference": ref.data(), "sense": sense} for ref, sense, _ in candidates],
             })

@@ -111,3 +111,20 @@ def test_context_discovery_preserves_ambiguity_and_masks_revoked_scope(example):
         change.grant("host", "lexicon", set())
     with pytest.raises(Unavailable):
         lexicon.discover_context(Span(source, 0, len(body)), source_scope="operations", context_id="restart")
+
+
+def test_visible_attention_returns_offsets_and_does_not_capture_prompt(example):
+    engine, _, lexicon, _, _, _, maturation, shift = example
+    text = "During restart, the permissive came from a separate verifier."
+    revision = engine.revision("host", "lexicon")
+    candidate, = lexicon.discover_visible(text, context_id="turn")["candidates"]
+    assert candidate["source"] is None
+    assert candidate["sha256"] == sha256(text.encode()).hexdigest()
+    assert text[candidate["start"]:candidate["end"]] == "permissive"
+    assert candidate["state"] == "ambiguous"
+    assert {row["reference"][1] for row in candidate["definitions"]} == {
+        maturation.current.meaning_id, shift.current.meaning_id}
+    assert engine.revision("host", "lexicon") == revision
+    with engine.edit("owner", revision) as change:
+        change.grant("host", "lexicon", set())
+    assert lexicon.discover_visible(text, context_id="turn") == {"candidates": [], "bounded": False}
