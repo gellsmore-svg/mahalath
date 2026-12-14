@@ -1195,6 +1195,59 @@
         "Resolution": "unresolved",
         "Evidence": "mahalath-m1-evidence:design-work/product-iomr/m1/M1-EVIDENCE.md#Interface findings and gaps"
       }
+    },
+    {
+      "op": "declare_source",
+      "source": {
+        "alias": "owner-programme-2026-12-14",
+        "path": "design-work/product-iomr/owner-programme-2026-12-14.md",
+        "ref": "owner-programme-2026-12-14"
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "requirement-consumer-sense-profile",
+        "type": "Requirement",
+        "name": "Consumer sense profile",
+        "description": "A consumer SHALL be able to configure the condition under which an additional sense is recorded. The product's default mapping relations SHALL remain available unchanged. Refusal to record an additional sense SHALL be a permission result. That refusal SHALL NOT be a finding that the proposed division is false, and it SHALL NOT be a finding that the consumer's domain policy is true.",
+        "status": "partial",
+        "metadata": {
+          "basis": "inferred",
+          "acceptance": "A consumer can supply a configuration that refuses an additional sense, and the refusal names that configuration rather than declaring the division false. The same request with a configuration that permits the additional sense records it. The mapping relations this model already requires are still the ones a mapping uses.",
+          "inference": "Inferred from the owner programme of 2026-12-14. It asks for an ED-specific research configuration, says not to impose this product's general assumptions where they conflict with the consumer's methodology, and says domain policy stays in the consumer or in its explicit configuration. It also says not to divide a meaning merely because one target-language word is missing. The later instruction that day says an implementation convenience is not an authoritative requirement. This record was written after a profile module already existed. It governs from here and does not adopt that module's function names. requirement-frames-stay-distinct remains the rule that materially distinct meanings keep separate identities. Biblical one-sense policy is not stated here.",
+          "evidence": [
+            "owner-programme-2026-12-14:design-work/product-iomr/owner-programme-2026-12-14.md#ED-specific research configuration",
+            "owner-programme-2026-12-14:design-work/product-iomr/owner-programme-2026-12-14.md#Do not impose Mahalath's general-purpose semantic assumptions"
+          ],
+          "gaps": "The profile module written before this record is a partial realisation. It does not change the default mapping relations. A conflict remains open: a consumer configuration may refuse a split that requirement-frames-stay-distinct would still treat as materially distinct. Biblical policy stays in the consumer configuration."
+        }
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "id": "requirement-consumer-sense-profile-specifies-model-differentiate-frames",
+        "type": "specifies",
+        "from": "requirement-consumer-sense-profile",
+        "to": "model-differentiate-frames",
+        "rationale": "This requirement constrains that interaction."
+      }
+    },
+    {
+      "op": "add_question",
+      "question": {
+        "Question": "When a consumer configuration refuses to record an additional sense, and the meanings are materially distinct under requirement-frames-stay-distinct, which requirement governs?",
+        "Context": "requirement-frames-stay-distinct says materially distinct meanings keep separate identities, and that similarity and confidence alone do not trigger merges or splits. The inferred consumer-profile requirement lets a consumer refuse to record an additional sense, and says that refusal is not a finding that the division is false. The two can conflict when a consumer policy is stricter than material distinctness. This question does not retire either requirement.",
+        "Raised by": "Corpus programme",
+        "Date raised": "2026-12-14",
+        "Status": "open",
+        "Risk Level": "High",
+        "Owner": "Product maintainer",
+        "Blocks": "requirement-consumer-sense-profile, requirement-frames-stay-distinct",
+        "Resolution": "unresolved",
+        "Evidence": "owner-programme-2026-12-14:design-work/product-iomr/owner-programme-2026-12-14.md#ED-specific research configuration"
+      }
     }
   ],
   "base_revision": "b0575c839cabaeec8d675b3c9060f628a9bef3816cb6f83d987985a2c61cca66",

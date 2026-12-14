@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+- `mahalath.research_profile`: a consumer can require one sense unless an extra sense is justified as unrelated use, or allow discovery. Either result is a recording decision, not a finding that the split is true. `STANDARD_MAPPING_RELATIONS` is unchanged. The governing record is the unapproved `requirement-consumer-sense-profile`.
+
 ### Fixed
 - Semantic grounding now requires a final critic ratification of the
   explorer's exact wording, rejects short and wrapped verbatim external
