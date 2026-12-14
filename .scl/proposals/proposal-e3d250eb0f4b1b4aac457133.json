@@ -1248,6 +1248,73 @@
         "Resolution": "unresolved",
         "Evidence": "owner-programme-2026-12-14:design-work/product-iomr/owner-programme-2026-12-14.md#ED-specific research configuration"
       }
+    },
+    {
+      "op": "declare_source",
+      "source": {
+        "alias": "owner-storage-2026-12-14",
+        "path": "design-work/product-iomr/owner-storage-2026-12-14.md",
+        "ref": "owner-storage-2026-12-14"
+      }
+    },
+    {
+      "op": "declare_source",
+      "source": {
+        "alias": "mahalath-json-comparison-2026-12-08",
+        "path": "design-work/product-iomr/build-evidence-2026-12-08.md",
+        "ref": "build-evidence-2026-12-08"
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "requirement-lexicon-reopens-without-a-server",
+        "type": "Requirement",
+        "name": "Lexicon reopens without a server",
+        "description": "Mahalath SHALL record a lexicon and reopen that same lexicon with no database server and no call to another product. An earlier sense SHALL remain readable after a later sense is recorded. The database-backed store SHALL remain available. This requirement does not name a file layout, a lock, or a size bound, and it does not require a named persistence product.",
+        "status": "partial",
+        "metadata": {
+          "basis": "inferred",
+          "acceptance": "A lexicon written with no database server and no other product is closed and reopened and returns the same entry, the earlier sense, and the later sense. A second lexicon root does not return the first lexicon's entries. The database-backed store remains in the product.",
+          "inference": "Inferred on 2026-12-14 from the owner's instruction to solve the storage question, with permission to use Tirzah where appropriate or a Mahalath-owned JSON format. The appropriate store is a Mahalath-owned portable record. Tirzah's experimental JSON contract was already compared: host fields are opaque there and the whole-state snapshot is bounded at 1 MiB, so it is not the lexicon store. Requiring Tirzah would conflict with requirement-no-required-persistence-engine. Resolved OQ-003 still stands: Tirzah remains an optional candidate, the database-backed store is not replaced, and no dependency is introduced. The owner permitted a dedicated format. This record does not make that format the requirement. It was written before that portable record existed.",
+          "evidence": [
+            "owner-storage-2026-12-14:design-work/product-iomr/owner-storage-2026-12-14.md#solve the mahalath storage question",
+            "owner-direction-2026-12-07:design-work/product-iomr/owner-direction-2026-12-07.md#OQ-003",
+            "mahalath-json-comparison-2026-12-08:design-work/product-iomr/build-evidence-2026-12-08.md#1 MiB JSON snapshot"
+          ],
+          "gaps": "The portable record covers lexicon entries, sense history, frames, and cross-language mappings. Debate transcripts, embeddings, chat, and the other database collections stay on the database-backed store. Those modules still import a database client, so the full product still installs that client when a lexicon uses the portable record. The portable record does not debate a mapping and does not apply a majority rule. Tirzah remains the optional candidate in resolved OQ-003 and is not this store. Any file layout is a realisation of this requirement and is not the requirement."
+        }
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "id": "requirement-lexicon-reopens-without-a-server-specifies-model-record-meaning",
+        "type": "specifies",
+        "from": "requirement-lexicon-reopens-without-a-server",
+        "to": "model-record-meaning",
+        "rationale": "Recording and reopening a lexicon constrains the interaction that records meaning."
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "id": "requirement-lexicon-reopens-without-a-server-specifies-model-map-across-languages",
+        "type": "specifies",
+        "from": "requirement-lexicon-reopens-without-a-server",
+        "to": "model-map-across-languages",
+        "rationale": "Reopening a lexicon includes the cross-language mappings recorded for it."
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "id": "decision-meaning-boundary-constrains-requirement-lexicon-reopens-without-a-server",
+        "type": "constrains",
+        "from": "decision-meaning-boundary",
+        "to": "requirement-lexicon-reopens-without-a-server",
+        "rationale": "The stated boundary leaves the persistence engine unnamed, and this requirement keeps that boundary."
+      }
     }
   ],
   "base_revision": "b0575c839cabaeec8d675b3c9060f628a9bef3816cb6f83d987985a2c61cca66",
