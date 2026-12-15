@@ -8,6 +8,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
+- A lexicon sense, its detail, a frame description, and a mapping rationale may span lines. Identifiers stay on one line. An earlier sense still stays readable.
 - `mahalath.lexicon_store`: a lexicon directory records entries, sense history, frames, and cross-language mappings and reopens them with no database server and no other product. An earlier sense stays readable. The database-backed store remains. The governing record is the unapproved `requirement-lexicon-reopens-without-a-server`. Tirzah's experimental JSON contract is not this store.
 - `mahalath.research_profile`: a consumer can require one sense unless an extra sense is justified as unrelated use, or allow discovery. Either result is a recording decision, not a finding that the split is true. `STANDARD_MAPPING_RELATIONS` is unchanged. The governing record is the unapproved `requirement-consumer-sense-profile`.
 

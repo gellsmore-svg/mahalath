@@ -54,6 +54,24 @@ def test_a_second_root_does_not_return_the_first_lexicon(tmp_path):
     assert other.labels() == []
 
 
+def test_a_sense_may_contain_more_than_one_line(tmp_path):
+    store = LexiconStore(tmp_path)
+    prose = "The examined sense.\nIt is not a second sense."
+    store.put_entry(
+        _entry(
+            Sense(
+                text=prose,
+                recorded_at="2026-12-15T00:00:00Z",
+                detail="Supports the same sense.\nIt does not add one.",
+            )
+        )
+    )
+    reopened = LexiconStore(tmp_path).get_entry("MPL-001")
+    assert reopened is not None
+    assert reopened.senses[0].text == prose
+    assert "\n" in reopened.senses[0].detail
+
+
 def test_hebrew_term_reopens(tmp_path):
     store = LexiconStore(tmp_path)
     store.put_entry(

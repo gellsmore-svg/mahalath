@@ -34,6 +34,17 @@ def _text(value: object, what: str) -> str:
     return value
 
 
+def _prose(value: object, what: str, *, allow_empty: bool = False) -> str:
+    """Prose may span lines. Identifiers stay on one line."""
+    if not isinstance(value, str) or "\r" in value:
+        raise LexiconError(f"{what} must be text without a carriage return")
+    if value == "" and allow_empty:
+        return ""
+    if not value.strip():
+        raise LexiconError(f"{what} must not be empty")
+    return value.strip()
+
+
 def _key(value: str, what: str) -> str:
     if _KEY.fullmatch(value) is None:
         raise LexiconError(f"invalid {what}")
@@ -66,9 +77,9 @@ class Sense:
         if context is not None:
             context = _text(context, "context name")
         if detail is not None:
-            detail = _text(detail, "detail")
+            detail = _prose(detail, "detail")
         return cls(
-            text=_text(data.get("text"), "sense text"),
+            text=_prose(data.get("text"), "sense text"),
             recorded_at=_text(data.get("recorded_at"), "recorded_at"),
             context_name=context,
             detail=detail,
@@ -119,7 +130,7 @@ class Frame:
             raise LexiconError("a frame must be an object")
         return cls(
             name=_key(_text(data.get("name"), "frame name"), "frame name"),
-            description=_text(data.get("description"), "frame description"),
+            description=_prose(data.get("description"), "frame description"),
         )
 
 
@@ -152,9 +163,7 @@ class MappingRecord:
     def from_dict(cls, data: object) -> "MappingRecord":
         if not isinstance(data, dict):
             raise LexiconError("a mapping must be an object")
-        rationale = data.get("rationale", "")
-        if not isinstance(rationale, str) or "\n" in rationale or "\r" in rationale:
-            raise LexiconError("rationale must be a single line")
+        rationale = _prose(data.get("rationale", ""), "rationale", allow_empty=True)
         return cls(
             mapping_id=_key(_text(data.get("mapping_id"), "mapping id"), "mapping id"),
             source_label=_label(data.get("source_label")),
