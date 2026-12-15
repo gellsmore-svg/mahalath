@@ -1315,6 +1315,35 @@
         "to": "requirement-lexicon-reopens-without-a-server",
         "rationale": "The stated boundary leaves the persistence engine unnamed, and this requirement keeps that boundary."
       }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "requirement-optional-tirzah-lexicon",
+        "type": "Requirement",
+        "name": "Optional Tirzah lexicon keeps Mahalath ownership",
+        "description": "Mahalath MAY record the same lexicon documents in a Tirzah ledger instance that Mahalath owns. The directory lexicon SHALL remain usable with no database server and no other product. The physical file SHALL NOT decide which product owns a document. A document stored for Mahalath SHALL NOT be written as another product's authoritative copy. An earlier sense SHALL remain readable.",
+        "status": "partial",
+        "metadata": {
+          "basis": "inferred",
+          "inference": "The owner permitted Tirzah where appropriate and required Mahalath to own semantic records. An optional ledger instance named for Mahalath is the agent's realisation. The directory store stays the standalone path and does not import Tirzah. This proposal is not approval.",
+          "evidence": [
+            "owner-storage-2026-12-14:design-work/product-iomr/owner-storage-2026-12-14.md#solve the mahalath storage question"
+          ],
+          "gaps": "The adapter is not the default open path. Debate transcripts and the other database collections stay on the database-backed store. A caller that does not pass the lexicon can still store a definition outside Mahalath.",
+          "acceptance": "A lexicon in a Tirzah ledger reopens with the earlier sense and the later sense. A dropped sense is refused. A mapping keeps its earlier status. Another instance in the same file does not contain the Mahalath entity. The directory lexicon tests still pass without opening a ledger."
+        }
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "id": "requirement-optional-tirzah-lexicon-specifies-model-record-meaning",
+        "type": "specifies",
+        "from": "requirement-optional-tirzah-lexicon",
+        "to": "model-record-meaning",
+        "rationale": "Recording meaning is the interaction that must keep Mahalath's ownership when the bytes sit in a shared file."
+      }
     }
   ],
   "base_revision": "b0575c839cabaeec8d675b3c9060f628a9bef3816cb6f83d987985a2c61cca66",
