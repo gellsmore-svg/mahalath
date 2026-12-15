@@ -82,8 +82,9 @@ def assess_split(
 ) -> SplitDecision:
     """Apply a profile to a proposed extra sense.
 
-    Returning `accepted` does not establish that the split is true. It records
-    whether this profile permits the proposal to enter the research record.
+    `accepted` means this profile permits the proposal to be treated as an
+    additional sense. It does not decide whether the perception may be
+    recorded, and it does not establish that the split is true.
     """
     if not isinstance(profile, ResearchProfile):
         raise ProfileError("profile must be a ResearchProfile")
