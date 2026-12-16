@@ -1392,6 +1392,92 @@
         "to": "requirement-exact-semantic-revision",
         "rationale": "The stated meaning boundary leaves revision identity with Mahalath."
       }
+    },
+    {
+      "op": "capture_source",
+      "source": {
+        "alias": "mahalath-semantic-evolution",
+        "path": "design-work/product-iomr/owner-semantic-research-2026-12-16.md",
+        "ref": "2026-12-16"
+      },
+      "content": "# Owner direction: competing understanding and semantic evolution\n\nThis note records owner direction given with the Round 2 semantic research mandate on 2026-12-16. It does not approve an IOMR proposal.\n\n## evolution\n\nMultiple competing understandings may coexist. The latest recorded articulation is not automatically selected for every research or translation context. A semantic revision does not necessarily imply a new independent meaning. Earlier understanding stays retrievable after a later articulation.\n\nWhether revision identities remain stable across supported export and import operations is to be investigated, and demonstrated defects corrected.\n\n## relationships\n\nMeaningful semantic relationships between meanings are recorded through Mahalath. Historical research keeps its exact semantic dependencies.\n\n## platform\n\nNative Windows compatibility is an architectural direction. POSIX-only file locking is to be investigated.\n"
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "requirement-rival-articulation-not-a-correction",
+        "type": "Requirement",
+        "name": "A rival articulation is not recorded as a correction",
+        "description": "Mahalath SHALL let a caller state which recorded articulation a new one develops, or that it develops none. Mahalath SHALL report every articulation that no later articulation develops, and SHALL NOT select one of them by order of recording.",
+        "status": "partial",
+        "metadata": {
+          "basis": "stated",
+          "inference": "The owner stated that competing understandings coexist and that the latest is not selected automatically. Naming the developed revision, and an explicit none, is the agent's realisation. This proposal is not approval.",
+          "evidence": [
+            "mahalath-semantic-evolution:knowledge/sources/mahalath-semantic-evolution.md#L7-L9"
+          ],
+          "gaps": "Implemented for the directory lexicon and the Tirzah-backed lexicon; tests/test_semantic_revisions.py runs each case against both. Exercised on two rival readings of the piel of one Hebrew verb in Ed's lexicon. The older database-backed dictionary repositories do not use this.",
+          "acceptance": "Two articulations recorded with no developed revision both stand. Developing the first leaves the second standing and leaves the first retrievable under its own identity. Naming a revision the entry does not hold is refused."
+        }
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "id": "requirement-rival-articulation-not-a-correction-specifies-model-record-meaning",
+        "type": "specifies",
+        "from": "requirement-rival-articulation-not-a-correction",
+        "to": "model-record-meaning",
+        "rationale": "Recording meaning is the interaction that states what an articulation develops."
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "requirement-mapping-names-its-revisions",
+        "type": "Requirement",
+        "name": "A semantic mapping can name the revisions it was judged against",
+        "description": "A mapping between meanings SHALL be able to name the exact source and target articulations it was judged against. A later articulation SHALL NOT change what that mapping refers to. A mapping that names an articulation the lexicon does not hold, or one belonging to a different label, SHALL be refused.",
+        "status": "partial",
+        "metadata": {
+          "basis": "inferred",
+          "inference": "Inferred from the owner's requirement that historical research keeps exact semantic dependencies. A mapping by label alone silently follows the latest wording.",
+          "evidence": [
+            "mahalath-semantic-evolution:knowledge/sources/mahalath-semantic-evolution.md#L13-L15"
+          ],
+          "gaps": "The pins are optional, so a mapping recorded earlier stays readable and byte-identical and still follows its label only.",
+          "acceptance": "A pinned mapping still names the first articulation after a second is recorded. An absent revision is refused. A revision of another label is refused. An unpinned mapping's stored document is unchanged."
+        }
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "id": "requirement-mapping-names-its-revisions-specifies-model-record-meaning",
+        "type": "specifies",
+        "from": "requirement-mapping-names-its-revisions",
+        "to": "model-record-meaning",
+        "rationale": "Recording a relationship between meanings is part of recording meaning."
+      }
+    },
+    {
+      "op": "update_record",
+      "id": "requirement-exact-semantic-revision",
+      "patch": {
+        "metadata": {
+          "gaps": "Independent review on 2026-12-16 demonstrated two defects. Recording an earlier articulation again after a later one gave the same wording a second identity, so a research record could not be replayed without changing its references. A write accepted a revision id that did not match its content, and the mismatch was found only on a later read. Both are corrected, and the same record replayed into a second lexicon now yields the same identities. The id covers the articulation and the revision it develops. It does not name a file or a lexicon directory. Ed's first biblical articulations are recorded in a directory lexicon kept in Ed's repository.",
+          "acceptance": "Two articulations of one entry keep distinct identities. After the second is recorded, the first identity still returns the first wording, explanation, and exposition. Recording the first again returns its first identity and adds nothing. A revision id that does not match its content is refused when it is written. Reopening the directory and reopening the ledger return those identities. A well-formed absent identity returns nothing. A directory opened under a different lexicon id is refused. The identity contains no slash."
+        }
+      }
+    },
+    {
+      "op": "update_record",
+      "id": "requirement-lexicon-reopens-without-a-server",
+      "patch": {
+        "metadata": {
+          "gaps": "The directory lexicon imported a POSIX-only lock, so it could not be opened on Windows. The lock is now chosen when it is taken. The Windows branch is exercised with a stand-in for msvcrt and has not been run on Windows."
+        }
+      }
     }
   ],
   "base_revision": "b0575c839cabaeec8d675b3c9060f628a9bef3816cb6f83d987985a2c61cca66",

@@ -10,7 +10,6 @@ unapproved record requirement-lexicon-reopens-without-a-server.
 
 from __future__ import annotations
 
-import fcntl
 import hashlib
 import json
 import os
@@ -19,6 +18,7 @@ from contextlib import contextmanager
 from dataclasses import dataclass, replace
 from pathlib import Path
 
+from mahalath.file_lock import lock_exclusive, unlock
 from mahalath.labels import parse as parse_label
 
 FORMAT = "mahalath-lexicon-record-v1"
@@ -171,9 +171,11 @@ class MappingRecord:
     relationship: str
     status: str
     rationale: str = ""
+    source_revision_id: str | None = None
+    target_revision_id: str | None = None
 
     def to_dict(self) -> dict[str, str]:
-        return {
+        data = {
             "mapping_id": self.mapping_id,
             "source_label": self.source_label,
             "target_label": self.target_label,
@@ -183,12 +185,27 @@ class MappingRecord:
             "status": self.status,
             "rationale": self.rationale,
         }
+        # Absent on a mapping recorded before articulations could be named, so
+        # that document stays byte-identical.
+        if self.source_revision_id is not None:
+            data["source_revision_id"] = self.source_revision_id
+        if self.target_revision_id is not None:
+            data["target_revision_id"] = self.target_revision_id
+        return data
 
     @classmethod
     def from_dict(cls, data: object) -> "MappingRecord":
         if not isinstance(data, dict):
             raise LexiconError("a mapping must be an object")
         rationale = _prose(data.get("rationale", ""), "rationale", allow_empty=True)
+        pins = {}
+        for side in ("source", "target"):
+            pin = data.get(f"{side}_revision_id")
+            if pin is not None:
+                pin = _text(pin, f"{side} revision id")
+                if revision_label(pin) != _label(data.get(f"{side}_label")):
+                    raise LexiconError(f"{side} revision id belongs to a different label")
+            pins[side] = pin
         return cls(
             mapping_id=_key(_text(data.get("mapping_id"), "mapping id"), "mapping id"),
             source_label=_label(data.get("source_label")),
@@ -198,6 +215,8 @@ class MappingRecord:
             relationship=_text(data.get("relationship"), "relationship"),
             status=_text(data.get("status"), "status"),
             rationale=rationale,
+            source_revision_id=pins["source"],
+            target_revision_id=pins["target"],
         )
 
 
@@ -261,6 +280,50 @@ def identify_entry(entry: Entry) -> Entry:
     return replace(entry, senses=assign_revision_ids(entry.label, entry.senses))
 
 
+def check_revisions(entry: Entry) -> Entry:
+    """Refuse a write whose revision ids do not describe its own content.
+
+    Reading a revision already verifies it. Checking only there would let a
+    mismatched record be stored and fail later, after something cites it.
+    """
+    seen: set[str] = set()
+    for sense in entry.senses:
+        if revision_digest(entry.label, sense, sense.earlier_revision_id) != sense.revision_id:
+            raise LexiconError("revision id does not match the articulation")
+        if sense.revision_id in seen:
+            raise LexiconError("the same revision is recorded twice")
+        if sense.earlier_revision_id is not None and sense.earlier_revision_id not in seen:
+            raise LexiconError("an earlier revision is not in this entry")
+        seen.add(sense.revision_id)
+    return entry
+
+
+def check_mapping_pins(store, mapping: "MappingRecord") -> None:
+    """A pinned mapping must name articulations this lexicon can resolve."""
+    for pin in (mapping.source_revision_id, mapping.target_revision_id):
+        if pin is not None and lookup_revision(store, pin) is None:
+            raise LexiconError("a mapped revision is not in this lexicon")
+
+
+def entry_revisions(store, label: str) -> tuple[SenseRevision, ...]:
+    """Every articulation of one entry, in the order it was recorded."""
+    entry = store.get_entry(label)
+    if entry is None:
+        return ()
+    return tuple(sense_view(entry, sense, store.lexicon_id) for sense in entry.senses)
+
+
+def standing_revisions(store, label: str) -> tuple[SenseRevision, ...]:
+    """Articulations no later one refines. More than one means they compete.
+
+    None of them is selected. Choosing between rivals belongs to the caller
+    and its context, and the order of recording is not a reason to choose.
+    """
+    found = entry_revisions(store, label)
+    refined = {item.earlier_revision_id for item in found}
+    return tuple(item for item in found if item.revision_id not in refined)
+
+
 def revision_label(revision_id: str) -> str:
     parts = revision_id.split(":")
     if len(parts) != 3 or parts[0] != "mahalath":
@@ -303,6 +366,9 @@ def lookup_revision(store, revision_id: str) -> SenseRevision | None:
     return None
 
 
+FOLLOWS_LATEST = "latest"
+
+
 def append_articulation(
     store,
     *,
@@ -313,8 +379,19 @@ def append_articulation(
     recorded_at: str,
     explanation: str = "",
     exposition: str = "",
+    refines: str | None = FOLLOWS_LATEST,
 ) -> SenseRevision:
-    """Record one articulation of an existing meaning. A repeated call returns the same revision."""
+    """Record one articulation of an existing meaning.
+
+    ``refines`` says which articulation this one develops. The default is the
+    most recent one. A revision id names an earlier one. ``None`` records a
+    rival that develops none of them, so a competing understanding is not
+    filed as a correction of the one it disagrees with.
+
+    Repeating a call returns the revision it first recorded, including after
+    later articulations. A research record can therefore be replayed into a
+    lexicon without giving its wording a second identity.
+    """
     checked_label = _label(label)
     existing = store.get_entry(checked_label)
     if existing is not None and existing.term != _text(term, "term"):
@@ -333,27 +410,34 @@ def append_articulation(
         exposition=exposition_value,
     )
     prior = () if existing is None else existing.senses
-    if prior:
-        last = prior[-1]
-        same = (
-            last.text == sense.text
-            and last.recorded_at == sense.recorded_at
-            and last.explanation == sense.explanation
-            and last.exposition == sense.exposition
-            and last.detail == sense.detail
-        )
-        if same:
-            return sense_view(existing, last, store.lexicon_id)
+    for recorded in prior:
+        if (
+            recorded.text == sense.text
+            and recorded.recorded_at == sense.recorded_at
+            and recorded.explanation == sense.explanation
+            and recorded.exposition == sense.exposition
+            and recorded.detail == sense.detail
+            and recorded.context_name is None
+            and (refines == FOLLOWS_LATEST or recorded.earlier_revision_id == refines)
+        ):
+            return sense_view(existing, recorded, store.lexicon_id)
+    if refines == FOLLOWS_LATEST:
+        earlier = prior[-1].revision_id if prior else None
+    else:
+        earlier = refines
+        if earlier is not None and earlier not in {item.revision_id for item in prior}:
+            raise LexiconError("the refined revision is not in this entry")
+    revision_id = revision_digest(checked_label, sense, earlier)
+    sense = replace(sense, revision_id=revision_id, earlier_revision_id=earlier)
     language_value = existing.language if existing is not None else _text(language, "language")
     term_value = existing.term if existing is not None else _text(term, "term")
-    proposed = assign_revision_ids(checked_label, (*prior, sense))
     store.put_entry(
-        Entry(label=checked_label, term=term_value, language=language_value, senses=proposed)
+        Entry(label=checked_label, term=term_value, language=language_value, senses=(*prior, sense))
     )
-    stored = store.get_entry(checked_label)
-    if stored is None or not stored.senses:
+    stored = lookup_revision(store, revision_id)
+    if stored is None:
         raise LexiconError("recorded articulation is not readable")
-    return sense_view(stored, stored.senses[-1], store.lexicon_id)
+    return stored
 
 
 class LexiconStore:
@@ -381,7 +465,7 @@ class LexiconStore:
     def put_entry(self, entry: Entry) -> None:
         if not isinstance(entry, Entry):
             raise LexiconError("entry must be an Entry")
-        checked = identify_entry(Entry.from_dict(entry.to_dict()))
+        checked = check_revisions(identify_entry(Entry.from_dict(entry.to_dict())))
         with self._lock():
             previous = self._read_unlocked("entries", checked.label)
             if previous is not None:
@@ -410,6 +494,7 @@ class LexiconStore:
         recorded_at: str,
         explanation: str = "",
         exposition: str = "",
+        refines: str | None = FOLLOWS_LATEST,
     ) -> SenseRevision:
         return append_articulation(
             self,
@@ -420,10 +505,17 @@ class LexiconStore:
             recorded_at=recorded_at,
             explanation=explanation,
             exposition=exposition,
+            refines=refines,
         )
 
     def revision(self, revision_id: str) -> SenseRevision | None:
         return lookup_revision(self, revision_id)
+
+    def revisions(self, label: str) -> tuple[SenseRevision, ...]:
+        return entry_revisions(self, label)
+
+    def standing(self, label: str) -> tuple[SenseRevision, ...]:
+        return standing_revisions(self, label)
 
     def labels(self) -> list[str]:
         directory = self.root / "entries"
@@ -438,6 +530,7 @@ class LexiconStore:
         if not isinstance(mapping, MappingRecord):
             raise LexiconError("mapping must be a MappingRecord")
         checked = MappingRecord.from_dict(mapping.to_dict())
+        check_mapping_pins(self, checked)
         with self._lock():
             previous = self._read_unlocked("mappings", checked.mapping_id)
             earlier: list[dict[str, str]] = []
@@ -479,10 +572,12 @@ class LexiconStore:
         self.root.mkdir(parents=True, exist_ok=True)
         handle = (self.root / ".lock").open("a+")
         try:
-            fcntl.flock(handle.fileno(), fcntl.LOCK_EX)
-            yield
+            lock_exclusive(handle)
+            try:
+                yield
+            finally:
+                unlock(handle)
         finally:
-            fcntl.flock(handle.fileno(), fcntl.LOCK_UN)
             handle.close()
 
     def _path(self, kind: str, key: str) -> Path:

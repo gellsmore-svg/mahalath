@@ -18,6 +18,7 @@ import hashlib
 from tirzah.ledger import Ledger, canonical_json
 
 from mahalath.lexicon_store import (
+    FOLLOWS_LATEST,
     FORMAT,
     Entry,
     Frame,
@@ -25,8 +26,12 @@ from mahalath.lexicon_store import (
     MappingRecord,
     SenseRevision,
     append_articulation,
+    check_mapping_pins,
+    check_revisions,
+    entry_revisions,
     identify_entry,
     lookup_revision,
+    standing_revisions,
 )
 
 INSTANCE = "mahalath"
@@ -64,7 +69,7 @@ class LedgerLexicon:
     def put_entry(self, entry: Entry) -> None:
         if not isinstance(entry, Entry):
             raise LexiconError("entry must be an Entry")
-        checked = identify_entry(Entry.from_dict(entry.to_dict()))
+        checked = check_revisions(identify_entry(Entry.from_dict(entry.to_dict())))
         with self.ledger.transaction():
             previous = self.get_entry(checked.label)
             if previous is not None:
@@ -103,6 +108,7 @@ class LedgerLexicon:
         recorded_at: str,
         explanation: str = "",
         exposition: str = "",
+        refines: str | None = FOLLOWS_LATEST,
     ) -> SenseRevision:
         return append_articulation(
             self,
@@ -113,10 +119,17 @@ class LedgerLexicon:
             recorded_at=recorded_at,
             explanation=explanation,
             exposition=exposition,
+            refines=refines,
         )
 
     def revision(self, revision_id: str) -> SenseRevision | None:
         return lookup_revision(self, revision_id)
+
+    def revisions(self, label: str) -> tuple[SenseRevision, ...]:
+        return entry_revisions(self, label)
+
+    def standing(self, label: str) -> tuple[SenseRevision, ...]:
+        return standing_revisions(self, label)
 
     def labels(self) -> list[str]:
         page = self.ledger.query_entities(self.instance_id, entity_type="lexicon", limit=None)
@@ -131,6 +144,7 @@ class LedgerLexicon:
         if not isinstance(mapping, MappingRecord):
             raise LexiconError("mapping must be a MappingRecord")
         checked = MappingRecord.from_dict(mapping.to_dict())
+        check_mapping_pins(self, checked)
         with self.ledger.transaction():
             previous = self._current("mapping", checked.mapping_id)
             earlier: list[dict[str, str]] = []
