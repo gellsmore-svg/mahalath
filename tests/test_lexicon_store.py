@@ -72,6 +72,41 @@ def test_a_sense_may_contain_more_than_one_line(tmp_path):
     assert "\n" in reopened.senses[0].detail
 
 
+def test_a_revision_id_resolves_to_that_articulation_after_a_later_one(tmp_path):
+    store = LexiconStore(tmp_path, lexicon_id="biblical-json")
+    first = store.record_articulation(
+        label="MPL-001",
+        term="ברא",
+        language="hbo",
+        text="revision A",
+        recorded_at="2026-12-15T00:00:00Z",
+        explanation="explanation A",
+        exposition="exposition A",
+    )
+    second = store.record_articulation(
+        label="MPL-001",
+        term="ברא",
+        language="hbo",
+        text="revision B",
+        recorded_at="2026-12-16T00:00:00Z",
+        explanation="explanation B",
+        exposition="exposition B",
+    )
+    assert first.revision_id != second.revision_id
+    assert second.earlier_revision_id == first.revision_id
+    assert ":" in first.revision_id and "/" not in first.revision_id
+    store_again = LexiconStore(tmp_path, lexicon_id="biblical-json")
+    found = store_again.revision(first.revision_id)
+    assert found is not None
+    assert found.text == "revision A"
+    assert found.explanation == "explanation A"
+    assert found.exposition == "exposition A"
+    assert store_again.revision(second.revision_id).text == "revision B"
+    assert store_again.revision("mahalath:MPL-001:" + "ab" * 12) is None
+    with pytest.raises(LexiconError, match="lexicon id"):
+        LexiconStore(tmp_path, lexicon_id="other-json")
+
+
 def test_hebrew_term_reopens(tmp_path):
     store = LexiconStore(tmp_path)
     store.put_entry(

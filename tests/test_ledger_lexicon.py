@@ -21,6 +21,37 @@ def _open(tmp_path) -> LedgerLexicon:
     return LedgerLexicon(Ledger(tmp_path / "lexicon.sqlite"))
 
 
+def test_a_ledger_revision_stays_addressable_after_a_later_articulation(tmp_path):
+    store = _open(tmp_path)
+    first = store.record_articulation(
+        label="MPL-001",
+        term="field",
+        language="en",
+        text="revision A",
+        recorded_at="2026-12-15T00:00:00Z",
+        explanation="explanation A",
+        exposition="exposition A",
+    )
+    store.record_articulation(
+        label="MPL-001",
+        term="field",
+        language="en",
+        text="revision B",
+        recorded_at="2026-12-16T00:00:00Z",
+        explanation="explanation B",
+        exposition="exposition B",
+    )
+    assert LedgerLexicon.open_existing(store.ledger) is not None
+    assert LedgerLexicon.open_existing(store.ledger, instance_id="absent") is None
+    store.ledger.close()
+    reopened = LedgerLexicon(Ledger(tmp_path / "lexicon.sqlite"))
+    found = reopened.revision(first.revision_id)
+    assert found is not None
+    assert found.text == "revision A"
+    assert found.lexicon_id == "mahalath"
+    reopened.ledger.close()
+
+
 def test_reopen_returns_the_same_entry_and_keeps_the_earlier_sense(tmp_path):
     store = _open(tmp_path)
     store.put_entry(_entry(_sense("cultivated ground", "2026-12-14T00:00:00Z")))

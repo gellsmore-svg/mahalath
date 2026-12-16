@@ -23,6 +23,10 @@ from mahalath.lexicon_store import (
     Frame,
     LexiconError,
     MappingRecord,
+    SenseRevision,
+    append_articulation,
+    identify_entry,
+    lookup_revision,
 )
 
 INSTANCE = "mahalath"
@@ -38,6 +42,7 @@ class LedgerLexicon:
             raise LexiconError("lexicon ledger must be a Tirzah ledger")
         self.ledger = ledger
         self.instance_id = instance_id
+        self.lexicon_id = instance_id
         ledger.create_instance(
             instance_id,
             config={"product": "mahalath", "format": FORMAT},
@@ -59,7 +64,7 @@ class LedgerLexicon:
     def put_entry(self, entry: Entry) -> None:
         if not isinstance(entry, Entry):
             raise LexiconError("entry must be an Entry")
-        checked = Entry.from_dict(entry.to_dict())
+        checked = identify_entry(Entry.from_dict(entry.to_dict()))
         with self.ledger.transaction():
             previous = self.get_entry(checked.label)
             if previous is not None:
@@ -80,7 +85,38 @@ class LedgerLexicon:
         payload = self._current("entry", label)
         if payload is None:
             return None
-        return Entry.from_dict(payload.get("entry"))
+        return identify_entry(Entry.from_dict(payload.get("entry")))
+
+    @classmethod
+    def open_existing(cls, ledger: Ledger, *, instance_id: str = INSTANCE) -> "LedgerLexicon | None":
+        if not isinstance(ledger, Ledger) or not ledger.has_instance(instance_id):
+            return None
+        return cls(ledger, instance_id=instance_id)
+
+    def record_articulation(
+        self,
+        *,
+        label: str,
+        term: str,
+        language: str,
+        text: str,
+        recorded_at: str,
+        explanation: str = "",
+        exposition: str = "",
+    ) -> SenseRevision:
+        return append_articulation(
+            self,
+            label=label,
+            term=term,
+            language=language,
+            text=text,
+            recorded_at=recorded_at,
+            explanation=explanation,
+            exposition=exposition,
+        )
+
+    def revision(self, revision_id: str) -> SenseRevision | None:
+        return lookup_revision(self, revision_id)
 
     def labels(self) -> list[str]:
         page = self.ledger.query_entities(self.instance_id, entity_type="lexicon", limit=None)

@@ -1344,6 +1344,54 @@
         "to": "model-record-meaning",
         "rationale": "Recording meaning is the interaction that must keep Mahalath's ownership when the bytes sit in a shared file."
       }
+    },
+    {
+      "op": "capture_source",
+      "source": {
+        "alias": "mahalath-semantic-revision",
+        "path": "design-work/product-iomr/owner-semantic-revision-2026-12-16.md",
+        "ref": "2026-12-16"
+      },
+      "content": "# Owner direction: exact semantic revision\n\nThis note records owner direction from 2026-12-16. It does not approve an IOMR proposal.\n\n## exact revision\n\nThe owner required these distinctions and this behaviour.\n\nA reference to a semantic definition must resolve to the exact intended semantic revision. It must not silently resolve to the latest articulation of that meaning.\n\nMahalath owns the identities and revisions of its semantic definitions. A consumer must not independently invent an alternative authoritative semantic revision mechanism.\n\nMultiple articulations of a meaning must not automatically become multiple independent semantic senses. Semantic evolution is not polysemy.\n\nPhysical persistence location must not determine semantic identity. A semantic reference must resolve when Mahalath uses its standalone JSON persistence, a dedicated Tirzah database, or a shared Tirzah database with separate logical instances. The identity must not embed a machine-specific filesystem path.\n\nMissing or unavailable information must produce an explicit result rather than silently substituting another definition revision.\n"
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "requirement-exact-semantic-revision",
+        "type": "Requirement",
+        "name": "A semantic reference resolves to one revision",
+        "description": "Mahalath SHALL give each recorded articulation a logical revision identity. A reference to that identity SHALL resolve to that articulation after a later articulation of the same meaning is recorded. The identity SHALL NOT contain a filesystem path. The same identity SHALL resolve through Mahalath's directory lexicon and through a Tirzah-backed lexicon that Mahalath owns. A missing revision SHALL be reported as missing and SHALL NOT be replaced by another articulation. Recording a later articulation SHALL NOT by itself create another semantic sense.",
+        "status": "partial",
+        "metadata": {
+          "basis": "stated",
+          "inference": "The owner required Mahalath to own semantic revision identity and required a reference to resolve to the intended revision rather than the latest articulation. A content-addressed id, shared by the directory lexicon and the optional Tirzah lexicon, is the agent's realisation. This proposal is not approval.",
+          "evidence": [
+            "mahalath-semantic-revision:knowledge/sources/mahalath-semantic-revision.md#L9-L17"
+          ],
+          "gaps": "No biblical lexicon is loaded. The id covers the articulation and its preceding revision. It does not name a file or a lexicon directory. Competing perceptions remain separate labels. A stored id that does not match its content is refused.",
+          "acceptance": "Two articulations of one entry keep distinct identities. After the second is recorded, the first identity still returns the first wording, explanation, and exposition. Reopening the directory and reopening the ledger return those identities. A well-formed absent identity returns nothing. A directory opened under a different lexicon id is refused. The identity contains no slash."
+        }
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "id": "requirement-exact-semantic-revision-specifies-model-record-meaning",
+        "type": "specifies",
+        "from": "requirement-exact-semantic-revision",
+        "to": "model-record-meaning",
+        "rationale": "Recording meaning is the interaction that must keep each articulation addressable after a later one."
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "id": "decision-meaning-boundary-constrains-requirement-exact-semantic-revision",
+        "type": "constrains",
+        "from": "decision-meaning-boundary",
+        "to": "requirement-exact-semantic-revision",
+        "rationale": "The stated meaning boundary leaves revision identity with Mahalath."
+      }
     }
   ],
   "base_revision": "b0575c839cabaeec8d675b3c9060f628a9bef3816cb6f83d987985a2c61cca66",
