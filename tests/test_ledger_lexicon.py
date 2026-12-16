@@ -4,6 +4,9 @@ from __future__ import annotations
 
 import pytest
 
+# Tirzah is optional for Mahalath. CI installs a pinned revision so these run.
+pytest.importorskip("tirzah.ledger")
+
 from mahalath.ledger_lexicon import LedgerLexicon
 from mahalath.lexicon_store import Entry, Frame, LexiconError, MappingRecord, Sense
 from tirzah.ledger import Ledger
