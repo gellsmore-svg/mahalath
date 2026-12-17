@@ -225,7 +225,10 @@ def _label(value: object) -> str:
     try:
         parse_label(text)
     except ValueError as exc:
-        raise LexiconError("invalid label") from exc
+        raise LexiconError(
+            f"invalid label {text!r}: a label is MPL-NNN, with optional .NNN levels and one variant letter, "
+            "such as MPL-001, MPL-001.002 or MPL-001.002a"
+        ) from exc
     return _key(text, "label")
 
 
