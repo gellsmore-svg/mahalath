@@ -140,6 +140,15 @@ class LedgerLexicon:
                 found.append(str(payload["label"]))
         return sorted(found)
 
+    def mapping_ids(self) -> list[str]:
+        """Every stored mapping id, current or not."""
+        page = self.ledger.query_entities(self.instance_id, entity_type="lexicon", limit=None)
+        return sorted(
+            str(row["payload"]["mapping_id"])
+            for row in page.rows
+            if isinstance(row["payload"], dict) and row["payload"].get("kind") == "mapping"
+        )
+
     def put_mapping(self, mapping: MappingRecord) -> None:
         if not isinstance(mapping, MappingRecord):
             raise LexiconError("mapping must be a MappingRecord")

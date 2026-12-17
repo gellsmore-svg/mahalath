@@ -526,6 +526,19 @@ class LexiconStore:
             found.append(self.get_entry(path.stem).label)
         return found
 
+    def mapping_ids(self) -> list[str]:
+        """Every stored mapping id, current or not."""
+        directory = self.root / "mappings"
+        if not directory.is_dir():
+            return []
+        found = []
+        for path in sorted(directory.glob("*.json")):
+            payload = self._read("mappings", path.stem)
+            current = (payload or {}).get("current") or {}
+            if current.get("mapping_id"):
+                found.append(str(current["mapping_id"]))
+        return sorted(found)
+
     def put_mapping(self, mapping: MappingRecord) -> None:
         if not isinstance(mapping, MappingRecord):
             raise LexiconError("mapping must be a MappingRecord")
