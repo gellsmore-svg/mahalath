@@ -1676,6 +1676,16 @@
           "gaps": "Implemented in mahalath.dictionary for both stores and tested: browse, search by letters, label, wording or a loose transliteration key, and entries with every articulation, rivals and mappings. Not yet served through Mahalath's own CLI or MCP."
         }
       }
+    },
+    {
+      "op": "update_record",
+      "id": "requirement-dictionary-exploration",
+      "patch": {
+        "status": "partial",
+        "metadata": {
+          "gaps": "Implemented in mahalath.dictionary for both stores and served by Mahalath's own CLI, `mahalath dictionary`, with no MongoDB (743b53b): browse; search by letters, label, a loose transliteration key and English in every layer of a standing definition, earlier articulations on request; entries disclosed layer by layer (codified, explanation, exposition), each naming the layers it holds; a meaning with no standing articulation reported as not defined. Editing: articulate (development, named development or rival; a new meaning at the next free label) and relate (pinned on both sides, refused where a side has rivals and none is named); nothing earlier changes and recording is not approval. Case P (Ed research/acceptance/case_p.py) exercised all of it on a copy of Ed's lexicon and through Ed's explorer. Not yet: an MCP tool of Mahalath's own; any review step for a mapping's status."
+        }
+      }
     }
   ],
   "base_revision": "b0575c839cabaeec8d675b3c9060f628a9bef3816cb6f83d987985a2c61cca66",
