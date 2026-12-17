@@ -66,6 +66,7 @@ def main(argv: list[str] | None = None) -> int:
         dest="command", parser_class=_SubcommandParser,
     )
 
+    _add_dictionary_parser(subcommands)
     subcommands.add_parser("db-ping", help="Ping the configured MongoDB instance.")
     subcommands.add_parser("show-config", help="Print the loaded configuration as JSON.")
     init_parser = subcommands.add_parser(
@@ -801,6 +802,9 @@ def main(argv: list[str] | None = None) -> int:
     if args.command is None:
         parser.print_help()
         return 0
+
+    if args.command == "dictionary":
+        return _dictionary_command(args)
 
     config = load_config()
 
@@ -3327,6 +3331,146 @@ def _db_ping(config: AppConfig) -> int:
         )
     )
     return 0
+
+
+
+def _add_dictionary_parser(subcommands) -> None:
+    """``mahalath dictionary``: read and edit a lexicon store directly, with no database."""
+    parser = subcommands.add_parser(
+        "dictionary",
+        help="Browse, search, open and edit a lexicon as a living dictionary (no MongoDB needed).",
+        description="A lexicon directory (--lexicon) or a Tirzah ledger (--ledger). Output is JSON unless --text.",
+    )
+    where = parser.add_mutually_exclusive_group(required=True)
+    where.add_argument("--lexicon", help="Lexicon directory holding lexicon.json")
+    where.add_argument("--ledger", help="Tirzah ledger file holding a lexicon")
+    parser.add_argument("--create", metavar="LEXICON_ID", help="Create the lexicon directory with this id if it does not exist")
+    parser.add_argument("--text", action="store_true", help="Readable text instead of JSON")
+    actions = parser.add_subparsers(dest="action", required=True, parser_class=_SubcommandParser)
+    browse = actions.add_parser("browse", help="Entries in order of term")
+    browse.add_argument("--language")
+    search = actions.add_parser("search", help="Term, label, transliteration, wording, explanation or exposition")
+    search.add_argument("query")
+    search.add_argument("--earlier", action="store_true", help="Also search articulations developed further since")
+    for sub in (browse, search):
+        sub.add_argument("--limit", type=int, default=50)
+        sub.add_argument("--offset", type=int, default=0)
+    show = actions.add_parser("entry", help="Open one meaning")
+    show.add_argument("label")
+    show.add_argument("--depth", type=int, choices=(1, 2, 3), default=1,
+                      help="1 codified statement, 2 with explanation, 3 with exposition (default 1)")
+    rel = actions.add_parser("related", help="Mappings that touch a meaning")
+    rel.add_argument("label")
+    art = actions.add_parser("articulate", help="Record an articulation; nothing earlier is changed")
+    art.add_argument("label", nargs="?", help="Existing label, or a new one; omitted, the next free label")
+    art.add_argument("--wording", required=True, help="The codified statement")
+    art.add_argument("--explanation", default="")
+    art.add_argument("--exposition", default="")
+    how = art.add_mutually_exclusive_group()
+    how.add_argument("--develops", help="Revision this develops (default: the most recent)")
+    how.add_argument("--rival", action="store_true", help="Stand beside the existing articulations, developing none")
+    art.add_argument("--term", help="For a new meaning: the word in its own letters")
+    art.add_argument("--language", help="For a new meaning: its language code, such as hbo, grc or en")
+    rl = actions.add_parser("relate", help="Record a typed mapping between two meanings, or a new state of one")
+    rl.add_argument("mapping_id")
+    rl.add_argument("source")
+    rl.add_argument("target")
+    rl.add_argument("--relationship", required=True)
+    rl.add_argument("--rationale", default="")
+    rl.add_argument("--status", default="proposed")
+    rl.add_argument("--source-revision")
+    rl.add_argument("--target-revision")
+
+
+def _dictionary_command(args) -> int:
+    from mahalath import dictionary
+
+    try:
+        lexicon = _open_dictionary(args)
+        if args.action == "browse":
+            out = dictionary.browse(lexicon, language=args.language, limit=args.limit, offset=args.offset)
+        elif args.action == "search":
+            out = dictionary.search(lexicon, args.query, limit=args.limit, offset=args.offset, earlier=args.earlier)
+        elif args.action == "entry":
+            out = dictionary.entry(lexicon, args.label, depth=args.depth)
+        elif args.action == "related":
+            out = dictionary.related(lexicon, args.label)
+        elif args.action == "articulate":
+            out = dictionary.articulate(lexicon, args.label, text=args.wording, explanation=args.explanation,
+                                        exposition=args.exposition, develops=args.develops, rival=args.rival,
+                                        term=args.term, language=args.language)  # fmt: skip
+        else:
+            out = dictionary.relate(lexicon, args.mapping_id, source=args.source, target=args.target,
+                                    relationship=args.relationship, rationale=args.rationale, status=args.status,
+                                    source_revision=args.source_revision, target_revision=args.target_revision)  # fmt: skip
+    except (ValueError, OSError) as exc:
+        print(f"mahalath dictionary: {exc}", file=sys.stderr)
+        return 2
+    print(_dictionary_text(args.action, out) if args.text else json.dumps(out, ensure_ascii=False, indent=2))
+    return 0
+
+
+def _open_dictionary(args):
+    if args.ledger:
+        from tirzah.ledger import Ledger
+
+        from mahalath.ledger_lexicon import LedgerLexicon
+
+        return LedgerLexicon(Ledger(Path(args.ledger).expanduser()))
+    from mahalath.lexicon_store import LexiconStore
+
+    root = Path(args.lexicon).expanduser()
+    manifest = root / "lexicon.json"
+    if manifest.exists():
+        lexicon_id = json.loads(manifest.read_text(encoding="utf-8")).get("lexicon_id", "mahalath")
+    elif args.create:
+        lexicon_id = args.create
+    else:
+        raise ValueError(f"no lexicon at {root}; pass --create LEXICON_ID to start one")
+    return LexiconStore(root, lexicon_id=lexicon_id)
+
+
+def _dictionary_text(action: str, out: dict) -> str:
+    """A plain rendering for a terminal. JSON stays the complete form."""
+    lines: list[str] = []
+    if action in ("browse", "search"):
+        lines.append(f"{out['total']} entries" + (f" for {out['query']!r}" if "query" in out else ""))
+        for row in out["entries"]:
+            mark = "" if row.get("defined", True) else "  (not yet written)"
+            lines.append(f"  {row['label']:<12} {row['term']} [{row['language']}]{mark}")
+            for wording in row.get("codified", []):
+                lines.append(f"      {wording}")
+            for hit in row.get("excerpts", []):
+                lines.append(f"      in {hit['layer']}: {hit['excerpt']}")
+        return "\n".join(lines)
+    if action == "entry":
+        if not out["found"]:
+            return out["absent"]
+        lines.append(f"{out['label']}  {out['term']} [{out['language']}]  ({out['transliteration']['text']})")
+        if not out["defined"]:
+            lines.append(out["undefined"])
+        if out["rival_articulations"]:
+            lines.append(f"{len(out['standing_revisions'])} rival articulations stand; none is preferred here.")
+        for row in out["revisions"]:
+            state = "standing" if row["standing"] else "developed further"
+            lines.append(f"\n  {row['codified']}")
+            lines.append(f"    {row['semantic_revision_id']} · {row['recorded_at']} · {state}")
+            for layer in ("explanation", "exposition"):
+                if row.get(layer):
+                    lines.append(f"    {layer.capitalize()}: {row[layer]}")
+            hidden = [name for name in row["layers_held"] if name not in out["layers_shown"]]
+            if hidden:
+                lines.append(f"    Also held: {', '.join(hidden)} (--depth {len(out['layers_shown']) + 1})")
+        for mapping in out["mappings"]:
+            lines.append(f"\n  {mapping['relationship']} {mapping['direction']} {mapping['other_label']} ({mapping['status']})")
+        return "\n".join(lines)
+    if action == "articulate":
+        return f"Recorded {out['recorded']}" + (f", developing {out['develops']}" if out["develops"] else ", developing none") + \
+            ". Recording is not approval."
+    if action == "relate":
+        m = out["mapping"]
+        return f"{'Revised' if out['revised'] else 'Recorded'} {m['mapping_id']}: {m['source_label']} {m['relationship']} {m['target_label']} ({m['status']})"
+    return json.dumps(out, ensure_ascii=False, indent=2)
 
 
 if __name__ == "__main__":
