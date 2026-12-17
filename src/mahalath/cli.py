@@ -3371,6 +3371,9 @@ def _add_dictionary_parser(subcommands) -> None:
     how.add_argument("--rival", action="store_true", help="Stand beside the existing articulations, developing none")
     art.add_argument("--term", help="For a new meaning: the word in its own letters")
     art.add_argument("--language", help="For a new meaning: its language code, such as hbo, grc or en")
+    wn = actions.add_parser("import-wordnet", help="Record the senses of named English lemmas from an Open English WordNet file")
+    wn.add_argument("file", help="english-wordnet-YYYY.xml or .xml.gz (WN-LMF)")
+    wn.add_argument("--lemma", action="append", required=True, help="An English lemma; repeat for more")
     rl = actions.add_parser("relate", help="Record a typed mapping between two meanings, or a new state of one")
     rl.add_argument("mapping_id")
     rl.add_argument("source")
@@ -3395,6 +3398,10 @@ def _dictionary_command(args) -> int:
             out = dictionary.entry(lexicon, args.label, depth=args.depth)
         elif args.action == "related":
             out = dictionary.related(lexicon, args.label)
+        elif args.action == "import-wordnet":
+            from mahalath.english_source import import_wordnet
+
+            out = import_wordnet(lexicon, args.file, args.lemma, recorded_at=dictionary._now())
         elif args.action == "articulate":
             out = dictionary.articulate(lexicon, args.label, text=args.wording, explanation=args.explanation,
                                         exposition=args.exposition, develops=args.develops, rival=args.rival,
@@ -3467,6 +3474,12 @@ def _dictionary_text(action: str, out: dict) -> str:
     if action == "articulate":
         return f"Recorded {out['recorded']}" + (f", developing {out['develops']}" if out["develops"] else ", developing none") + \
             ". Recording is not approval."
+    if action == "import-wordnet":
+        lines.append(f"Open English WordNet {out['source'].get('version')}: {len(out['added'])} added, {len(out['already_present'])} already present")
+        lines.extend(f"  {row['label']:<10} {row['lemma']} ({row['pos']}) {row['codified']}" for row in out["added"])
+        if out["missing"]:
+            lines.append("Not in WordNet: " + ", ".join(out["missing"]))
+        return "\n".join(lines)
     if action == "relate":
         m = out["mapping"]
         return f"{'Revised' if out['revised'] else 'Recorded'} {m['mapping_id']}: {m['source_label']} {m['relationship']} {m['target_label']} ({m['status']})"
