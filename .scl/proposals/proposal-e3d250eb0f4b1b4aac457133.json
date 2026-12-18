@@ -1706,6 +1706,16 @@
           "gaps": "In Ed case Q every English sense is named english:MPL-…, never offered as the original word's meaning, and no mapping between the two lexicons is created or implied; the comparison changes neither lexicon. Nothing in Mahalath yet prevents a mapping between an English and a biblical lexicon if a caller stores one in a single lexicon."
         }
       }
+    },
+    {
+      "op": "update_record",
+      "id": "requirement-contextual-applicability",
+      "patch": {
+        "status": "partial",
+        "metadata": {
+          "gaps": "mahalath.applicability (a76bf9b) is the general claim model: a meaning (lexicon_id, label) applying to a host-named subject, with the articulations judged against (one named, or every standing one, rivals included), a standing (proposed, settled, contested), a basis, typed evidence, a fit (applies, or resembles, never counted as applying) and a content-derived claim id; revises replaces a claim, a withdrawal ends one, and current() reads what stands from the whole history without dropping either; check_addition refuses a settled meaning with a rival; stale() says whether the meaning was reworded since. Mahalath keeps no claims; Ed keeps them (Ed proposition-ed-applicability-split). Withdrawn is a state of the history, not a standing value. Not yet: no Mahalath-side store for hosts that have none; no use outside Ed."
+        }
+      }
     }
   ],
   "base_revision": "b0575c839cabaeec8d675b3c9060f628a9bef3816cb6f83d987985a2c61cca66",
