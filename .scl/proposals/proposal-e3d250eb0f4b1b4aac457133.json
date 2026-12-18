@@ -1660,10 +1660,10 @@
         "Raised by": "Integrated environment IOMR synthesis",
         "Date raised": "2026-12-17",
         "Status": "open",
-        "Risk Level": "High",
+        "Risk Level": "Low",
         "Owner": "Mahalath and Ed maintainers",
         "Blocks": "requirement-contextual-applicability",
-        "Resolution": "unresolved",
+        "Resolution": "Owner direction answers it (interactive note §16, 2026-12-17; first-release note §5, 2026-12-18): Mahalath owns the general applicability model, Ed owns biblical evidence and the assignments. Built so: mahalath.applicability (a76bf9b, 70f5c63) and Ed's record (0d96a3f). Left open for the owner to close; recording it here is not approval.",
         "Evidence": "mahalath-owner-integrated:knowledge/sources/mahalath-owner-integrated.md#L118-L120"
       }
     },
@@ -1715,6 +1715,88 @@
         "metadata": {
           "gaps": "mahalath.applicability (a76bf9b) is the general claim model: a meaning (lexicon_id, label) applying to a host-named subject, with the articulations judged against (one named, or every standing one, rivals included), a standing (proposed, settled, contested), a basis, typed evidence, a fit (applies, or resembles, never counted as applying) and a content-derived claim id; revises replaces a claim, a withdrawal ends one, and current() reads what stands from the whole history without dropping either; check_addition refuses a settled meaning with a rival; stale() says whether the meaning was reworded since. Mahalath keeps no claims; Ed keeps them (Ed proposition-ed-applicability-split). Withdrawn is a state of the history, not a standing value. Not yet: no Mahalath-side store for hosts that have none; no use outside Ed."
         }
+      }
+    },
+    {
+      "op": "capture_source",
+      "source": {
+        "alias": "mahalath-owner-first-release",
+        "path": "docs/owner-first-release.md",
+        "ref": "2026-12-18"
+      },
+      "content": "# Owner direction: first usable research release\n\nThis note records owner direction from the mandate \"Integrated Knowledge Environment —\nFirst Usable Research Release\", 2026-12-18. Section numbers follow the mandate. It does\nnot approve an IOMR proposal. It builds on the interactive exploration increment\n(`owner-interactive-exploration.md`).\n\n## intent\n\nDeliver a dependable, practically usable integrated biblical research environment for the owner and for AI agents.\nThe emphasis is usability, semantic integrity, breadth of accessible linguistic knowledge and reproducible distribution.\nDo not pursue additional architectural complexity for its own sake.\n\n## 1 IOMR governance\n\nReview the current federated IOMR proposals before implementation.\nSynthesize the direction into the product models, distinguishing required outcomes, implementation decisions, demonstrated capabilities, outstanding deficiencies and unresolved architectural questions.\nMaintain product ownership boundaries. Validate the collective model with open proposals applied. Do not infer formal owner approval.\n\n## 2 semantic integrity audit\n\nInvestigate and resolve eight findings from independent source review: the graphical word view's choice of revision; navigation caches without invalidation after research writes; semantic phrase variants without explicit standing, direction, relationship type and provenance per substitution; unqualified Mahalath labels; deduplication by destination concealing paths and relationships; whole inventories retrieved before traversal limits; exact matches from a limited subset of normalised matches; the long-expression surface search without a lexical anchor.\nReproduce each before changing the implementation; where a finding is not a defect, record why. Establish regression tests across the relevant interfaces.\n\n## 3 biblical dictionary breadth\n\nThe living dictionary must be useful for ordinary exploration across the Bible, not only for researched words.\nInvestigate suitable licensed Hebrew, Aramaic and Greek lexical datasets.\nDistinguish a supplied reference definition or gloss, a sourced lexical analysis, an independently developed Mahalath articulation, the contextual applicability of a meaning to an occurrence, and contested or unresolved understandings.\nDo not present an imported gloss as an independently researched meaning. Preserve homonymy, polysemy, source provenance and competing lexical analyses.\nProvide useful reference information for words not yet researched.\n\n## 4 English Mahalath instance\n\nExtend the independent English dictionary beyond the bounded WordNet example, with an efficient indexed lookup and a scalable import.\nInvestigate inflected forms, parts of speech, multiple senses, compound words, multi-word expressions, and historical and contemporary usage.\nRetain source attribution and stable source identities. Show that English lexical knowledge can inform translation research without becoming authoritative over the original text. Expose it in the graphical application.\n\n## 5 contextual applicability\n\nResolve the boundary between Mahalath's reusable applicability capability and Ed's biblical occurrence assignments.\nDistinguish a lexical identity, a meaning, a revision of that meaning, evidence supporting its applicability, an assignment to an occurrence or expression, and the historical standing of an assignment.\nApplicability can be investigated, contested and revised without destroying prior findings. Do not conflate semantic similarity with semantic equivalence.\n\n## 6 graphical research experience\n\nDevelop the explorer into a coherent everyday Bible research application: side-by-side English and original text; comparison between English editions; selection of words and phrases of up to five words; contextual meanings with reference definitions; navigable occurrences, root families and related expressions; explicitly distinguished relationship types; English dictionary consultation; semantic revision history; passage and research bookmarks; persistent workspace notes; keyboard accessibility and readable Hebrew and Greek typography.\nResults lead directly to their source passages. Disclose detail progressively. The interface consumes the same capabilities as the CLI and MCP.\n\n## 7 integrated Noa distribution\n\nImplement a candidate Windows distribution profile through Noa, keeping composition apart from product function.\nAt minimum: graphical explorer, command-line executable, MCP access, shared corpus and lexical configuration, required supporting capabilities, optional examiner configuration, a reproducible corpus initialisation and verification process, explicit dependency and dataset version manifests, health checks and actionable diagnostics.\nThe owner launches the application without configuring paths or entering terminal commands.\nSeparate application files, replaceable datasets, derived indexes, semantic knowledge, configuration and user research.\nDo not delete unrelated software, models or user files for disk space without explicit permission. MongoDB is not a requirement of the standalone Windows profile.\n\n## 8 research integrity through upgrades\n\nExtend case V to the full corpus on Windows with packaged versions. An upgrade preserves research exercises and journals, semantic identities and revisions, contextual assignments, dependencies, dictionary contents, user workspaces and notes, and configuration.\nExercise backup, recovery, interruption and incompatible-version handling. Test any migration explicitly.\n\n## 9 real-world validation\n\nComplete an exploratory scenario in the installed graphical application: Genesis 1:1 (creation, root families, differentiated lexical identities); Leviticus 25 and Ruth 4 (contextual meanings of גאל); Genesis 1:1 (a related five-word expression); John 1:1 (Greek lexical and grammatical exploration); Job 38:19–20 (related expressions and cross-references); a word with no researched meaning (reference-lexicon fallback); an English word with materially different senses; an AI research exercise resumed by another session in the same installation; a dictionary edit retrieved immediately by GUI, CLI and MCP; restart and upgrade with research preserved.\nMeasure cold and warm performance on the native Windows host. Report what automated tests establish apart from what needs human evaluation or approval.\n\n## 10 delivery\n\nUpdate the completion and maturity registers, removing statements contradicted by later evidence. Reconcile product pins with the exact versions delivering the validated capabilities.\nRun regression suites and integration tests. Commit and push coherent increments to the existing review branches.\nProduce a concise owner-facing report: installation and launch, exact artifact locations, principal capabilities, known limitations, outstanding decisions, recommended first research exercises.\nThe outcome is the first integrated research application the owner can install, use and evaluate, without claiming the wider programme complete.\n"
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "requirement-supplied-is-not-articulated",
+        "type": "Requirement",
+        "name": "A supplied definition is never an articulation",
+        "description": "Mahalath SHALL keep definitions and senses supplied by dictionaries and lexicons apart from articulations developed by research, under the source's own identities and licence, and SHALL NOT record a supplied definition as an articulation without saying so.",
+        "status": "partial",
+        "metadata": {
+          "basis": "stated",
+          "evidence": [
+            "mahalath-owner-first-release:knowledge/sources/mahalath-owner-first-release.md#L25-L31",
+            "mahalath-owner-first-release:knowledge/sources/mahalath-owner-first-release.md#L33-L37"
+          ],
+          "inference": "The owner stated this direction. The wording of the record is the agent's. This proposal is not approval.",
+          "acceptance": "An English dictionary's senses are read from an index with its own ids; no lexicon gains an entry.",
+          "gaps": "mahalath.english_index (0b03c97) keeps Open English WordNet apart from every lexicon. The bounded English lexicon made for case Q (import-wordnet, 7fc44ce) still stores WordNet definitions as articulations with the source in the exposition; it is kept for that case's reproducibility and is superseded by the index for new use."
+        }
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "requirement-english-index",
+        "type": "Requirement",
+        "name": "An indexed, scalable English reference dictionary",
+        "description": "Mahalath SHALL index a whole English lexical resource for lookup without a server, handling inflected forms, parts of speech, ordered senses, multi-word expressions and compounds, keeping the source's stable identities and attribution, and reporting what the source does not cover, including older English.",
+        "status": "partial",
+        "metadata": {
+          "basis": "stated",
+          "evidence": [
+            "mahalath-owner-first-release:knowledge/sources/mahalath-owner-first-release.md#L33-L37"
+          ],
+          "inference": "The owner stated this direction. The wording of the record is the agent's. This proposal is not approval.",
+          "acceptance": "A whole Open English WordNet release indexes in seconds; redeemed, mice, next of kin and kinsman-redeemer are found or reported with how.",
+          "gaps": "Built (0b03c97): 136,018 entries in 4.9 s; lookups under 2 ms. Older English by a stated table of verb forms and ending rules only; no historical dictionary is indexed (Webster 1828 or 1913 would be the candidates)."
+        }
+      }
+    },
+    {
+      "op": "update_record",
+      "id": "requirement-contextual-applicability",
+      "patch": {
+        "status": "partial",
+        "metadata": {
+          "evidence": [
+            "mahalath-owner-integrated:knowledge/sources/mahalath-owner-integrated.md#L118-L120",
+            "mahalath-owner-first-release:knowledge/sources/mahalath-owner-first-release.md#L39-L43"
+          ],
+          "gaps": "mahalath.applicability (a76bf9b, 70f5c63): claims pin the articulations judged against, carry typed evidence and applies or resembles, are revised or withdrawn without deletion; one settled meaning per lexicon; state per lexicon. Ed keeps the claims. Not yet: a store for hosts with none."
+        }
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "id": "requirement-supplied-is-not-articulated-specifies-model-explore-dictionary",
+        "type": "specifies",
+        "from": "requirement-supplied-is-not-articulated",
+        "to": "model-explore-dictionary",
+        "rationale": "Exploring the dictionary is where the two could be confused."
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "id": "requirement-english-index-specifies-model-explore-dictionary",
+        "type": "specifies",
+        "from": "requirement-english-index",
+        "to": "model-explore-dictionary",
+        "rationale": "English lookup is part of exploring the dictionary."
       }
     }
   ],
