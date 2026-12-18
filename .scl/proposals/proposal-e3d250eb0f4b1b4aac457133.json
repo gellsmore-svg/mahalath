@@ -1195,6 +1195,609 @@
         "Resolution": "unresolved",
         "Evidence": "mahalath-m1-evidence:design-work/product-iomr/m1/M1-EVIDENCE.md#Interface findings and gaps"
       }
+    },
+    {
+      "op": "declare_source",
+      "source": {
+        "alias": "owner-programme-2026-12-14",
+        "path": "design-work/product-iomr/owner-programme-2026-12-14.md",
+        "ref": "owner-programme-2026-12-14"
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "requirement-consumer-sense-profile",
+        "type": "Requirement",
+        "name": "Consumer sense profile",
+        "description": "A consumer SHALL be able to configure the condition under which an additional sense is recorded. The product's default mapping relations SHALL remain available unchanged. Refusal to record an additional sense SHALL be a permission result. That refusal SHALL NOT be a finding that the proposed division is false, and it SHALL NOT be a finding that the consumer's domain policy is true.",
+        "status": "partial",
+        "metadata": {
+          "basis": "inferred",
+          "acceptance": "A consumer can supply a configuration that refuses an additional sense, and the refusal names that configuration rather than declaring the division false. The same request with a configuration that permits the additional sense records it. The mapping relations this model already requires are still the ones a mapping uses.",
+          "inference": "Inferred from the owner programme of 2026-12-14. It asks for an ED-specific research configuration, says not to impose this product's general assumptions where they conflict with the consumer's methodology, and says domain policy stays in the consumer or in its explicit configuration. It also says not to divide a meaning merely because one target-language word is missing. The later instruction that day says an implementation convenience is not an authoritative requirement. This record was written after a profile module already existed. It governs from here and does not adopt that module's function names. requirement-frames-stay-distinct remains the rule that materially distinct meanings keep separate identities. Biblical one-sense policy is not stated here.",
+          "evidence": [
+            "owner-programme-2026-12-14:design-work/product-iomr/owner-programme-2026-12-14.md#ED-specific research configuration",
+            "owner-programme-2026-12-14:design-work/product-iomr/owner-programme-2026-12-14.md#Do not impose Mahalath's general-purpose semantic assumptions"
+          ],
+          "gaps": "The profile module written before this record is a partial realisation. It does not change the default mapping relations. A conflict remains open: a consumer configuration may refuse a split that requirement-frames-stay-distinct would still treat as materially distinct. Biblical policy stays in the consumer configuration."
+        }
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "id": "requirement-consumer-sense-profile-specifies-model-differentiate-frames",
+        "type": "specifies",
+        "from": "requirement-consumer-sense-profile",
+        "to": "model-differentiate-frames",
+        "rationale": "This requirement constrains that interaction."
+      }
+    },
+    {
+      "op": "add_question",
+      "question": {
+        "Question": "When a consumer configuration refuses to record an additional sense, and the meanings are materially distinct under requirement-frames-stay-distinct, which requirement governs?",
+        "Context": "requirement-frames-stay-distinct says materially distinct meanings keep separate identities, and that similarity and confidence alone do not trigger merges or splits. The inferred consumer-profile requirement lets a consumer refuse to record an additional sense, and says that refusal is not a finding that the division is false. The two can conflict when a consumer policy is stricter than material distinctness. This question does not retire either requirement.",
+        "Raised by": "Corpus programme",
+        "Date raised": "2026-12-14",
+        "Status": "open",
+        "Risk Level": "High",
+        "Owner": "Product maintainer",
+        "Blocks": "requirement-consumer-sense-profile, requirement-frames-stay-distinct",
+        "Resolution": "unresolved",
+        "Evidence": "owner-programme-2026-12-14:design-work/product-iomr/owner-programme-2026-12-14.md#ED-specific research configuration"
+      }
+    },
+    {
+      "op": "declare_source",
+      "source": {
+        "alias": "owner-storage-2026-12-14",
+        "path": "design-work/product-iomr/owner-storage-2026-12-14.md",
+        "ref": "owner-storage-2026-12-14"
+      }
+    },
+    {
+      "op": "declare_source",
+      "source": {
+        "alias": "mahalath-json-comparison-2026-12-08",
+        "path": "design-work/product-iomr/build-evidence-2026-12-08.md",
+        "ref": "build-evidence-2026-12-08"
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "requirement-lexicon-reopens-without-a-server",
+        "type": "Requirement",
+        "name": "Lexicon reopens without a server",
+        "description": "Mahalath SHALL record a lexicon and reopen that same lexicon with no database server and no call to another product. An earlier sense SHALL remain readable after a later sense is recorded. The database-backed store SHALL remain available. This requirement does not name a file layout, a lock, or a size bound, and it does not require a named persistence product.",
+        "status": "partial",
+        "metadata": {
+          "basis": "inferred",
+          "acceptance": "A lexicon written with no database server and no other product is closed and reopened and returns the same entry, the earlier sense, and the later sense. A second lexicon root does not return the first lexicon's entries. The database-backed store remains in the product.",
+          "inference": "Inferred on 2026-12-14 from the owner's instruction to solve the storage question, with permission to use Tirzah where appropriate or a Mahalath-owned JSON format. The appropriate store is a Mahalath-owned portable record. Tirzah's experimental JSON contract was already compared: host fields are opaque there and the whole-state snapshot is bounded at 1 MiB, so it is not the lexicon store. Requiring Tirzah would conflict with requirement-no-required-persistence-engine. Resolved OQ-003 still stands: Tirzah remains an optional candidate, the database-backed store is not replaced, and no dependency is introduced. The owner permitted a dedicated format. This record does not make that format the requirement. It was written before that portable record existed.",
+          "evidence": [
+            "owner-storage-2026-12-14:design-work/product-iomr/owner-storage-2026-12-14.md#solve the mahalath storage question",
+            "owner-direction-2026-12-07:design-work/product-iomr/owner-direction-2026-12-07.md#OQ-003",
+            "mahalath-json-comparison-2026-12-08:design-work/product-iomr/build-evidence-2026-12-08.md#1 MiB JSON snapshot"
+          ],
+          "gaps": "The portable record covers lexicon entries, sense history, frames, and cross-language mappings. Debate transcripts, embeddings, chat, and the other database collections stay on the database-backed store. Those modules still import a database client, so the full product still installs that client when a lexicon uses the portable record. The portable record does not debate a mapping and does not apply a majority rule. Tirzah remains the optional candidate in resolved OQ-003 and is not this store. Any file layout is a realisation of this requirement and is not the requirement."
+        }
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "id": "requirement-lexicon-reopens-without-a-server-specifies-model-record-meaning",
+        "type": "specifies",
+        "from": "requirement-lexicon-reopens-without-a-server",
+        "to": "model-record-meaning",
+        "rationale": "Recording and reopening a lexicon constrains the interaction that records meaning."
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "id": "requirement-lexicon-reopens-without-a-server-specifies-model-map-across-languages",
+        "type": "specifies",
+        "from": "requirement-lexicon-reopens-without-a-server",
+        "to": "model-map-across-languages",
+        "rationale": "Reopening a lexicon includes the cross-language mappings recorded for it."
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "id": "decision-meaning-boundary-constrains-requirement-lexicon-reopens-without-a-server",
+        "type": "constrains",
+        "from": "decision-meaning-boundary",
+        "to": "requirement-lexicon-reopens-without-a-server",
+        "rationale": "The stated boundary leaves the persistence engine unnamed, and this requirement keeps that boundary."
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "requirement-optional-tirzah-lexicon",
+        "type": "Requirement",
+        "name": "Optional Tirzah lexicon keeps Mahalath ownership",
+        "description": "Mahalath MAY record the same lexicon documents in a Tirzah ledger instance that Mahalath owns. The directory lexicon SHALL remain usable with no database server and no other product. The physical file SHALL NOT decide which product owns a document. A document stored for Mahalath SHALL NOT be written as another product's authoritative copy. An earlier sense SHALL remain readable.",
+        "status": "partial",
+        "metadata": {
+          "basis": "inferred",
+          "inference": "The owner permitted Tirzah where appropriate and required Mahalath to own semantic records. An optional ledger instance named for Mahalath is the agent's realisation. The directory store stays the standalone path and does not import Tirzah. This proposal is not approval.",
+          "evidence": [
+            "owner-storage-2026-12-14:design-work/product-iomr/owner-storage-2026-12-14.md#solve the mahalath storage question"
+          ],
+          "gaps": "The adapter is not the default open path. Debate transcripts and the other database collections stay on the database-backed store. A caller that does not pass the lexicon can still store a definition outside Mahalath.",
+          "acceptance": "A lexicon in a Tirzah ledger reopens with the earlier sense and the later sense. A dropped sense is refused. A mapping keeps its earlier status. Another instance in the same file does not contain the Mahalath entity. The directory lexicon tests still pass without opening a ledger."
+        }
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "id": "requirement-optional-tirzah-lexicon-specifies-model-record-meaning",
+        "type": "specifies",
+        "from": "requirement-optional-tirzah-lexicon",
+        "to": "model-record-meaning",
+        "rationale": "Recording meaning is the interaction that must keep Mahalath's ownership when the bytes sit in a shared file."
+      }
+    },
+    {
+      "op": "capture_source",
+      "source": {
+        "alias": "mahalath-semantic-revision",
+        "path": "design-work/product-iomr/owner-semantic-revision-2026-12-16.md",
+        "ref": "2026-12-16"
+      },
+      "content": "# Owner direction: exact semantic revision\n\nThis note records owner direction from 2026-12-16. It does not approve an IOMR proposal.\n\n## exact revision\n\nThe owner required these distinctions and this behaviour.\n\nA reference to a semantic definition must resolve to the exact intended semantic revision. It must not silently resolve to the latest articulation of that meaning.\n\nMahalath owns the identities and revisions of its semantic definitions. A consumer must not independently invent an alternative authoritative semantic revision mechanism.\n\nMultiple articulations of a meaning must not automatically become multiple independent semantic senses. Semantic evolution is not polysemy.\n\nPhysical persistence location must not determine semantic identity. A semantic reference must resolve when Mahalath uses its standalone JSON persistence, a dedicated Tirzah database, or a shared Tirzah database with separate logical instances. The identity must not embed a machine-specific filesystem path.\n\nMissing or unavailable information must produce an explicit result rather than silently substituting another definition revision.\n"
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "requirement-exact-semantic-revision",
+        "type": "Requirement",
+        "name": "A semantic reference resolves to one revision",
+        "description": "Mahalath SHALL give each recorded articulation a logical revision identity. A reference to that identity SHALL resolve to that articulation after a later articulation of the same meaning is recorded. The identity SHALL NOT contain a filesystem path. The same identity SHALL resolve through Mahalath's directory lexicon and through a Tirzah-backed lexicon that Mahalath owns. A missing revision SHALL be reported as missing and SHALL NOT be replaced by another articulation. Recording a later articulation SHALL NOT by itself create another semantic sense.",
+        "status": "partial",
+        "metadata": {
+          "basis": "stated",
+          "inference": "The owner required Mahalath to own semantic revision identity and required a reference to resolve to the intended revision rather than the latest articulation. A content-addressed id, shared by the directory lexicon and the optional Tirzah lexicon, is the agent's realisation. This proposal is not approval.",
+          "evidence": [
+            "mahalath-semantic-revision:knowledge/sources/mahalath-semantic-revision.md#L9-L17"
+          ],
+          "gaps": "No biblical lexicon is loaded. The id covers the articulation and its preceding revision. It does not name a file or a lexicon directory. Competing perceptions remain separate labels. A stored id that does not match its content is refused.",
+          "acceptance": "Two articulations of one entry keep distinct identities. After the second is recorded, the first identity still returns the first wording, explanation, and exposition. Reopening the directory and reopening the ledger return those identities. A well-formed absent identity returns nothing. A directory opened under a different lexicon id is refused. The identity contains no slash."
+        }
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "id": "requirement-exact-semantic-revision-specifies-model-record-meaning",
+        "type": "specifies",
+        "from": "requirement-exact-semantic-revision",
+        "to": "model-record-meaning",
+        "rationale": "Recording meaning is the interaction that must keep each articulation addressable after a later one."
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "id": "decision-meaning-boundary-constrains-requirement-exact-semantic-revision",
+        "type": "constrains",
+        "from": "decision-meaning-boundary",
+        "to": "requirement-exact-semantic-revision",
+        "rationale": "The stated meaning boundary leaves revision identity with Mahalath."
+      }
+    },
+    {
+      "op": "capture_source",
+      "source": {
+        "alias": "mahalath-semantic-evolution",
+        "path": "design-work/product-iomr/owner-semantic-research-2026-12-16.md",
+        "ref": "2026-12-16"
+      },
+      "content": "# Owner direction: competing understanding and semantic evolution\n\nThis note records owner direction given with the Round 2 semantic research mandate on 2026-12-16. It does not approve an IOMR proposal.\n\n## evolution\n\nMultiple competing understandings may coexist. The latest recorded articulation is not automatically selected for every research or translation context. A semantic revision does not necessarily imply a new independent meaning. Earlier understanding stays retrievable after a later articulation.\n\nWhether revision identities remain stable across supported export and import operations is to be investigated, and demonstrated defects corrected.\n\n## relationships\n\nMeaningful semantic relationships between meanings are recorded through Mahalath. Historical research keeps its exact semantic dependencies.\n\n## platform\n\nNative Windows compatibility is an architectural direction. POSIX-only file locking is to be investigated.\n"
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "requirement-rival-articulation-not-a-correction",
+        "type": "Requirement",
+        "name": "A rival articulation is not recorded as a correction",
+        "description": "Mahalath SHALL let a caller state which recorded articulation a new one develops, or that it develops none. Mahalath SHALL report every articulation that no later articulation develops, and SHALL NOT select one of them by order of recording.",
+        "status": "partial",
+        "metadata": {
+          "basis": "stated",
+          "inference": "The owner stated that competing understandings coexist and that the latest is not selected automatically. Naming the developed revision, and an explicit none, is the agent's realisation. This proposal is not approval.",
+          "evidence": [
+            "mahalath-semantic-evolution:knowledge/sources/mahalath-semantic-evolution.md#L7-L9"
+          ],
+          "gaps": "Implemented for the directory lexicon and the Tirzah-backed lexicon; tests/test_semantic_revisions.py runs each case against both. Exercised on two rival readings of the piel of one Hebrew verb in Ed's lexicon. The older database-backed dictionary repositories do not use this.",
+          "acceptance": "Two articulations recorded with no developed revision both stand. Developing the first leaves the second standing and leaves the first retrievable under its own identity. Naming a revision the entry does not hold is refused."
+        }
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "id": "requirement-rival-articulation-not-a-correction-specifies-model-record-meaning",
+        "type": "specifies",
+        "from": "requirement-rival-articulation-not-a-correction",
+        "to": "model-record-meaning",
+        "rationale": "Recording meaning is the interaction that states what an articulation develops."
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "requirement-mapping-names-its-revisions",
+        "type": "Requirement",
+        "name": "A semantic mapping can name the revisions it was judged against",
+        "description": "A mapping between meanings SHALL be able to name the exact source and target articulations it was judged against. A later articulation SHALL NOT change what that mapping refers to. A mapping that names an articulation the lexicon does not hold, or one belonging to a different label, SHALL be refused.",
+        "status": "partial",
+        "metadata": {
+          "basis": "inferred",
+          "inference": "Inferred from the owner's requirement that historical research keeps exact semantic dependencies. A mapping by label alone silently follows the latest wording.",
+          "evidence": [
+            "mahalath-semantic-evolution:knowledge/sources/mahalath-semantic-evolution.md#L13-L15"
+          ],
+          "gaps": "The pins are optional, so a mapping recorded earlier stays readable and byte-identical and still follows its label only.",
+          "acceptance": "A pinned mapping still names the first articulation after a second is recorded. An absent revision is refused. A revision of another label is refused. An unpinned mapping's stored document is unchanged."
+        }
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "id": "requirement-mapping-names-its-revisions-specifies-model-record-meaning",
+        "type": "specifies",
+        "from": "requirement-mapping-names-its-revisions",
+        "to": "model-record-meaning",
+        "rationale": "Recording a relationship between meanings is part of recording meaning."
+      }
+    },
+    {
+      "op": "update_record",
+      "id": "requirement-exact-semantic-revision",
+      "patch": {
+        "metadata": {
+          "gaps": "Independent review on 2026-12-16 demonstrated two defects. Recording an earlier articulation again after a later one gave the same wording a second identity, so a research record could not be replayed without changing its references. A write accepted a revision id that did not match its content, and the mismatch was found only on a later read. Both are corrected, and the same record replayed into a second lexicon now yields the same identities. The id covers the articulation and the revision it develops. It does not name a file or a lexicon directory. Ed's first biblical articulations are recorded in a directory lexicon kept in Ed's repository.",
+          "acceptance": "Two articulations of one entry keep distinct identities. After the second is recorded, the first identity still returns the first wording, explanation, and exposition. Recording the first again returns its first identity and adds nothing. A revision id that does not match its content is refused when it is written. Reopening the directory and reopening the ledger return those identities. A well-formed absent identity returns nothing. A directory opened under a different lexicon id is refused. The identity contains no slash."
+        }
+      }
+    },
+    {
+      "op": "update_record",
+      "id": "requirement-lexicon-reopens-without-a-server",
+      "patch": {
+        "metadata": {
+          "gaps": "The directory lexicon imported a POSIX-only lock, so it could not be opened on Windows. The lock is now chosen when it is taken. The Windows branch is exercised with a stand-in for msvcrt and has not been run on Windows."
+        }
+      }
+    },
+    {
+      "op": "capture_source",
+      "source": {
+        "alias": "mahalath-owner-integrated",
+        "path": "docs/owner-integrated-environment.md",
+        "ref": "2026-12-17"
+      },
+      "content": "# Owner direction: integrated biblical research environment\n\nThis note records owner direction from the mandate \"Integrated Biblical Research\nEnvironment: IOMR Evolution and Product Development\", 2026-12-17. Section numbers follow\nthe mandate. It does not approve an IOMR proposal. Formulations the owner called\nproposed are marked so.\n\n## 1 direction\n\nEd, Tirzah, Mahalath and Milcah already run together in a self-contained Windows command-line distribution.\nThe environment serves human users, AI reasoning agents, automated research processes and other authorised software.\nThe owner wants a unified installable environment of the cooperating capabilities.\nThe owner wants a human-facing graphical interface.\nThe owner wants machine-accessible CLI and structured interfaces through which AI uses the same capabilities.\nThe owner wants common stable identities and typed relationships for cross-product navigation.\nThe owner wants English biblical text as a principal entry point into original-language exploration.\nThe owner wants word-level and phrase-level cross-referencing throughout Scripture.\nThe owner wants many-to-many alignment between English translation expressions and original-language constituents.\nThe owner wants Mahalath as an independently explorable living semantic dictionary, reachable in context from biblical words and expressions.\nThe owner wants progressive exploration of related knowledge without designing every cross-product interaction in advance.\nThis supplements the programme and does not invalidate existing responsibilities or principles.\n\n## 3 intents\n\nProposed integrated intent: enable human and machine consumers to discover, interrogate, understand and navigate interconnected linguistic, semantic and research knowledge through a coherent set of cooperating product capabilities.\nProposed biblical intent: enable a reader to begin anywhere in Scripture, select a word or expression, and progressively explore the original-language, grammatical, semantic and canonical relationships through which its meaning can be understood.\nWhere the integrated intent is governed is to be determined. Ed is not automatically the owner of generic cross-product integration.\n\n## 5 ownership\n\nProduct boundaries stay: Ed biblical research, atlas, methodology, translation and exploration; Tirzah persistence, identity, relationships, history and interrogation; Mahalath meanings, definitions, semantic relationships, applicability and evolution; Milcah scrutiny, substantiation, coherence and dissonance; Deborah processes; Hoglah model execution; Keturah capability definition, discovery and access; Galeed traceability; SCL governance; Abigail general cognitive orchestration.\nAbigail is not a mandatory dependency of Ed. Whether an independent composition layer is appropriate is to be investigated. No new product is created merely to provide a common executable.\n\n## 6 one capability architecture\n\nHuman and machine interfaces consume the same underlying product capabilities.\nThe graphical interface does not implement a parallel research engine. The CLI is not the sole authoritative implementation. MCP does not introduce another independently maintained model.\nA human selecting an expression and an AI requesting it retrieve equivalent evidence.\n\n## 7 capability surface\n\nConsumers can discover capabilities, operations, input and output schemas, entity identities, relationship types, evidence, constraints, persistence configurations and versions.\nKeturah's discovery and access are reused, not duplicated. Composition does not require direct dependencies between all products. Products are tested and distributed independently.\n\n## 8 identities\n\nIdentities are distinguished for products, capabilities, editions, source revisions, books, chapters, verses, occurrences, orthographic words, components, lexical entities, roots, expressions, semantic identities and revisions, translation editions and revisions, translated spans, research questions, exercises, findings, evidence, reasoning outcomes and processes.\nExisting identity contracts are reused before new ones. Logical identity, historical revision, storage location, configured resolution and presentation stay separate. A semantic reference stays valid when data moves between supported persistence configurations.\n\n## 9 relationships\n\nRelationships are explicit and typed, with identity, type, direction, participants, context, provenance, source and semantic revisions, evidential basis and lifecycle. Existing Tirzah and Mahalath contracts are reused.\nA relationship's existence is not its truth. Perceived relationships may stay provisional or contested. Competing relationships are kept. History is not collapsed into current understanding.\n\n## 10 navigation\n\nAny knowledge entity can be an entry point, forwards and in reverse where appropriate.\nNo unrestricted all-to-all relationships and no materialised transitive closure. Traversal is typed, bounded and filtered. Direct relationships are distinguished from ones derived through a path, and each result says why it is related. No unexplained similarity score.\n\n## 11 atlas\n\nThe atlas continues for Hebrew, Aramaic, New Testament Greek and Septuagint Greek: lexical, lemma, root, inflection, derivation, components, morphology, dependencies, subjects, objects, predicates, modifiers, clauses, reference, discourse, speaker, parallelism, rhetoric and accents.\nLawful existing datasets, including MACULA's clause trees, are investigated first. Source wording, supplied annotation, derived annotation, reasoned interpretation and competing interpretation stay distinct. Coverage is measured and gaps reported. Nothing is invented for completeness.\n\n## 12 operational corpus\n\nA reproducible operational corpus holds the validated layers. Databases are backed up before migration, and destructive steps use safe copies.\nReproducibility, recovery from interruption, source integrity, historical references, provenance, index correctness and query performance are validated. Source evidence is not overwritten. Differences between copies are documented. The corpus can be rebuilt from versioned source and research records.\n\n## 13 Greek integrity\n\nThe chi and xi compatibility layer is validated independently: historical and new revisions, mixed databases, surface and normalised searches, expression indexes, Greek annotation, Septuagint correspondence, export and import, index rebuilds.\nA defect is reproduced before it is corrected. Correction fits the exact source or occurrence. Correct Greek is not damaged, and immutable records are not rewritten without need.\n\n## 14 English text\n\nReadable English Scripture is the principal human entry point. A word, several words, a phrase, a verse or a passage resolves to the original-language evidence where available.\nBegin with a lawfully distributable edition; the KJV is a candidate subject to rights. Further editions need no redesign. Each edition has identity, provenance, revision, references, stable spans and licence.\nEnglish wording is never the authority for original-language meaning.\n\n## 15 alignment\n\nAlignment is many-to-many: one to one, one to many, many to one, many to many, discontinuous, reordered, expanded, implied, grammatical components, additions, omissions, ambiguous, competing and unresolved.\nMeaning contributed by a construction is kept apart from meaning of a lexical entity.\nAn alignment names the edition, revision, span, source revision, occurrences and components, with its provenance and nature: supplied, deterministic, reasoned, reviewed, contested or unresolved. Lawful existing alignment datasets are investigated first.\n\n## 16 alignment is not equivalence\n\nA translation correspondence does not make two words mean the same, in English or in the Septuagint.\nTextual and translation correspondence, rendering, overlap, partial equivalence, broader, narrower, equivalence and unresolved are distinguished. No definition is derived from renderings alone, and repetition does not establish identity.\n\n## 17 word exploration\n\nOne reusable capability accepts an English word in a verse, an original word, an occurrence, a lexical id, a root or a Mahalath identity, and returns the connected knowledge where available.\nAbsent knowledge is stated explicitly, and nothing plausible is substituted.\n\n## 18 word relationship types\n\nExact form, normalised form, lexical identity, inflection, root, derivation, semantic identity, semantic relationship, translation correspondence and cross-language correspondence are distinct and selectable.\n\n## 19 phrase exploration\n\nThe same model serves phrases. The first experience supports up to five consecutive English words; the architecture imposes no such limit. Alignment, reordering, implied contributions and discontinuity are respected. Five English words are not assumed to be five original words.\n\n## 20 phrase relationship types\n\nExact English, exact original, normalised original, lemmatic, root-related, morphological, syntactic, discontinuous, substitutional, semantic and cross-language expressions are distinct. Each match gives its relationship, constituents, evidence, differences, basis and limits. Shared words do not imply equivalence, and a similarity score is not enough.\n\n## 21 discovery\n\nThe expression index is extended towards discovery of recurring and rare expressions, constructions, substitutions, collocations, parallels and compounds. Deterministic retrieval proposes candidates; Mahalath and Milcah serve actual semantic examination. Mechanical candidates, established, perceived, examined and contested relationships are distinguished. No all-to-all comparison.\n\n## 22 living dictionary\n\nMahalath is explorable on its own: browse, search, original-language and transliteration lookup, relationship navigation, contextual and competing meanings, revision history and evidence.\nMultiple meanings, multiple articulations, competing interpretations, evolution and contextual application stay distinct. Trifle and biblical homonymy are kept. Emerging understanding needs no external approval.\n\n## 23 contextual dictionary access\n\nAn occurrence leads to its applicable meaning where established, to competing possibilities where not, with evidence and exact revisions. The latest or most frequent meaning is not chosen automatically. Definitions lead back to occurrences. Absence of research is stated, and no external definition is substituted; external lexicons may appear as identified witnesses.\n\n## 24 English dictionary\n\nAn independent English semantic dictionary within Mahalath is a proposed extension, not an immediate requirement to populate English. English remains a rendering language for biblical meaning. ADR-009 is reviewed in this light.\nEnglish as rendering, English as a research domain, original-language understanding and the correspondence between them are distinct. An English dictionary is never an authority over biblical meanings, and stays separate from Ed's rendering decisions.\n\n## 25 Septuagint and quotations\n\nSeptuagint lexical identity, morphology, correspondence, versification, expressions, New Testament quotations and allusions, and Aramaic correspondence are advanced.\nExplicit quotation, probable quotation, allusion, linguistic, thematic and semantic relationships are distinguished. Begin with bounded quotations, including Rom 9:17 and Exod 9:16.\n\n## 26 AI integration\n\nThrough Keturah and MCP an agent can discover Ed's capabilities, choose an exploration, interrogate a word or phrase, retrieve Mahalath understanding, request evidence, investigate related expressions, create or resume an exercise, undertake scrutiny, record understanding and keep history, without knowing the database. Schemas, errors, permissions and limits are exposed. No mandatory general-purpose digital mind.\n\n## 27 translation process\n\nTranslation consumes wording, lexical ids, components, relationships, expressions, applicable meanings and exact revisions, research, competing interpretations, witnesses and open questions. A translation keeps its source revision, policy, semantic dependencies, grammatical evidence, provenance and alignment, and is itself explorable. Renderings are kept, and affected ones identified rather than rewritten.\n\n## 28 human interface\n\nOpen Scripture anywhere, select a word or expression, explore and follow relationships. The interface consumes the shared capabilities. Workspaces listed are proposed. No elaborate fixed design before contracts are exercised. Unicode, right-to-left Hebrew, polytonic Greek, accessibility and keyboard navigation.\n\n## 29 graphical slice\n\nAfter the contracts are stable, a bounded slice on real data: passage, word, occurrences, lexical id and root, Mahalath definition, other occurrences, context, a phrase of up to five words, its original expressions, exact and related results with their types. No hardcoded results. PySide6 is a candidate. The CLI does not depend on the GUI framework.\n\n## 30 distribution\n\nA coherent installable environment, possibly with profiles (biblical research, integrated knowledge, human exploration, machine consumption), keeping product ownership, versioned compatibility, explicit persistence, shared identity resolution, independent knowledge instances and optional capabilities. Bundling does not make a capability mandatory.\n\n## 31 Windows\n\nValidate against the full corpus, populated dictionary, Unicode, alignment, exploration, research, live reasoning, resumption, interchange and MCP. Keep the application apart from datasets, indexes, knowledge, user research and configuration. Install and update preserve user research. Fixture validation is not full compatibility.\n\n## 32 performance\n\nExploration is interactive. Representative operations are measured. Deterministic exploration needs no reasoning model. Pagination is bounded, corpus-wide scans avoided, and evidence never silently omitted.\n\n## 33 principles\n\nScripture is the authority for biblical meaning. English does not determine original identity. Perception needs no approval. Understanding evolves and competing perceptions coexist with their history. Coverage is not probability; agreement is not truth. Dissonance stays explicit. Modern categories are not imposed. Meanings are not unified or divided for convenience. Homonymy is kept.\n\n## 34 acceptance cases\n\nA \"created\" in Gen 1:1. B a multiword English expression for one original word. C reordered alignment. D גאל homonymy. E exact phrase. F related phrase. G \"fill the hand\". H Hebrew to Septuagint. I from a Mahalath definition. J the same request through CLI and GUI. K a fresh agent through a structured interface or MCP. L the Windows package with real data.\n\n## 36 sequence\n\nStage 1 governance and corpus. Stage 2 translation alignment. Stage 3 shared exploration. Stage 4 interoperability. Stage 5 human interface. Stage 6 distribution.\n"
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "model-explore-dictionary",
+        "type": "Model",
+        "name": "Explore the dictionary",
+        "description": "A reader or agent browses, searches or looks up meanings, follows semantic relations, and reads each entry's revisions, rivals, applicability and evidence references.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "stated",
+          "evidence": [
+            "mahalath-owner-integrated:knowledge/sources/mahalath-owner-integrated.md#L113-L116"
+          ],
+          "inference": "The owner stated this direction. The wording of the record is the agent's. This proposal is not approval."
+        },
+        "interaction": [
+          "human-system"
+        ],
+        "steps": [
+          {
+            "from": "actor-lexicographer",
+            "to": "system-mahalath",
+            "message": "Browse, search by term, original form or transliteration, or open a meaning."
+          },
+          {
+            "from": "system-mahalath",
+            "to": "actor-lexicographer",
+            "message": "Return the entry with every articulation, its revisions, relations, rivals and the evidence references consumers recorded."
+          }
+        ]
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "requirement-dictionary-exploration",
+        "type": "Requirement",
+        "name": "The dictionary can be explored on its own",
+        "description": "Mahalath SHALL let a consumer browse and search entries by term, original-language form and transliteration, open an entry with its lexical associations, codified wording, explanation, exposition, revisions, rival articulations, relations and recorded evidence references, and follow its relations, without going through another product.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "stated",
+          "evidence": [
+            "mahalath-owner-integrated:knowledge/sources/mahalath-owner-integrated.md#L113-L116"
+          ],
+          "inference": "The owner stated this direction. The wording of the record is the agent's. This proposal is not approval.",
+          "acceptance": "Searching גאל returns MPL-030 and MPL-031 as separate meanings, each with its three revisions; a transliteration search finds them too."
+        }
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "requirement-contextual-applicability",
+        "type": "Requirement",
+        "name": "Say where a meaning applies without choosing for the consumer",
+        "description": "Mahalath SHALL represent that a meaning applies to an identified context, such as a biblical occurrence, with the consumer's evidence reference, a standing (assigned, contested or withdrawn) and the exact revision. Competing applicabilities SHALL coexist, and Mahalath SHALL NOT pick the latest or most frequent meaning for a context.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "stated",
+          "evidence": [
+            "mahalath-owner-integrated:knowledge/sources/mahalath-owner-integrated.md#L118-L120",
+            "mahalath-owner-integrated:knowledge/sources/mahalath-owner-integrated.md#L29-L32"
+          ],
+          "inference": "The owner stated this direction. The wording of the record is the agent's. This proposal is not approval.",
+          "acceptance": "One context can carry two contested applicabilities; withdrawing one keeps it readable."
+        }
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "requirement-english-instance-never-governs",
+        "type": "Requirement",
+        "name": "An English dictionary does not govern biblical meaning",
+        "description": "An English semantic dictionary, if recorded, SHALL be a separate instance with its own identities and revisions. A mapping from an English meaning SHALL NOT change, select or settle a Hebrew, Aramaic or Greek meaning.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "stated",
+          "evidence": [
+            "mahalath-owner-integrated:knowledge/sources/mahalath-owner-integrated.md#L122-L125"
+          ],
+          "inference": "The owner stated this direction. The wording of the record is the agent's. This proposal is not approval.",
+          "acceptance": "Recording or revising an English meaning leaves every biblical entry and revision unchanged."
+        }
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "proposition-english-dictionary-instance",
+        "type": "Proposition",
+        "name": "English meanings in a separate Mahalath instance",
+        "description": "English semantic research is kept in its own Mahalath lexicon instance, mapped to biblical meanings only by explicit, typed and revision-pinned mappings. It is a proposed extension and is not populated now.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "inferred",
+          "evidence": [
+            "mahalath-owner-integrated:knowledge/sources/mahalath-owner-integrated.md#L122-L125"
+          ],
+          "inference": "An architectural proposal by the agent, not owner direction. It can be rejected without contradicting the owner. This proposal is not approval."
+        }
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "id": "model-explore-dictionary-serves-outcome-addressable-meaning",
+        "type": "serves",
+        "from": "model-explore-dictionary",
+        "to": "outcome-addressable-meaning",
+        "rationale": "Exploring is how a meaning is addressed by a reader."
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "id": "model-explore-dictionary-involves-actor-lexicographer",
+        "type": "involves",
+        "from": "model-explore-dictionary",
+        "to": "actor-lexicographer",
+        "rationale": "A reader or agent explores the dictionary."
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "id": "model-explore-dictionary-involves-system-mahalath",
+        "type": "involves",
+        "from": "model-explore-dictionary",
+        "to": "system-mahalath",
+        "rationale": "Mahalath answers from its own records."
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "id": "requirement-dictionary-exploration-specifies-model-explore-dictionary",
+        "type": "specifies",
+        "from": "requirement-dictionary-exploration",
+        "to": "model-explore-dictionary",
+        "rationale": "This is the interaction it constrains."
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "id": "requirement-contextual-applicability-specifies-model-explore-dictionary",
+        "type": "specifies",
+        "from": "requirement-contextual-applicability",
+        "to": "model-explore-dictionary",
+        "rationale": "Applicability is shown when an entry is explored."
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "id": "requirement-english-instance-never-governs-specifies-model-map-across-languages",
+        "type": "specifies",
+        "from": "requirement-english-instance-never-governs",
+        "to": "model-map-across-languages",
+        "rationale": "English and biblical meanings meet only through mappings."
+      }
+    },
+    {
+      "op": "add_question",
+      "question": {
+        "Question": "Where should a biblical occurrence's assigned meaning be stored: in Mahalath as an applicability record, or in Ed as research evidence that Mahalath can read?",
+        "Context": "Ownership puts contextual applicability in Mahalath. Today Ed stores each biblical assignment in its ledger, because the evidence is biblical.",
+        "Raised by": "Integrated environment IOMR synthesis",
+        "Date raised": "2026-12-17",
+        "Status": "open",
+        "Risk Level": "Low",
+        "Owner": "Mahalath and Ed maintainers",
+        "Blocks": "requirement-contextual-applicability",
+        "Resolution": "Owner direction answers it (interactive note §16, 2026-12-17; first-release note §5, 2026-12-18): Mahalath owns the general applicability model, Ed owns biblical evidence and the assignments. Built so: mahalath.applicability (a76bf9b, 70f5c63) and Ed's record (0d96a3f). Left open for the owner to close; recording it here is not approval.",
+        "Evidence": "mahalath-owner-integrated:knowledge/sources/mahalath-owner-integrated.md#L118-L120"
+      }
+    },
+    {
+      "op": "update_record",
+      "id": "requirement-dictionary-exploration",
+      "patch": {
+        "status": "partial",
+        "metadata": {
+          "gaps": "Implemented in mahalath.dictionary for both stores and tested: browse, search by letters, label, wording or a loose transliteration key, and entries with every articulation, rivals and mappings. Not yet served through Mahalath's own CLI or MCP."
+        }
+      }
+    },
+    {
+      "op": "update_record",
+      "id": "requirement-dictionary-exploration",
+      "patch": {
+        "status": "partial",
+        "metadata": {
+          "gaps": "Implemented in mahalath.dictionary for both stores and served by Mahalath's own CLI, `mahalath dictionary`, with no MongoDB (743b53b): browse; search by letters, label, a loose transliteration key and English in every layer of a standing definition, earlier articulations on request; entries disclosed layer by layer (codified, explanation, exposition), each naming the layers it holds; a meaning with no standing articulation reported as not defined. Editing: articulate (development, named development or rival; a new meaning at the next free label) and relate (pinned on both sides, refused where a side has rivals and none is named); nothing earlier changes and recording is not approval. Case P (Ed research/acceptance/case_p.py) exercised all of it on a copy of Ed's lexicon and through Ed's explorer. Not yet: an MCP tool of Mahalath's own; any review step for a mapping's status."
+        }
+      }
+    },
+    {
+      "op": "update_record",
+      "id": "proposition-english-dictionary-instance",
+      "patch": {
+        "status": "partial",
+        "metadata": {
+          "gaps": "mahalath.english_source and `mahalath dictionary import-wordnet` (7fc44ce) fill a separate lexicon from Open English WordNet for named lemmas only: one meaning per WordNet sense, in WordNet's order, the attribution in a frame and in each exposition; a second import adds nothing; a file that is not Open English WordNet, or carries another licence, is refused. Ed's research/english-lexicon (lexicon id english, 88 senses) is the bounded example, used in Ed case Q. Not yet: any English sense recorded by research rather than WordNet; a Tirzah-backed English instance."
+        }
+      }
+    },
+    {
+      "op": "update_record",
+      "id": "requirement-english-instance-never-governs",
+      "patch": {
+        "status": "partial",
+        "metadata": {
+          "gaps": "In Ed case Q every English sense is named english:MPL-…, never offered as the original word's meaning, and no mapping between the two lexicons is created or implied; the comparison changes neither lexicon. Nothing in Mahalath yet prevents a mapping between an English and a biblical lexicon if a caller stores one in a single lexicon."
+        }
+      }
+    },
+    {
+      "op": "update_record",
+      "id": "requirement-contextual-applicability",
+      "patch": {
+        "status": "partial",
+        "metadata": {
+          "gaps": "mahalath.applicability (a76bf9b) is the general claim model: a meaning (lexicon_id, label) applying to a host-named subject, with the articulations judged against (one named, or every standing one, rivals included), a standing (proposed, settled, contested), a basis, typed evidence, a fit (applies, or resembles, never counted as applying) and a content-derived claim id; revises replaces a claim, a withdrawal ends one, and current() reads what stands from the whole history without dropping either; check_addition refuses a settled meaning with a rival; stale() says whether the meaning was reworded since. Mahalath keeps no claims; Ed keeps them (Ed proposition-ed-applicability-split). Withdrawn is a state of the history, not a standing value. Not yet: no Mahalath-side store for hosts that have none; no use outside Ed."
+        }
+      }
+    },
+    {
+      "op": "capture_source",
+      "source": {
+        "alias": "mahalath-owner-first-release",
+        "path": "docs/owner-first-release.md",
+        "ref": "2026-12-18"
+      },
+      "content": "# Owner direction: first usable research release\n\nThis note records owner direction from the mandate \"Integrated Knowledge Environment —\nFirst Usable Research Release\", 2026-12-18. Section numbers follow the mandate. It does\nnot approve an IOMR proposal. It builds on the interactive exploration increment\n(`owner-interactive-exploration.md`).\n\n## intent\n\nDeliver a dependable, practically usable integrated biblical research environment for the owner and for AI agents.\nThe emphasis is usability, semantic integrity, breadth of accessible linguistic knowledge and reproducible distribution.\nDo not pursue additional architectural complexity for its own sake.\n\n## 1 IOMR governance\n\nReview the current federated IOMR proposals before implementation.\nSynthesize the direction into the product models, distinguishing required outcomes, implementation decisions, demonstrated capabilities, outstanding deficiencies and unresolved architectural questions.\nMaintain product ownership boundaries. Validate the collective model with open proposals applied. Do not infer formal owner approval.\n\n## 2 semantic integrity audit\n\nInvestigate and resolve eight findings from independent source review: the graphical word view's choice of revision; navigation caches without invalidation after research writes; semantic phrase variants without explicit standing, direction, relationship type and provenance per substitution; unqualified Mahalath labels; deduplication by destination concealing paths and relationships; whole inventories retrieved before traversal limits; exact matches from a limited subset of normalised matches; the long-expression surface search without a lexical anchor.\nReproduce each before changing the implementation; where a finding is not a defect, record why. Establish regression tests across the relevant interfaces.\n\n## 3 biblical dictionary breadth\n\nThe living dictionary must be useful for ordinary exploration across the Bible, not only for researched words.\nInvestigate suitable licensed Hebrew, Aramaic and Greek lexical datasets.\nDistinguish a supplied reference definition or gloss, a sourced lexical analysis, an independently developed Mahalath articulation, the contextual applicability of a meaning to an occurrence, and contested or unresolved understandings.\nDo not present an imported gloss as an independently researched meaning. Preserve homonymy, polysemy, source provenance and competing lexical analyses.\nProvide useful reference information for words not yet researched.\n\n## 4 English Mahalath instance\n\nExtend the independent English dictionary beyond the bounded WordNet example, with an efficient indexed lookup and a scalable import.\nInvestigate inflected forms, parts of speech, multiple senses, compound words, multi-word expressions, and historical and contemporary usage.\nRetain source attribution and stable source identities. Show that English lexical knowledge can inform translation research without becoming authoritative over the original text. Expose it in the graphical application.\n\n## 5 contextual applicability\n\nResolve the boundary between Mahalath's reusable applicability capability and Ed's biblical occurrence assignments.\nDistinguish a lexical identity, a meaning, a revision of that meaning, evidence supporting its applicability, an assignment to an occurrence or expression, and the historical standing of an assignment.\nApplicability can be investigated, contested and revised without destroying prior findings. Do not conflate semantic similarity with semantic equivalence.\n\n## 6 graphical research experience\n\nDevelop the explorer into a coherent everyday Bible research application: side-by-side English and original text; comparison between English editions; selection of words and phrases of up to five words; contextual meanings with reference definitions; navigable occurrences, root families and related expressions; explicitly distinguished relationship types; English dictionary consultation; semantic revision history; passage and research bookmarks; persistent workspace notes; keyboard accessibility and readable Hebrew and Greek typography.\nResults lead directly to their source passages. Disclose detail progressively. The interface consumes the same capabilities as the CLI and MCP.\n\n## 7 integrated Noa distribution\n\nImplement a candidate Windows distribution profile through Noa, keeping composition apart from product function.\nAt minimum: graphical explorer, command-line executable, MCP access, shared corpus and lexical configuration, required supporting capabilities, optional examiner configuration, a reproducible corpus initialisation and verification process, explicit dependency and dataset version manifests, health checks and actionable diagnostics.\nThe owner launches the application without configuring paths or entering terminal commands.\nSeparate application files, replaceable datasets, derived indexes, semantic knowledge, configuration and user research.\nDo not delete unrelated software, models or user files for disk space without explicit permission. MongoDB is not a requirement of the standalone Windows profile.\n\n## 8 research integrity through upgrades\n\nExtend case V to the full corpus on Windows with packaged versions. An upgrade preserves research exercises and journals, semantic identities and revisions, contextual assignments, dependencies, dictionary contents, user workspaces and notes, and configuration.\nExercise backup, recovery, interruption and incompatible-version handling. Test any migration explicitly.\n\n## 9 real-world validation\n\nComplete an exploratory scenario in the installed graphical application: Genesis 1:1 (creation, root families, differentiated lexical identities); Leviticus 25 and Ruth 4 (contextual meanings of גאל); Genesis 1:1 (a related five-word expression); John 1:1 (Greek lexical and grammatical exploration); Job 38:19–20 (related expressions and cross-references); a word with no researched meaning (reference-lexicon fallback); an English word with materially different senses; an AI research exercise resumed by another session in the same installation; a dictionary edit retrieved immediately by GUI, CLI and MCP; restart and upgrade with research preserved.\nMeasure cold and warm performance on the native Windows host. Report what automated tests establish apart from what needs human evaluation or approval.\n\n## 10 delivery\n\nUpdate the completion and maturity registers, removing statements contradicted by later evidence. Reconcile product pins with the exact versions delivering the validated capabilities.\nRun regression suites and integration tests. Commit and push coherent increments to the existing review branches.\nProduce a concise owner-facing report: installation and launch, exact artifact locations, principal capabilities, known limitations, outstanding decisions, recommended first research exercises.\nThe outcome is the first integrated research application the owner can install, use and evaluate, without claiming the wider programme complete.\n"
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "requirement-supplied-is-not-articulated",
+        "type": "Requirement",
+        "name": "A supplied definition is never an articulation",
+        "description": "Mahalath SHALL keep definitions and senses supplied by dictionaries and lexicons apart from articulations developed by research, under the source's own identities and licence, and SHALL NOT record a supplied definition as an articulation without saying so.",
+        "status": "partial",
+        "metadata": {
+          "basis": "stated",
+          "evidence": [
+            "mahalath-owner-first-release:knowledge/sources/mahalath-owner-first-release.md#L25-L31",
+            "mahalath-owner-first-release:knowledge/sources/mahalath-owner-first-release.md#L33-L37"
+          ],
+          "inference": "The owner stated this direction. The wording of the record is the agent's. This proposal is not approval.",
+          "acceptance": "An English dictionary's senses are read from an index with its own ids; no lexicon gains an entry.",
+          "gaps": "mahalath.english_index (0b03c97) keeps Open English WordNet apart from every lexicon. The bounded English lexicon made for case Q (import-wordnet, 7fc44ce) still stores WordNet definitions as articulations with the source in the exposition; it is kept for that case's reproducibility and is superseded by the index for new use."
+        }
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "requirement-english-index",
+        "type": "Requirement",
+        "name": "An indexed, scalable English reference dictionary",
+        "description": "Mahalath SHALL index a whole English lexical resource for lookup without a server, handling inflected forms, parts of speech, ordered senses, multi-word expressions and compounds, keeping the source's stable identities and attribution, and reporting what the source does not cover, including older English.",
+        "status": "partial",
+        "metadata": {
+          "basis": "stated",
+          "evidence": [
+            "mahalath-owner-first-release:knowledge/sources/mahalath-owner-first-release.md#L33-L37"
+          ],
+          "inference": "The owner stated this direction. The wording of the record is the agent's. This proposal is not approval.",
+          "acceptance": "A whole Open English WordNet release indexes in seconds; redeemed, mice, next of kin and kinsman-redeemer are found or reported with how.",
+          "gaps": "Built (0b03c97): 136,018 entries in 4.9 s; lookups under 2 ms. Older English by a stated table of verb forms and ending rules only; no historical dictionary is indexed (Webster 1828 or 1913 would be the candidates)."
+        }
+      }
+    },
+    {
+      "op": "update_record",
+      "id": "requirement-contextual-applicability",
+      "patch": {
+        "status": "partial",
+        "metadata": {
+          "evidence": [
+            "mahalath-owner-integrated:knowledge/sources/mahalath-owner-integrated.md#L118-L120",
+            "mahalath-owner-first-release:knowledge/sources/mahalath-owner-first-release.md#L39-L43"
+          ],
+          "gaps": "mahalath.applicability (a76bf9b, 70f5c63): claims pin the articulations judged against, carry typed evidence and applies or resembles, are revised or withdrawn without deletion; one settled meaning per lexicon; state per lexicon. Ed keeps the claims. Not yet: a store for hosts with none."
+        }
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "id": "requirement-supplied-is-not-articulated-specifies-model-explore-dictionary",
+        "type": "specifies",
+        "from": "requirement-supplied-is-not-articulated",
+        "to": "model-explore-dictionary",
+        "rationale": "Exploring the dictionary is where the two could be confused."
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "id": "requirement-english-index-specifies-model-explore-dictionary",
+        "type": "specifies",
+        "from": "requirement-english-index",
+        "to": "model-explore-dictionary",
+        "rationale": "English lookup is part of exploring the dictionary."
+      }
     }
   ],
   "base_revision": "b0575c839cabaeec8d675b3c9060f628a9bef3816cb6f83d987985a2c61cca66",

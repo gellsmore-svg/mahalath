@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE LexicalResource SYSTEM "http://globalwordnet.github.io/schemas/WN-LMF-1.5.dtd">
+<LexicalResource xmlns:dc="https://globalwordnet.github.io/schemas/dc/">
+  <Lexicon id="oewn" label="Open English Wordnet" language="en" email="x@example.org" license="https://creativecommons.org/licenses/by/4.0" version="2026" url="https://github.com/globalwordnet/english-wordnet">
+    <LexicalEntry id="oewn-redeem-v">
+      <Lemma writtenForm="redeem" partOfSpeech="v"/>
+      <Sense id="oewn-redeem__2.41.04.." synset="oewn-02557299-v"/>
+      <Sense id="oewn-redeem__2.40.01.." synset="oewn-02265019-v"/>
+    </LexicalEntry>
+    <LexicalEntry id="oewn-ransom-v">
+      <Lemma writtenForm="ransom" partOfSpeech="v"/>
+      <Sense id="oewn-ransom__2.40.00.." synset="oewn-02265019-v"/>
+    </LexicalEntry>
+    <Synset id="oewn-02557299-v" members="oewn-deliver-v oewn-redeem-v oewn-save-v" partOfSpeech="v">
+      <Definition>save from sins</Definition>
+    </Synset>
+    <Synset id="oewn-02265019-v" members="oewn-ransom-v oewn-redeem-v" partOfSpeech="v">
+      <Definition>exchange or buy back for money; under threat</Definition>
+      <Example>We ransomed the prisoners</Example>
+    </Synset>
+  </Lexicon>
+</LexicalResource>
