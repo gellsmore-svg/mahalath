@@ -67,6 +67,7 @@ def main(argv: list[str] | None = None) -> int:
     )
 
     _add_dictionary_parser(subcommands)
+    _add_english_parser(subcommands)
     subcommands.add_parser("db-ping", help="Ping the configured MongoDB instance.")
     subcommands.add_parser("show-config", help="Print the loaded configuration as JSON.")
     init_parser = subcommands.add_parser(
@@ -805,6 +806,8 @@ def main(argv: list[str] | None = None) -> int:
 
     if args.command == "dictionary":
         return _dictionary_command(args)
+    if args.command == "english":
+        return _english_command(args)
 
     config = load_config()
 
@@ -3484,6 +3487,39 @@ def _dictionary_text(action: str, out: dict) -> str:
         m = out["mapping"]
         return f"{'Revised' if out['revised'] else 'Recorded'} {m['mapping_id']}: {m['source_label']} {m['relationship']} {m['target_label']} ({m['status']})"
     return json.dumps(out, ensure_ascii=False, indent=2)
+
+
+def _add_english_parser(subcommands) -> None:
+    """``mahalath english``: an indexed English reference dictionary from Open English WordNet."""
+    parser = subcommands.add_parser(
+        "english",
+        help="Build or read an indexed English reference dictionary (Open English WordNet). No MongoDB needed.",
+        description="WordNet's senses with its own identities, kept apart from any lexicon's researched meanings.",
+    )
+    actions = parser.add_subparsers(dest="action", required=True, parser_class=_SubcommandParser)
+    build = actions.add_parser("build", help="Index a release (WN-LMF XML, plain or .gz)")
+    build.add_argument("source")
+    build.add_argument("index")
+    look = actions.add_parser("lookup", help="Every sense of a word or expression, with how it was found")
+    look.add_argument("word", nargs="+")
+    look.add_argument("--index", required=True)
+    look.add_argument("--pos", choices=["n", "v", "a", "r"])
+    look.add_argument("--limit", type=int, default=20)
+
+
+def _english_command(args) -> int:
+    from mahalath.english_index import EnglishIndex, build
+
+    try:
+        if args.action == "build":
+            result = build(args.source, args.index)
+        else:
+            result = EnglishIndex(args.index).lookup(" ".join(args.word), pos=args.pos, limit=args.limit)
+    except (ValueError, FileNotFoundError) as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return 2
+    print(json.dumps(result, ensure_ascii=False, indent=2))
+    return 0
 
 
 if __name__ == "__main__":
