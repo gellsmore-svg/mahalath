@@ -8,6 +8,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
+- `mahalath dictionary import-wordnet FILE --lemma WORD …` (`mahalath.english_source`) fills a separate English lexicon from Open English WordNet, for the named lemmas only: one meaning per WordNet sense, WordNet's definition as the codified statement and its examples as the explanation, with the attribution Princeton WordNet and CC BY 4.0 require kept in a frame and in each exposition. A second import adds nothing; another source or licence is refused. An English lexicon describes English and is never an authority over the meaning of an original-language word.
 - `mahalath dictionary` reads and edits a lexicon directory (`--lexicon`) or a Tirzah-backed lexicon (`--ledger`) with no MongoDB and no configuration: `browse`, `search`, `entry`, `related`, `articulate` and `relate`, as JSON or with `--text`. `--create LEXICON_ID` starts a new lexicon directory, such as a separate English one.
 - `dictionary.entry(depth=)` discloses the three layers one at a time: 1 the codified statement, 2 with the explanation, 3 with the exposition (the default, as before). Each articulation lists the layers it holds whatever the depth. An entry says whether it is `defined`, that is, has a standing articulation.
 - `dictionary.search` looks inside the explanation and exposition of standing articulations as well as the wording, and returns the passage around each match. With `earlier=True` it also searches articulations that were developed further, and says so.
