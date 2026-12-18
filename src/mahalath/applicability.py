@@ -187,17 +187,19 @@ def current(history: Iterable[dict[str, Any]]) -> dict[str, Any]:
         if event["claim"].claim_id not in revised and not event.get("withdrawn")
     ]
     applies = [item for item in standing if item.fit == "applies"]
-    labels = sorted({(item.lexicon_id, item.label) for item in applies})
-    if not labels:
+    by_lexicon = {
+        lexicon_id: _state([item for item in applies if item.lexicon_id == lexicon_id])
+        for lexicon_id in sorted({item.lexicon_id for item in applies})
+    }
+    if not by_lexicon:
         state = "unassigned"
-    elif len(labels) == 1 and all(item.standing == "settled" for item in applies):
-        state = "settled"
-    elif len(labels) == 1:
-        state = applies[0].standing if len({item.standing for item in applies}) == 1 else "contested"
+    elif len(by_lexicon) == 1:
+        state = next(iter(by_lexicon.values()))
     else:
-        state = "contested"
+        state = "in several lexicons"
     return {
         "state": state,
+        "by_lexicon": by_lexicon,
         "applies": [item.to_dict() for item in applies],
         "resembles": [item.to_dict() for item in standing if item.fit == "resembles"],
         "history": [
@@ -216,21 +218,35 @@ def current(history: Iterable[dict[str, Any]]) -> dict[str, Any]:
     }
 
 
+def _state(applies: list[Claim]) -> str:
+    """One lexicon's state: one settled meaning, one meaning not settled, or several."""
+    labels = {item.label for item in applies}
+    if len(labels) > 1:
+        return "contested"
+    standings = {item.standing for item in applies}
+    if standings == {"settled"}:
+        return "settled"
+    return standings.pop() if len(standings) == 1 else "contested"
+
+
 def check_addition(existing: Iterable[Claim], added: Iterable[Claim]) -> None:
     """Refuse a set of standing claims in which a settled meaning has a rival.
 
-    One subject may carry one settled meaning. Two meanings may both be claimed
-    only as contested (or proposed); a resemblance never competes.
+    One subject may carry one settled meaning in each lexicon. Two meanings of one
+    lexicon may both be claimed only as contested (or proposed); a resemblance
+    never competes, and meanings in different lexicons (an English and a Hebrew
+    one, say) describe different things and do not compete.
     """
-    by_subject: dict[str, list[Claim]] = defaultdict(list)
+    by_subject: dict[tuple[str, str], list[Claim]] = defaultdict(list)
     replaced = {item.revises for item in added if item.revises}
     for item in [*existing, *added]:
         if item.claim_id not in replaced and item.fit == "applies":
-            by_subject[item.subject].append(item)
-    for subject, items in by_subject.items():
-        if len({(x.lexicon_id, x.label) for x in items}) > 1 and any(x.standing == "settled" for x in items):
+            by_subject[(item.subject, item.lexicon_id)].append(item)
+    for (subject, lexicon_id), items in by_subject.items():
+        if len({x.label for x in items}) > 1 and any(x.standing == "settled" for x in items):
             raise ApplicabilityError(
-                f"{subject} would have more than one meaning; mark each claim contested or withdraw one"
+                f"{subject} would have more than one meaning in lexicon {lexicon_id}; "
+                "mark each claim contested or withdraw one"
             )
 
 

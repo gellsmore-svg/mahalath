@@ -74,3 +74,16 @@ def test_resemblance_is_never_counted_as_the_meaning_applying(store):
                                            revises=settled.claim_id)])  # fmt: skip
     with pytest.raises(ap.ApplicabilityError):
         ap.Claim.from_dict({"subject": "s", "lexicon_id": "t", "label": "MPL-030", "basis": "b", "fit": "equals"})
+
+
+def test_meanings_in_different_lexicons_do_not_compete(store, tmp_path):
+    english = LexiconStore(tmp_path / "english", lexicon_id="english")
+    english.record_articulation(label="MPL-030", term="redeem", language="en", text="To buy back.", recorded_at=AT)
+    hebrew = ap.claim(store, subject="s", label="MPL-030", basis="kin", standing="settled")
+    other = ap.claim(english, subject="s", label="MPL-030", basis="the English word used", standing="settled")
+    assert hebrew.claim_id != other.claim_id
+    ap.check_addition([hebrew], [other])
+    read = ap.current([_event(hebrew), _event(other)])
+    assert read["state"] == "in several lexicons" and read["by_lexicon"] == {"english": "settled", "test": "settled"}
+    with pytest.raises(ap.ApplicabilityError, match="in lexicon test"):
+        ap.check_addition([hebrew], [ap.claim(store, subject="s", label="MPL-031", basis="stain", standing="contested")])
