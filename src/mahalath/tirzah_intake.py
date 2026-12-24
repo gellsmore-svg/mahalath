@@ -25,11 +25,20 @@ Rules kept here:
 
 from __future__ import annotations
 
+from hashlib import sha256
+
 import hashlib
 import json
 import re
 
-from .semantic_intake import DefinitionRef, EvolutionEvent, OccurrenceRef, SemanticResult, SupersessionCandidate
+from .semantic_intake import (
+    ContextualReading,
+    DefinitionRef,
+    EvolutionEvent,
+    OccurrenceRef,
+    SemanticResult,
+    SupersessionCandidate,
+)
 
 REQUIRED_FEATURES = {"typed-attributes", "discovery-paging", "attested-speaker", "work-records"}
 MEANING_TYPES = {
@@ -185,6 +194,107 @@ class TirzahLexicon:
         if candidates:
             return SemanticResult(occurrence, "ambiguous", candidates, (occurrence,))
         return SemanticResult(occurrence, "deferred", (), (occurrence,))
+
+    def resolve_span(
+        self, span, *, source_scope: str, context_id: str, applicable: tuple[DefinitionRef, ...] | None = None,
+    ) -> ContextualReading:
+        """Assess an exact source occurrence under a separately authorised lexicon.
+
+        Without host-supplied applicability, report current matching expressions
+        as candidates. An explicit selection may retain an exact historical
+        definition. This read never admits, supersedes or schedules anything.
+        """
+        from tirzah.experimental.consumer import Span, Unavailable
+        from tirzah.experimental.features import API_FEATURES
+
+        if "exact-batch-reads" not in API_FEATURES:
+            raise RuntimeError("Contextual span resolution needs Tirzah exact batch reads")
+        if not isinstance(span, Span):
+            raise ValueError("Expected an exact source span")
+        scopes = (source_scope, self.scope)
+        source, = self.engine.read_exact(self.principal, span.source, scopes=scopes)
+        if source["scope"] != source_scope or span.end > len(source["text"]):
+            raise Unavailable("Requested material is unavailable.")
+        label = source["text"][span.start:span.end].casefold()
+        if applicable is None:
+            candidates = self.meanings_for(label)
+        else:
+            candidates = tuple(dict.fromkeys(applicable))
+        if any(ref.scope != self.scope for ref in candidates):
+            raise Unavailable("Requested material is unavailable.")
+        refs = tuple(self._ref("entity", ref.meaning_id, ref.revision) for ref in candidates)
+        source, *meanings = self.engine.read_exact(self.principal, span.source, *refs, scopes=scopes)
+        for record in meanings:
+            if record["scope"] != self.scope or record["type"] != "meaning":
+                raise Unavailable("Requested material is unavailable.")
+            if record["attributes"]["label"].casefold() != label:
+                raise ValueError("An applicable meaning must match the exact expression")
+        occurrence = OccurrenceRef(
+            source_scope, span.source.key, str(span.source.revision), span.start, span.end, self.language, context_id,
+        )
+        state = "existing" if len(candidates) == 1 else "ambiguous" if candidates else "deferred"
+        return ContextualReading(occurrence, source["sha256"], self.scope, state, candidates)
+
+    def discover_context(self, span, *, source_scope: str, context_id: str, limit: int = 4) -> dict:
+        """Find exact candidate definitions in a bounded, already disclosed excerpt."""
+        from tirzah.experimental.consumer import Span, Unavailable
+
+        if not isinstance(span, Span) or type(limit) is not int or not 1 <= limit <= 8:
+            raise ValueError("Supply an exact span and a result bound from one to eight.")
+        scopes = (source_scope, self.scope)
+        source, = self.engine.read_exact(self.principal, span.source, scopes=scopes, current=True)
+        if source["scope"] != source_scope or span.end > len(source["text"]):
+            raise Unavailable("Requested material is unavailable.")
+        page = self.engine.page_latest(self.principal, self.scope, "entity", limit=24)
+        source, *definitions = self.engine.read_exact(
+            self.principal, span.source, *page["refs"], scopes=scopes, current=True,
+        )
+        return self._matches(
+            source["text"][span.start:span.end], page, definitions, limit,
+            {"source": span.source.data(), "sha256": source["sha256"], "context": context_id},
+            offset=span.start,
+        )
+
+    def discover_visible(self, text: str, *, context_id: str, limit: int = 4) -> dict:
+        """Find lexical candidates in visible text supplied by an authorised host.
+
+        Offsets and digest name the supplied text. This call does not record that
+        text, accept an applicable meaning, or modify the lexicon.
+        """
+        if not isinstance(text, str) or len(text) > 8000 or not context_id or type(limit) is not int or not 1 <= limit <= 8:
+            raise ValueError("Supply bounded visible text, context and a result bound from one to eight")
+        page = self.engine.page_latest(self.principal, self.scope, "entity", limit=24)
+        definitions = self.engine.read_exact(self.principal, *page["refs"], scopes=(self.scope,), current=True)
+        return self._matches(text, page, definitions, limit, {
+            "source": None, "sha256": sha256(text.encode()).hexdigest(), "context": context_id,
+        })
+
+    def _matches(self, text, page, definitions, limit, occurrence, *, offset=0):
+        labels = {}
+        for ref, record in zip(page["refs"], definitions, strict=True):
+            if record["scope"] == self.scope and record["type"] == "meaning":
+                label = record["attributes"]["label"]
+                labels.setdefault(label.casefold(), []).append((ref, record["attributes"]["sense"], label))
+        matches = {}
+        for candidates in labels.values():
+            label = candidates[0][2]
+            for match in re.finditer(r"(?<!\w)" + re.escape(label) + r"(?!\w)", text, re.IGNORECASE):
+                matches[(match.start(), match.end())] = candidates
+        found = []
+        end_of_last = 0
+        for (start, end), candidates in sorted(matches.items(), key=lambda item: (item[0][0], -item[0][1])):
+            if start < end_of_last:
+                continue
+            if len(found) == limit:
+                break
+            end_of_last = end
+            found.append({
+                **occurrence, "start": offset + start, "end": offset + end, "expression": text[start:end],
+                "meaning_scope": self.scope,
+                "state": "candidate" if len(candidates) == 1 else "ambiguous",
+                "definitions": [{"reference": ref.data(), "sense": sense} for ref, sense, _ in candidates],
+            })
+        return {"candidates": found, "bounded": page["next"] is not None or len(matches) > len(found)}
 
     def admit(self, label: str, sense: str, grounds: tuple[OccurrenceRef, ...]) -> DefinitionRef:
         """Host-authorised admission of a new meaning identity with verified grounds."""
