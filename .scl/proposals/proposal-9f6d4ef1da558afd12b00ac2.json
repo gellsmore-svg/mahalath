@@ -1,0 +1,250 @@
+{
+  "title": "Mahalath: Senses that are defined and related",
+  "changes": [
+    {
+      "op": "declare_source",
+      "source": {
+        "alias": "mahalath-m50-t-20261228",
+        "path": "tests/test_descriptor_senses.py",
+        "ref": "c5742ebdd010f3454bb139cc99963cd0d8da3383"
+      }
+    },
+    {
+      "op": "declare_source",
+      "source": {
+        "alias": "mahalath-m50-c-20261228",
+        "path": "CHANGELOG.md",
+        "ref": "c5742ebdd010f3454bb139cc99963cd0d8da3383"
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "intent-precise-differentiation",
+        "type": "Intent",
+        "name": "Tell meanings apart precisely",
+        "description": "People and systems use one expression in several senses. Those have to be told apart, defined and revised without the earlier use losing its meaning.",
+        "status": "planned",
+        "metadata": {
+          "basis": "inferred",
+          "inference": "Written by Claude Opus 5.6 from the cited documents and tests, under the mandate of 28 December 2026 for the next tranche of the Digital Mind.",
+          "evidence": [
+            "mahalath-m50-t-20261228:tests/test_descriptor_senses.py#test_a_descriptor_has_a_short_and_a_full_definition_and_other_names",
+            "mahalath-m50-t-20261228:tests/test_descriptor_senses.py#test_refining_keeps_what_was_not_mentioned"
+          ]
+        }
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "outcome-defined-senses",
+        "type": "Outcome",
+        "name": "Senses that are defined and related",
+        "description": "A consumer can read the full definition of a sense in its context, how it differs from others, and which one is preferred there.",
+        "status": "implemented",
+        "metadata": {
+          "basis": "inferred",
+          "inference": "Written by Claude Opus 5.6 from the cited documents and tests, under the mandate of 28 December 2026 for the next tranche of the Digital Mind.",
+          "measure": "A sense shows its short and full definition, usage and other names, and a revision leaves the earlier one readable.",
+          "evidence": [
+            "mahalath-m50-t-20261228:tests/test_descriptor_senses.py#test_a_descriptor_has_a_short_and_a_full_definition_and_other_names",
+            "mahalath-m50-t-20261228:tests/test_descriptor_senses.py#test_refining_keeps_what_was_not_mentioned"
+          ]
+        }
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "delivers",
+        "from": "outcome-defined-senses",
+        "to": "intent-precise-differentiation",
+        "rationale": "The outcome is an observable part of this purpose.",
+        "id": "outcome-defined-senses-delivers-intent-precise-differentiation"
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "system-mahalath",
+        "type": "System",
+        "name": "Mahalath",
+        "description": "Mahalath as a product with a contract of its own.",
+        "status": "implemented",
+        "metadata": {
+          "basis": "inferred",
+          "inference": "Written by Claude Opus 5.6 from the cited documents and tests, under the mandate of 28 December 2026 for the next tranche of the Digital Mind.",
+          "evidence": [
+            "mahalath-m50-t-20261228:tests/test_descriptor_senses.py#test_a_descriptor_has_a_short_and_a_full_definition_and_other_names",
+            "mahalath-m50-t-20261228:tests/test_descriptor_senses.py#test_refining_keeps_what_was_not_mentioned"
+          ]
+        }
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "system-consumer",
+        "type": "System",
+        "name": "Consuming cognitive system",
+        "description": "Any system that uses this product through its published contract. Abigail is one.",
+        "status": "implemented",
+        "metadata": {
+          "basis": "inferred",
+          "inference": "Written by Claude Opus 5.6 from the cited documents and tests, under the mandate of 28 December 2026 for the next tranche of the Digital Mind.",
+          "evidence": [
+            "mahalath-m50-t-20261228:tests/test_descriptor_senses.py#test_a_descriptor_has_a_short_and_a_full_definition_and_other_names",
+            "mahalath-m50-t-20261228:tests/test_descriptor_senses.py#test_refining_keeps_what_was_not_mentioned"
+          ]
+        }
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "model-define-and-relate-senses",
+        "type": "Model",
+        "name": "Define and relate senses",
+        "description": "A consuming cognitive system defines, refines, relates and sets aside senses of expressions. Mahalath decides nothing about the individual relationships that use them.",
+        "status": "implemented",
+        "metadata": {
+          "basis": "inferred",
+          "inference": "Written by Claude Opus 5.6 from the cited documents and tests, under the mandate of 28 December 2026 for the next tranche of the Digital Mind.",
+          "evidence": [
+            "mahalath-m50-t-20261228:tests/test_descriptor_senses.py#test_a_descriptor_has_a_short_and_a_full_definition_and_other_names",
+            "mahalath-m50-t-20261228:tests/test_descriptor_senses.py#test_refining_keeps_what_was_not_mentioned"
+          ]
+        },
+        "interaction": [
+          "system-system"
+        ]
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "serves",
+        "from": "model-define-and-relate-senses",
+        "to": "outcome-defined-senses",
+        "rationale": "This interaction produces the outcome.",
+        "id": "model-define-and-relate-senses-serves-outcome-defined-senses"
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "involves",
+        "from": "model-define-and-relate-senses",
+        "to": "system-mahalath",
+        "rationale": "It takes part in this interaction.",
+        "id": "model-define-and-relate-senses-involves-system-mahalath"
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "involves",
+        "from": "model-define-and-relate-senses",
+        "to": "system-consumer",
+        "rationale": "It takes part in this interaction.",
+        "id": "model-define-and-relate-senses-involves-system-consumer"
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "requirement-sense-definition",
+        "type": "Requirement",
+        "name": "A sense can be defined in full",
+        "description": "Mahalath SHALL keep for a sense a short sense and, optionally, a full definition, a note on usage and other names. Refining it SHALL keep what was not mentioned and the earlier revision.",
+        "status": "implemented",
+        "metadata": {
+          "basis": "inferred",
+          "inference": "Written by Claude Opus 5.6 from the cited documents and tests, under the mandate of 28 December 2026 for the next tranche of the Digital Mind.",
+          "acceptance": "A refinement of the definition leaves usage and aliases as they were.",
+          "evidence": [
+            "mahalath-m50-t-20261228:tests/test_descriptor_senses.py#test_a_descriptor_has_a_short_and_a_full_definition_and_other_names",
+            "mahalath-m50-t-20261228:tests/test_descriptor_senses.py#test_refining_keeps_what_was_not_mentioned"
+          ]
+        }
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "specifies",
+        "from": "requirement-sense-definition",
+        "to": "model-define-and-relate-senses",
+        "rationale": "Constrains this interaction.",
+        "id": "requirement-sense-definition-specifies-model-define-and-relate-senses"
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "requirement-sense-relations",
+        "type": "Requirement",
+        "name": "Senses are related in any words",
+        "description": "Mahalath SHALL keep how one sense stands to another in free words, and SHALL let one give way to another in a named context only.",
+        "status": "implemented",
+        "metadata": {
+          "basis": "inferred",
+          "inference": "Written by Claude Opus 5.6 from the cited documents and tests, under the mandate of 28 December 2026 for the next tranche of the Digital Mind.",
+          "acceptance": "A sense that is set aside in one context is still offered in others.",
+          "evidence": [
+            "mahalath-m50-t-20261228:tests/test_descriptor_senses.py#test_senses_are_related_in_any_words_and_the_words_can_change",
+            "mahalath-m50-t-20261228:tests/test_descriptor_senses.py#test_a_sense_gives_way_in_one_context_only"
+          ]
+        }
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "specifies",
+        "from": "requirement-sense-relations",
+        "to": "model-define-and-relate-senses",
+        "rationale": "Constrains this interaction.",
+        "id": "requirement-sense-relations-specifies-model-define-and-relate-senses"
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "requirement-earlier-lexicon",
+        "type": "Requirement",
+        "name": "An earlier lexicon stays usable",
+        "description": "Bringing an earlier lexicon up to date SHALL leave its meanings untouched, and doing it twice SHALL change nothing.",
+        "status": "implemented",
+        "metadata": {
+          "basis": "inferred",
+          "inference": "Written by Claude Opus 5.6 from the cited documents and tests, under the mandate of 28 December 2026 for the next tranche of the Digital Mind.",
+          "acceptance": "The meanings of a lexicon made before read the same afterwards.",
+          "evidence": [
+            "mahalath-m50-t-20261228:tests/test_descriptor_senses.py#test_a_lexicon_from_before_is_brought_up_to_date_with_its_meanings_untouched"
+          ]
+        }
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "specifies",
+        "from": "requirement-earlier-lexicon",
+        "to": "model-define-and-relate-senses",
+        "rationale": "Constrains this interaction.",
+        "id": "requirement-earlier-lexicon-specifies-model-define-and-relate-senses"
+      }
+    }
+  ],
+  "base_revision": "b0575c839cabaeec8d675b3c9060f628a9bef3816cb6f83d987985a2c61cca66",
+  "origin": "ai-inferred",
+  "author": "Claude Opus 5.6",
+  "state": "committed",
+  "id": "proposal-9f6d4ef1da558afd12b00ac2",
+  "approval": {
+    "identity": "Claude Opus 5.6, applying model content under Graham's mandate of 28 December 2026, which asks for updated product models without manual approval gates. No person reviewed the records one by one."
+  },
+  "committed_revision": "d045d65646506b3ce88c59f26709b49bad5c3f5b35ad7cebfe71a724740a7df9"
+}

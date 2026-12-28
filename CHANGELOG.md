@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+- A meaning kept in Tirzah can have a full definition, a note on usage and other names besides its short sense. All
+  are optional, and `configure` brings an earlier lexicon up to date without touching its meanings.
+- `TirzahLexicon.relate` says in free words how one sense stands to another, and `set_aside` prefers another sense in one
+  named context only. `senses_in` lists the senses of an expression with both. They need a Tirzah that has
+  `semantic-relationships-1`.
+
+### Changed
+- Discovery looks through up to 512 meanings, and says when there are more. It looked at the first 24.
+
 ### Fixed
 - Semantic grounding now requires a final critic ratification of the
   explorer's exact wording, rejects short and wrapped verbatim external

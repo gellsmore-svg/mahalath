@@ -1,0 +1,43 @@
+{
+  "payload": {
+    "protocol": "scl-iomr-v1",
+    "proposal_id": "proposal-9f6d4ef1da558afd12b00ac2",
+    "proposal_digest": "9abb730926b2113cc38ea60fe54ac9af40cde5b70517b83aeebb5fb990c6c4f4",
+    "reviewer": "Claude Opus 5.6, applying model content under Graham's mandate of 28 December 2026, which asks for updated product models without manual approval gates. No person reviewed the records one by one.",
+    "before": {
+      "TRACEABILITY.md": null,
+      "docs/REQUIREMENTS-developer-appendix.md": null,
+      "docs/REQUIREMENTS-developer.md": null,
+      "docs/REQUIREMENTS-power-user-appendix.md": null,
+      "docs/REQUIREMENTS-power-user.md": null,
+      "docs/REQUIREMENTS-tester-appendix.md": null,
+      "docs/REQUIREMENTS-tester.md": null,
+      "imk.json": "269572fca8c11b66e35e92f6b97d992f3cf77497e66e3ef0050c1a9a6d6bc386",
+      "knowledge/metamodel.json": "6eee696de10961b1dd3b00ded0e6092323b3eaec1ef326d808378aedb5c64a15",
+      "knowledge/nodes/records.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "knowledge/relationships/links.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "meta/open-questions.md": "29fc5c0cca3e4bd8831d167e216526f8aa0237ca10c98faea1805e17b51e3a66"
+    },
+    "after": {
+      "CHANGELOG.md": "a5b7a4ce530a5c6a6d5be01216e5e96fe4c771794fd105ef268482b07a73d2e4",
+      "TRACEABILITY.md": "4de608ee14de2dd89d34d1d04d71a3c67b8948b61a5ac180ed8af8a5ff39f42d",
+      "docs/REQUIREMENTS-developer-appendix.md": null,
+      "docs/REQUIREMENTS-developer.md": "fafcd1a52a57dc332cb591210d0d81d5576defddff7ea70ecebef69cc1be4a61",
+      "docs/REQUIREMENTS-power-user-appendix.md": null,
+      "docs/REQUIREMENTS-power-user.md": "98b79f95d3a8dc61345b8d7058674fecf9bf0248ab543640ce3ad8fe3b94e74c",
+      "docs/REQUIREMENTS-tester-appendix.md": null,
+      "docs/REQUIREMENTS-tester.md": "654d2dc491721f5d5b6083ef2f00942ad6d8810bbea9505c3403b48d4426cf5a",
+      "imk.json": "2511ded1448a7f91a369ec9899d77410aa0dd8a3d8e5759536440da1bbbb9ee5",
+      "knowledge/metamodel.json": "6eee696de10961b1dd3b00ded0e6092323b3eaec1ef326d808378aedb5c64a15",
+      "knowledge/nodes/records.json": "3e4ca497112d869f9cac5c1d7b4ad2052595c810e2c33a0727d8da6b63a7e841",
+      "knowledge/relationships/links.json": "7c1e85ccb15f8613110629c5d9f3e9faae84849da03c11261962a573eda3e2ff",
+      "meta/open-questions.md": "29fc5c0cca3e4bd8831d167e216526f8aa0237ca10c98faea1805e17b51e3a66",
+      "tests/test_descriptor_senses.py": "b9817ee9d93792b2e6dc2a265e6c72923c74689af519f34518f5d9e6a90777f3"
+    },
+    "base_revision": "b0575c839cabaeec8d675b3c9060f628a9bef3816cb6f83d987985a2c61cca66",
+    "candidate_revision": "d045d65646506b3ce88c59f26709b49bad5c3f5b35ad7cebfe71a724740a7df9"
+  },
+  "approval": {
+    "identity": "Claude Opus 5.6, applying model content under Graham's mandate of 28 December 2026, which asks for updated product models without manual approval gates. No person reviewed the records one by one."
+  }
+}
