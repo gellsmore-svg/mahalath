@@ -2,7 +2,18 @@
   "metamodel": "iomr-evolved",
   "metamodelVersion": "2.1.0",
   "model": "knowledge",
-  "sources": [],
+  "sources": [
+    {
+      "alias": "mahalath-m50-t-20261228",
+      "path": "tests/test_descriptor_senses.py",
+      "ref": "c5742ebdd010f3454bb139cc99963cd0d8da3383"
+    },
+    {
+      "alias": "mahalath-m50-c-20261228",
+      "path": "CHANGELOG.md",
+      "ref": "c5742ebdd010f3454bb139cc99963cd0d8da3383"
+    }
+  ],
   "expect": [],
   "model_id": "mahalath"
 }
